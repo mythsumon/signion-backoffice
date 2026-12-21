@@ -3017,6 +3017,7 @@ function render() {
   if (MDP[r] || r === 'trans') mqPaint(r);
   if (r === 'partner/overview' || PSUB[r]) { permFilter($('.po-tb'), r); permFilter($('.po-h'), r); permFilter($('.po-d-empty'), r); poFit(); poMultiPaint(); }
   splitInit(); pcModal();
+  if (r.startsWith('am1/')) amFit();
   if (r !== lastR) S.mdTab = null; else if (S.mdTab && $(`.md-auto-d .pane[data-p="${S.mdTab}"]`)) switchTab(S.mdTab);
   if (r !== lastR) window.scrollTo(0, 0);
   lastR = r;
@@ -7612,24 +7613,57 @@ const amReview = () => amAll().filter(s => s.act === 'Review' || AMS.assign[s.id
 NAV_BADGE['am1/review'] = () => amReview().filter(r => r.st !== 'done').length;
 NAV_BADGE['am1/appeal'] = () => AMS.ap.filter(a => ['new', 'review', 'info'].includes(a.stt)).length;
 
-/* ---------- 공통 ---------- */
-const AM_TABS_OF = r => '';
+/* ---------- 공통 — 다른 메뉴와 같은 「목록 | 상세」 분할 화면 ---------- */
+AMS.cur = {}; AMS.q = {}; AMS.dtabs = {};
+const AM_PER = {}, AM_IDS = {};
 function AM1(r) {
   const sub = r.split('/')[1], q = new URLSearchParams(location.hash.split('?')[1] || '');
-  if (sub === 'sessions' && q.get('s') && AM_SM[q.get('s')]) return amDetail(q.get('s'));
+  if (sub === 'sessions' && q.get('s') && AM_SM[q.get('s')]) { amFocusSession(q.get('s')); history.replaceState(null, '', '#/am1/sessions'); }
   return ({ dash:amDash, sessions:amSessions, country:amCountry, review:amReviewPage, appeal:amAppeals, block:amBlocks, rule:amRules, setting:amSettings, audit:amAudit })[sub]?.() || amDash();
 }
+const amKey = () => route().split('/')[1];
+function amFocusSession(id) { AMS.cur.sessions = id; if (!amFiltered().some(s => s.id === id)) { AMS.f = { act:'', ten:'', rule:'', iss:'', rng:'' }; AMS.q.sessions = ''; } }
+const amQ = k => (AMS.q[k] || '').toLowerCase();
+const amHit = (k, ...vals) => !amQ(k) || vals.join(' ').toLowerCase().includes(amQ(k));
+/* 목록 | 상세 — mdPage(공통 목록 | 상세)와 같은 마크업 · 클래스 */
+function amSplit(k, o) {
+  const rows = o.rows, per = AM_PER[k] || 12, id = o.id;
+  AM_IDS[k] = rows.map(id);
+  let cur = rows.find(r => id(r) === AMS.cur[k]); if (!cur) cur = rows[0]; AMS.cur[k] = cur ? id(cur) : null;
+  const ci = Math.max(0, rows.indexOf(cur)), pages = Math.max(1, Math.ceil(rows.length / per)), pg = Math.min(pages - 1, Math.floor(ci / per)), P = rows.slice(pg * per, pg * per + per);
+  return `<div class="po md am-md" data-k="${k}"><div class="po-main">
+    <div class="po-h"><h1>${o.title}</h1>${o.sub ? `<span class="muted">${o.sub}</span>` : ''}</div>${o.top ? `<div class="ab-top">${o.top}</div>` : ''}
+    <div class="po-tb">${o.search === false ? '' : `<label class="sfield po-q">${ic('search')}<input id="amq" value="${esc(AMS.q[k] || '')}" placeholder="${o.ph || '검색어 입력 후 Enter'}" autocomplete="off"></label><button class="btn" data-act="am-search">${ic('search')}검색</button>`}${o.tools || ''}<span class="grow"></span>${o.right || ''}</div>
+    <div class="po-body"><div class="po-g md-g">
+      <section class="po-l card"><div class="po-lh"><span>조회 <b class="num">${fmt(rows.length)}</b>건</span>${AMS.q[k] ? `<button class="fchip" data-act="am-qclr" aria-label="검색 조건 해제">“${esc(AMS.q[k])}” ${ic('x')}</button>` : ''}${o.chips || ''}<span class="grow"></span>
+        <span class="muted">${rows.length ? `${pg * per + 1}–${Math.min(rows.length, pg * per + per)}` : '0'} / ${fmt(rows.length)} · ↑↓ 이동</span>${pages > 1 ? `<span class="po-pg"><button class="ibtn" data-act="am-pg" data-d="-1" ${pg ? '' : 'disabled'} aria-label="이전 페이지">${ic('chevl')}</button><b class="num">${pg + 1}</b><span class="muted">/ ${pages}</span><button class="ibtn" data-act="am-pg" data-d="1" ${pg < pages - 1 ? '' : 'disabled'} aria-label="다음 페이지">${ic('chev')}</button></span>` : ''}</div>
+        <div class="po-tw md-tw"><table class="tbl compact po-flat"><thead><tr>${o.cols.map(([l, c]) => `<th class="${c || ''}">${l}</th>`).join('')}</tr></thead><tbody>
+        ${P.map(r => `<tr data-act="am-pick" data-id="${id(r)}" class="${r === cur ? 'cur sel' : ''}">${o.cols.map(([, c, f]) => `<td class="${c || ''}">${f(r)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${o.cols.length}"><div class="empty">${ic('search')}<div>${o.empty || '조건에 맞는 자료가 없습니다.'}</div></div></td></tr>`}</tbody></table></div></section>
+      ${cur ? o.detail(cur) : `<aside class="po-d card po-d-empty"><div class="split-empty">${ic('table')}<div>선택한 자료가 없습니다.</div></div></aside>`}
+    </div></div></div></div>`;
+}
+const amAside = (h2, sub, body, foot = '', tabs = '') => `<aside class="po-d card am-d" aria-label="상세"><div class="po-dh"><div style="min-width:0"><h2>${h2}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>${tabs}<div class="po-db">${body}</div>${foot ? `<div class="po-df">${foot}</div>` : ''}</aside>`;
+const amTabs = (k, list, def) => { if (!list.some(t => t[0] === AMS.dtabs[k])) AMS.dtabs[k] = def || list[0][0]; return `<div class="tabs po-tabs">${list.map(([v, l]) => `<button type="button" class="tab ${AMS.dtabs[k] === v ? 'on' : ''}" data-act="am-dtab" data-v="${v}">${l}</button>`).join('')}</div>`; };
+const amSec = (key, title, icon, body, acts = '') => dsec(key, title, icon, body, acts, 'view');
+const amRows = list => list.filter(Boolean).map(([l, v]) => mdRow(l, v)).join('');
+const amSeg = (act, list, cur) => `<span class="seg">${list.map(([v, l]) => `<button type="button" class="${cur === v ? 'on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`).join('')}</span>`;
+function amFit() {
+  const box = $('.am-md'), tw = box && $('.md-tw', box); if (!tw) return; const k = box.dataset.k, rows = [...tw.querySelectorAll('tbody tr[data-id]')];
+  const head = tw.querySelector('thead')?.offsetHeight || 0, rh = rows.length ? Math.max(...rows.map(r => r.offsetHeight)) : 36;
+  const per = Math.max(3, Math.floor((tw.clientHeight - head - 2) / rh)); if (per !== AM_PER[k] && !amFit.busy) { amFit.busy = true; try { AM_PER[k] = per; render(); } finally { amFit.busy = false; } }
+}
 const amScope = () => `<div class="am-scope">${ic('shield')}<span><b>1차 오픈 범위</b> · 2027-01-11 · 대시보드 · 탐지 내역 · 세션 상세 · 심사 큐 · 차단 관리 · 룰 목록 · 고객사 정책 핵심 · 감사 로그 · 이의제기 티켓</span><span class="am-scope-n">2차: 리포트 · 백테스트 · 룰 생성 UI · 4-eyes 승인 · 엔티티 조회 · C01 1:N</span></div>`;
-const amBar = (v) => { const a = AM_BAND.find(b => v >= b[0] && v <= b[1])[2]; return `<span class="am-sb"><i class="${a}" style="width:${Math.min(v, 100)}%"></i></span><b class="num">${v}</b>`; };
+const amBar = v => { const a = AM_BAND.find(b => v >= b[0] && v <= b[1])[2]; return `<span class="am-scc"><span class="am-sb"><i class="${a}" style="width:${Math.min(v, 100)}%"></i></span><b class="num">${v}</b></span>`; };
 const amSel = (id, l, list, cur) => `<select class="select ab-f" data-am="${id}" aria-label="${l}"><option value="">${l} 전체</option>${list.map(([v, t]) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
 const amEmpty = (cs, t) => `<tr><td colspan="${cs}"><div class="empty">${ic('check')}<div>${t}</div></div></td></tr>`;
+const amSLink = id => `<a href="#" class="mono am-sl" data-act="am-gos" data-id="${id}">${id}</a>`;
 let AM_MD = null;
 function amModal(o) {
   AM_MD = o;
   const f = o.fields.map(x => `<div class="fld ${x.full || x.type === 'textarea' ? 'full' : ''}"><label for="amf_${x.id}">${esc(x.label)}${x.req ? '<span class="req">*</span>' : ''}</label>${x.type === 'select' ? `<select class="select" id="amf_${x.id}">${x.opts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>` : x.type === 'textarea' ? `<textarea class="input" id="amf_${x.id}" rows="3">${esc(x.val || '')}</textarea>` : x.type === 'check' ? `<label class="ab-ck"><input type="checkbox" id="amf_${x.id}"> ${esc(x.hint || '')}</label>` : `<input class="input" id="amf_${x.id}" type="${x.type || 'text'}" value="${esc(x.val || '')}">`}</div>`).join('');
   openModal(MH(esc(o.title), o.desc ? esc(o.desc) : '') + `<div class="m-b"><div class="fgrid">${f}</div></div><div class="m-f"><button class="btn" data-act="close-modal">취소</button><button class="btn ${o.danger ? 'btn-df' : 'btn-p'}" data-act="am-mok">${esc(o.ok || '확인')}</button></div>`);
 }
-const amGo = (h) => { location.hash = h; };
+const amGo = h => { location.hash = h; };
 
 /* ---------- 대시보드 ---------- */
 function amDash() {
@@ -7657,26 +7691,26 @@ function amDash() {
   <section class="card"><div class="card-h"><h3>고객사별 현황</h3><span class="sub">솔루션사(SIGNION) 관리자만 · 24시간</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>고객사</th><th>배포 모드</th><th class="n">시도</th><th class="n">통과율</th><th class="n">추가 확인</th><th class="n">심사</th><th class="n">차단</th><th class="n">심사 SLA</th></tr></thead><tbody>${AM_TEN.map(t => { const x = X.filter(s => s.ten === t.id), c = a => x.filter(s => s.act === a).length; return `<tr data-act="am-ften" data-v="${t.id}"><td class="strong">${esc(t.name)}<span class="sub mono">${t.id}</span></td><td>${t.mode === 'A' ? 'A · SIGNION 저장' : 'B · 고객사 저장'}</td><td class="n num">${x.length}</td><td class="n num">${amPct(c('Allow'), x.length)}</td><td class="n num">${c('Challenge')}</td><td class="n num">${c('Review')}</td><td class="n num">${c('Block')}</td><td class="n num">${AM_SET[t.id].sla}분</td></tr>`; }).join('')}</tbody></table></div></section>`;
 }
 
+
 /* ---------- 탐지 내역 ---------- */
+const AM_RNG = { '1h':AM_H, '6h':6 * AM_H, '24h':24 * AM_H, '':1e15 };
 function amFiltered() {
-  const f = AMS.f, q = f.q.toLowerCase(), span = { '1h':AM_H, '6h':6 * AM_H, '24h':24 * AM_H, '':1e15 }[f.rng];
-  return amAll().filter(s => s.t > AM_T0 - span && (!f.act || s.act === f.act) && (!f.ten || s.ten === f.ten) && (!f.rule || s.hits.includes(f.rule)) && (!f.iss || s.iss === f.iss) && (!q || [s.id, s.dev, s.ip, s.pno].some(v => v.toLowerCase().includes(q))));
+  const f = AMS.f, span = AM_RNG[f.rng];
+  return amAll().filter(s => s.t > AM_T0 - span && (!f.act || s.act === f.act) && (!f.ten || s.ten === f.ten) && (!f.rule || s.hits.includes(f.rule)) && (!f.iss || s.iss === f.iss) && amHit('sessions', s.id, s.dev, s.ip, s.pno));
 }
 function amSessions() {
-  const f = AMS.f, rows = amFiltered(), per = 20, pages = Math.max(1, Math.ceil(rows.length / per)); if (AMS.pg >= pages) AMS.pg = 0;
-  const pg = rows.slice(AMS.pg * per, AMS.pg * per + per);
-  return PH('탐지 내역', '모든 인증 세션의 판정 · 점수 · 걸린 룰. 행을 누르면 세션 상세.', can('am1/sessions', '엑셀로') ? `<button class="btn" data-act="am-export">${ic('download')}비식별 CSV</button>` : '')
-  + `<div class="seg ab-tabs" role="tablist">${[['', '전체'], ...AM_ACTS.map(a => [a, AM_ACT[a][0]])].map(([k, l]) => `<button type="button" class="${f.act === k ? 'on' : ''}" data-act="am-fact" data-v="${k}">${l} <b class="num">${amAll().filter(s => (!k || s.act === k) && s.t > AM_T0 - ({ '1h':AM_H, '6h':6 * AM_H, '24h':24 * AM_H, '':1e15 }[f.rng])).length}</b></button>`).join('')}</div>
-  <div class="ab-qtb"><label class="ab-qs">${ic('search')}<input id="amq" type="search" placeholder="세션 ID · 기기 · IP · 여권번호" value="${esc(f.q)}"></label>
-    ${amSel('ten', '고객사', AM_TEN.map(t => [t.id, t.name]), f.ten)}${amSel('rule', '룰', AM_RULES.map(r => [r.id, `${r.id} ${r.name}`]), f.rule)}${amSel('iss', '발급국', Object.keys(AM_NAMES).map(c => [c, `${c} ${NAT[c] || ''}`]), f.iss)}
-    <span class="seg">${[['1h', '1시간'], ['6h', '6시간'], ['24h', '24시간'], ['', '전체']].map(([k, l]) => `<button type="button" class="${f.rng === k ? 'on' : ''}" data-act="am-frng" data-v="${k}">${l}</button>`).join('')}</span>
-    ${Object.entries(f).some(([k, v]) => v && k !== 'rng') ? `<button class="btn btn-sm btn-ghost" data-act="am-fclr">${ic('x')}조건 지우기</button>` : ''}<span class="muted ab-qn">${fmt(rows.length)}건</span></div>
-  <section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>시각</th><th>세션</th><th>고객사</th><th>발급국</th><th>여권</th><th>기기</th><th>점수</th><th>판정</th><th>걸린 룰</th></tr></thead><tbody>
-  ${pg.map(s => `<tr data-act="am-go" data-h="#/am1/sessions?s=${s.id}"><td class="num">${amT(s.t)}</td><td class="mono strong">${s.id}</td><td>${esc(amTn(s.ten))}</td><td>${natL(s.iss)}</td><td class="mono">${amMask(s.pno)}</td><td class="mono">${s.dev}</td><td class="am-scc">${amBar(s.score)}</td><td>${amAct(s.act)}${AMS.ov[s.id]?.act ? ' <span class="muted" title="수동 조치">✎</span>' : ''}</td><td><span class="am-rcs">${s.hits.map(amRule).join('')}</span></td></tr>`).join('') || amEmpty(9, '조건에 맞는 세션이 없습니다.')}
-  </tbody></table></div>${pages > 1 ? `<div class="am-pg"><button class="btn btn-sm" data-act="am-pg" data-v="-1" ${AMS.pg ? '' : 'disabled'}>이전</button><span class="num">${AMS.pg + 1} / ${pages}</span><button class="btn btn-sm" data-act="am-pg" data-v="1" ${AMS.pg < pages - 1 ? '' : 'disabled'}>다음</button></div>` : ''}</section>`;
+  const f = AMS.f, inR = amAll().filter(s => s.t > AM_T0 - AM_RNG[f.rng]);
+  return amSplit('sessions', { title:'탐지 내역', ph:'세션 ID · 기기 · IP · 여권번호', rows:amFiltered(), id:s => s.id,
+    tools:amSel('ten', '고객사', AM_TEN.map(t => [t.id, t.name]), f.ten) + amSel('rule', '룰', AM_RULES.map(r => [r.id, `${r.id} ${r.name}`]), f.rule) + amSel('iss', '발급국', Object.keys(AM_NAMES).map(c => [c, `${c} ${NAT[c] || ''}`]), f.iss)
+      + amSeg('am-frng', [['1h', '1시간'], ['6h', '6시간'], ['24h', '24시간'], ['', '전체']], f.rng),
+    right:can('am1/sessions', '엑셀로') ? `<button class="btn" data-act="am-export">${ic('download')}비식별 CSV</button>` : '',
+    chips:amSeg('am-fact', [['', '전체'], ...AM_ACTS.map(a => [a, AM_ACT[a][0]])].map(([k, l]) => [k, `${l} ${inR.filter(s => !k || s.act === k).length}`]), f.act)
+      + (f.ten || f.rule || f.iss ? `<button class="fchip" data-act="am-fclr">조건 해제 ${ic('x')}</button>` : ''),
+    cols:[['시각', 'num', s => amT(s.t)], ['세션', '', s => `<span class="mono strong">${s.id}</span>`], ['고객사', '', s => esc(amTn(s.ten))], ['발급국', '', s => natL(s.iss)], ['점수', '', s => amBar(s.score)], ['판정', '', s => amAct(s.act)], ['걸린 룰', '', s => `<span class="am-rcs">${s.hits.map(amRule).join('')}</span>`]],
+    detail:s => amSessDetail(s.id) });
 }
 
-/* ---------- 세션 상세 ---------- */
+/* ---------- 세션 상세 (탐지 내역 · 심사 큐 공통 상세) ---------- */
 const amCd = s => { const w = [7, 3, 1]; let t = 0; [...s].forEach((c, i) => { const v = c === '<' ? 0 : /\d/.test(c) ? +c : c.charCodeAt(0) - 55; t += v * w[i % 3]; }); return String(t % 10); };
 function amMrz(s) {
   const p = (x, n) => (x + '<'.repeat(n)).slice(0, n);
@@ -7696,37 +7730,35 @@ function amPassport(s, raw) {
     ${[['Surname', show(s.sur)], ['Given names', show(s.giv)], ['Passport No.', show(s.pno)], ['Date of birth', raw ? s.dob : '••••••'], ['Date of expiry', s.exp]].map(([k, v], i) => `<text x="108" y="${46 + i * 19}" class="k">${k}</text><text x="196" y="${46 + i * 19}" class="v">${esc(v)}</text>`).join('')}
     <rect x="10" y="150" width="320" height="56" rx="4" class="mz"/><text x="18" y="172" class="mrz">${esc(line(m.l1))}</text><text x="18" y="194" class="mrz">${esc(line(m.l2))}</text>${wm}</svg>`;
 }
-function amDetail(id) {
-  const s = amE(AM_SM[id]), raw = AMS.raw[id], tab = AMS.dtab, a = AMS.assign[id] || {}, rel = amAll().filter(x => x.id !== id && (x.dev === s.dev || x.pno === s.pno || x.ip === s.ip));
-  const bd = s.hits.map(h => { const r = AM_RM[h]; return [r, r.phase > 1 ? '2차' : r.mode === 'mon' ? '모니터링 (점수 미반영)' : r.hard ? '하드 룰 · 즉시 차단' : (r.pts > 0 ? '+' : '') + r.pts]; });
-  const isOpenRv = s.act === 'Review' && a.st !== 'done', m = amMrz(s);
-  const tabs = [['ov', '개요'], ['doc', '여권 · 얼굴'], ['tl', '타임라인'], ['raw', '원본 로그'], ['rel', `연관 세션 ${rel.length}`], ['hist', '조치 이력']];
-  const hist = AMS.audit.filter(x => x.tg === id);
+function amSessDetail(id) {
+  const s = amE(AM_SM[id]), raw = AMS.raw[id], a = AMS.assign[id] || {}, rel = amAll().filter(x => x.id !== id && (x.dev === s.dev || x.pno === s.pno || x.ip === s.ip)), hist = AMS.audit.filter(x => x.tg === id);
+  const tabs = amTabs('sess', [['ov', '개요'], ['doc', '여권 · 얼굴'], ['tl', '타임라인'], ['raw', '원본 로그'], ['rel', `연관 ${rel.length}`], ['hist', `이력 ${hist.length}`]]), tab = AMS.dtabs.sess;
+  const isOpenRv = s.act === 'Review' && a.st !== 'done' && a.st !== 'escalated';
   let body = '';
-  if (tab === 'ov') body = `<div class="g2e"><section class="card"><div class="card-h"><h3>점수 구성</h3><span class="sub">0–29 통과 · 30–59 추가 확인 · 60–79 심사 · 80+ 차단</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>룰</th><th>이름</th><th class="n">점수</th></tr></thead><tbody>${bd.map(([r, p]) => `<tr><td>${amRule(r.id)}</td><td>${esc(r.name)}<span class="sub">${esc(r.desc)}</span></td><td class="n">${p}</td></tr>`).join('') || amEmpty(3, '걸린 룰이 없습니다.')}</tbody><tfoot><tr><td colspan="2">합계 → 판정</td><td class="n">${s.score} → ${AM_ACT[AM_SM[id].act][0]}</td></tr></tfoot></table></div></section>
-    <section class="card"><div class="card-h"><h3>주요 신호 · 환경</h3></div><div class="card-b"><dl class="kv">
-      <dt>OCR 신뢰도</dt><dd class="num">${s.ocr}</dd><dt>얼굴 유사도</dt><dd class="num ${s.sim < AM_RM.C04.thr.v ? 'ab-up' : ''}">${s.sim} <span class="muted">(기준 ${AM_RM.C04.thr.v})</span></dd>
-      <dt>라이브니스</dt><dd class="num ${s.live < AM_RM.A06.thr.v ? 'ab-up' : ''}">${s.live} <span class="muted">(기준 ${AM_RM.A06.thr.v})</span></dd><dt>딥페이크 점수</dt><dd class="num ${s.deep >= AM_RM.A03.thr.v ? 'ab-up' : ''}">${s.deep}</dd>
-      <dt>NFC 칩</dt><dd>${badge(s.nfc, s.nfc === '성공' ? 'ok' : s.nfc === '불일치' ? 'bad' : '')}</dd><dt>기기 · OS</dt><dd class="mono">${s.dev} · ${s.os} · SDK ${s.sdk}</dd><dt>IP</dt><dd class="mono">${s.ip}</dd>
-      <dt>고객사</dt><dd>${esc(amTn(s.ten))} · 모드 ${AM_SET[s.ten].mode}</dd></dl></div></section></div>`;
-  if (tab === 'doc') body = `<div class="g2e"><section class="card"><div class="card-h"><h3>여권 이미지</h3><span class="sub">${raw ? '원본 열람 중 · 워터마크' : '기본은 비식별 표시'}</span><div class="r">${raw ? `<button class="btn btn-sm" data-act="am-hide" data-id="${id}">${ic('eye')}가리기</button>` : AM_SET[s.ten].mode === 'B' ? '<span class="muted">모드 B · 이미지는 고객사 보관</span>' : `<button class="btn btn-sm" data-act="am-raw" data-id="${id}">${ic('eye')}원본 보기</button>`}</div></div><div class="card-b">${amPassport(s, raw)}</div></section>
-    <section class="card"><div class="card-h"><h3>MRZ 체크디지트</h3><span class="sub">ICAO 9303 TD3</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>항목</th><th class="n">MRZ 값</th><th class="n">계산 값</th><th>결과</th></tr></thead><tbody>${m.checks.map(([l, c, k, ok]) => `<tr><td>${l}</td><td class="n mono">${c}</td><td class="n mono">${k}</td><td>${ok ? badge('일치', 'ok') : badge('불일치', 'bad')}</td></tr>`).join('')}</tbody></table></div>
-      <div class="card-b"><dl class="kv"><dt>여권 ↔ 셀피 유사도</dt><dd class="num">${s.sim}</dd><dt>라이브니스</dt><dd class="num">${s.live}</dd><dt>셀피 이미지</dt><dd class="muted">${raw ? '원본 열람 중 (데모에서는 표시 생략)' : '비식별 · 원본 보기로 열람'}</dd></dl></div></section></div>`;
+  if (tab === 'ov') {
+    const rv = isOpenRv ? amSec('rv', '심사 판정', 'alert', amCan('review', '심사 판정') ? `<p class="muted am-n" style="margin:0 0 4px">SLA ${AM_SET[s.ten].sla}분 · ${a.who ? '담당 ' + esc(a.who) : '미배정'} · 판정은 고객사 시스템에 콜백으로 전달되고 룰 오탐률에 반영됩니다.</p>
+      <select class="select" id="amrvc" aria-label="판정 사유 코드"><option value="">판정 사유 코드 선택</option>${AM_RC.map(([c, l]) => `<option value="${c}">${c} · ${l}</option>`).join('')}</select>
+      <div class="am-rvr"><button class="btn btn-p" data-act="am-rv" data-v="ok" data-id="${id}">${ic('check')}승인 (통과)</button><button class="btn btn-df" data-act="am-rv" data-v="no" data-id="${id}">${ic('x')}거절 (차단)</button><button class="btn" data-act="am-rv" data-v="esc" data-id="${id}">에스컬레이션</button></div>` : '<p class="muted">심사 판정 권한이 없습니다.</p>')
+      : a.st === 'done' ? `<div class="callout info am-co">${ic('check')}<div>심사 완료 · <b>${esc(a.dec)}</b> · ${esc(a.who)}</div></div>` : a.st === 'escalated' ? `<div class="callout warn am-co">${ic('alert')}<div>상위 심사자에게 에스컬레이션됨 · ${esc(a.who)}</div></div>` : '';
+    body = rv + amSec('sum', '판정 요약', 'shield', amRows([['판정', amAct(s.act) + (AMS.ov[id]?.act ? ' <span class="muted">수동 조치</span>' : '')], ['점수', amBar(s.score)], ['걸린 룰', `<span class="am-rcs">${s.hits.map(amRule).join('') || '—'}</span>`], ['고객사', `${esc(amTn(s.ten))} · 모드 ${AM_SET[s.ten].mode}`], ['발급국', natL(s.iss)], ['여권', `<span class="mono">${raw ? s.pno : amMask(s.pno)}</span>`], ['기기', `<span class="mono">${s.dev}</span> · ${s.os} · SDK ${s.sdk}`], ['IP', `<span class="mono">${s.ip}</span>`]]))
+      + amSec('score', '점수 구성', 'chart', `<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>룰</th><th>이름</th><th class="n">점수</th></tr></thead><tbody>${s.hits.map(h => { const r = AM_RM[h], p = r.phase > 1 ? '2차' : r.mode === 'mon' ? '모니터링' : r.hard ? '하드 · 차단' : (r.pts > 0 ? '+' : '') + r.pts; return `<tr><td>${amRule(r.id)}</td><td class="am-wrap">${esc(r.name)}</td><td class="n">${p}</td></tr>`; }).join('') || amEmpty(3, '걸린 룰이 없습니다.')}</tbody><tfoot><tr><td colspan="2">합계 → 판정</td><td class="n">${s.score} → ${AM_ACT[AM_SM[id].act][0]}</td></tr></tfoot></table></div><p class="muted am-n">0–29 통과 · 30–59 추가 확인 · 60–79 심사 · 80+ 차단 · 모니터링 룰은 점수 미반영</p>`)
+      + amSec('sig', '주요 신호', 'scan', amRows([['OCR 신뢰도', s.ocr], ['얼굴 유사도', `<span class="${s.sim < AM_RM.C04.thr.v ? 'ab-up' : ''}">${s.sim}</span> <span class="muted">기준 ${AM_RM.C04.thr.v}</span>`], ['라이브니스', `<span class="${s.live < AM_RM.A06.thr.v ? 'ab-up' : ''}">${s.live}</span> <span class="muted">기준 ${AM_RM.A06.thr.v}</span>`], ['딥페이크', `<span class="${s.deep >= AM_RM.A03.thr.v ? 'ab-up' : ''}">${s.deep}</span>`], ['NFC 칩', badge(s.nfc, s.nfc === '성공' ? 'ok' : s.nfc === '불일치' ? 'bad' : '')]]));
+  }
+  if (tab === 'doc') { const m = amMrz(s);
+    body = amSec('pp', '여권 이미지', 'passport', amPassport(s, raw) + `<p class="muted am-n">${raw ? '원본 열람 중 · 워터마크 표시 · 열람 기록됨' : '기본은 비식별 표시'}</p>`, raw ? `<button class="btn btn-sm" data-act="am-hide" data-id="${id}">${ic('eye')}가리기</button>` : AM_SET[s.ten].mode === 'B' ? '<span class="muted">모드 B · 고객사 보관</span>' : `<button class="btn btn-sm" data-act="am-raw" data-id="${id}">${ic('eye')}원본 보기</button>`)
+      + amSec('mrz', 'MRZ 체크디지트', 'scan', `<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>항목</th><th class="n">MRZ</th><th class="n">계산</th><th>결과</th></tr></thead><tbody>${m.checks.map(([l, c, k, ok]) => `<tr><td>${l}</td><td class="n mono">${c}</td><td class="n mono">${k}</td><td>${ok ? badge('일치', 'ok') : badge('불일치', 'bad')}</td></tr>`).join('')}</tbody></table></div>`)
+      + amSec('face', '얼굴', 'face', amRows([['여권 ↔ 셀피 유사도', s.sim], ['라이브니스', s.live], ['셀피 이미지', `<span class="muted">${raw ? '원본 열람 중 (데모 표시 생략)' : '비식별 · 원본 보기로 열람'}</span>`]])); }
   if (tab === 'tl') { const ev = [[0, 'SDK 세션 시작', `${s.os} · SDK ${s.sdk}`], [8, '여권 촬영 · OCR', `신뢰도 ${s.ocr}`], [14, 'MRZ 검증', s.badCd ? '체크디지트 불일치' : '정상'], [19, 'NFC 칩 판독', s.nfc], [31, '셀피 · 라이브니스', `라이브니스 ${s.live} · 딥페이크 ${s.deep}`], [33, '얼굴 비교', `유사도 ${s.sim}`], [34, '룰 엔진 판정', `${s.score}점 → ${AM_ACT[AM_SM[id].act][0]} · ${s.hits.join(', ') || '룰 없음'}`], [35, '판정 콜백 전송', `${amTn(s.ten)} · 200 OK`]];
-    body = `<section class="card"><div class="card-b"><ul class="am-tl">${ev.map(([sec, t, d]) => `<li><span class="num muted">${fDT(new Date(s.t + sec * 1000)).slice(11)}</span><b>${t}</b><span>${esc(d)}</span></li>`).join('')}${hist.map(h => `<li class="me"><span class="num muted">${fDT(new Date(h.t)).slice(11)}</span><b>${esc(h.what)}</b><span>${esc(h.u)} · ${esc(h.why)}</span></li>`).join('')}</ul></div></section>`; }
+    body = amSec('tl', '타임라인', 'clock', `<ul class="am-tl">${ev.map(([sec, t, d]) => `<li><span class="num muted">${fDT(new Date(s.t + sec * 1000)).slice(11)}</span><b>${t}</b><span>${esc(d)}</span></li>`).join('')}${hist.map(h => `<li class="me"><span class="num muted">${fDT(new Date(h.t)).slice(11)}</span><b>${esc(h.what)}</b><span>${esc(h.u)} · ${esc(h.why)}</span></li>`).join('')}</ul>`); }
   if (tab === 'raw') { const j = { sessionId:s.id, tenantId:s.ten, ts:new Date(s.t).toISOString(), device:{ id:s.dev, os:s.os, sdk:s.sdk, ip:s.ip }, document:{ issuer:s.iss, number:amMask(s.pno), mrzValid:!s.badCd, ocrConfidence:s.ocr, nfc:s.nfc }, face:{ similarity:s.sim, liveness:s.live, deepfakeScore:s.deep }, rules:s.hits, score:s.score, decision:AM_SM[id].act, override:AMS.ov[id] || null };
-    body = `<section class="card"><div class="card-h"><h3>원본 로그</h3><span class="sub">개인정보는 마스킹되어 저장 · 보관 ${AM_SET[s.ten].log}일</span><div class="r"><button class="btn btn-sm" data-act="am-copy">${ic('copy')}복사</button></div></div><pre class="am-json" id="amjson">${esc(JSON.stringify(j, null, 2))}</pre></section>`; }
-  if (tab === 'rel') body = `<section class="card"><div class="card-h"><h3>연관 세션</h3><span class="sub">같은 기기 · 여권 · IP · 관계 그래프는 3차</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>세션</th><th>연결</th><th>시각</th><th>고객사</th><th>판정</th><th>룰</th></tr></thead><tbody>${rel.slice(0, 30).map(x => `<tr data-act="am-go" data-h="#/am1/sessions?s=${x.id}"><td class="mono strong">${x.id}</td><td>${[x.dev === s.dev && '기기', x.pno === s.pno && '여권', x.ip === s.ip && 'IP'].filter(Boolean).map(v => `<span class="chip">${v}</span>`).join(' ')}</td><td class="num">${amT(x.t)}</td><td>${esc(amTn(x.ten))}</td><td>${amAct(x.act)}</td><td><span class="am-rcs">${x.hits.map(amRule).join('')}</span></td></tr>`).join('') || amEmpty(6, '연관 세션이 없습니다.')}</tbody></table></div></section>`;
-  if (tab === 'hist') body = `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>시각</th><th>사용자</th><th>행위</th><th>사유</th></tr></thead><tbody>${hist.map(h => `<tr><td class="num">${fDT(new Date(h.t)).slice(0, 16)}</td><td class="mono">${esc(h.u)}</td><td>${esc(h.what)}</td><td>${esc(h.why)}</td></tr>`).join('') || amEmpty(4, '조치 이력이 없습니다.')}</tbody></table></div></section>`;
-  const rvPanel = isOpenRv ? `<section class="card am-rv"><div class="card-h"><h3>심사 판정</h3><span class="sub">SLA ${AM_SET[s.ten].sla}분 · ${a.who ? '담당 ' + esc(a.who) : '미배정'}</span></div><div class="card-b">${amCan('review', '심사 판정') ? `<div class="am-rvr"><select class="select" id="amrvc" aria-label="판정 사유 코드"><option value="">판정 사유 코드 선택</option>${AM_RC.map(([c, l]) => `<option value="${c}">${c} · ${l}</option>`).join('')}</select>
-      <button class="btn btn-p" data-act="am-rv" data-v="ok" data-id="${id}">${ic('check')}승인 (통과)</button><button class="btn btn-df" data-act="am-rv" data-v="no" data-id="${id}">${ic('x')}거절 (차단)</button><button class="btn" data-act="am-rv" data-v="esc" data-id="${id}">에스컬레이션</button></div><p class="muted am-n">판정은 고객사 시스템에 콜백으로 전달되고 룰 오탐률에 반영됩니다.</p>` : '<p class="muted">심사 판정 권한이 없습니다.</p>'}</div></section>` : a.st === 'done' ? `<div class="callout info">${ic('check')}<div>심사 완료 · <b>${esc(a.dec)}</b> · ${esc(a.who)}</div></div>` : '';
+    body = amSec('raw', '원본 로그', 'log', `<pre class="am-json" id="amjson">${esc(JSON.stringify(j, null, 2))}</pre><p class="muted am-n">개인정보는 마스킹되어 저장 · 보관 ${AM_SET[s.ten].log}일</p>`, `<button class="btn btn-sm" data-act="am-copy">${ic('copy')}복사</button>`); }
+  if (tab === 'rel') body = amSec('rel', '연관 세션', 'link', `<p class="muted am-n" style="margin:0">같은 기기 · 여권 · IP · 관계 그래프는 3차</p><div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>세션</th><th>연결</th><th>판정</th><th>룰</th></tr></thead><tbody>${rel.slice(0, 30).map(x => `<tr><td>${amSLink(x.id)}<span class="sub">${amT(x.t)}</span></td><td>${[x.dev === s.dev && '기기', x.pno === s.pno && '여권', x.ip === s.ip && 'IP'].filter(Boolean).map(v => `<span class="chip">${v}</span>`).join(' ')}</td><td>${amAct(x.act)}</td><td><span class="am-rcs">${x.hits.map(amRule).join('')}</span></td></tr>`).join('') || amEmpty(4, '연관 세션이 없습니다.')}</tbody></table></div>`);
+  if (tab === 'hist') body = amSec('hist', '조치 이력', 'history', hist.length ? `<ul class="am-tl">${hist.map(h => `<li class="me"><span class="num muted">${fDT(new Date(h.t)).slice(5, 16)}</span><b>${esc(h.what)}</b><span>${esc(h.u)}${h.why ? ' · ' + esc(h.why) : ''}</span></li>`).join('')}</ul>` : '<p class="muted">조치 이력이 없습니다.</p>');
   const ub = AMS.blocks.find(b => b.on && b.sid === id);
-  return PH(`세션 ${id}`, `${amT(s.t)} · ${esc(amTn(s.ten))} · ${NAT[s.iss] || s.iss} 발급 여권`, `<a class="btn btn-ghost" href="#/am1/sessions">${ic('chevl')}목록</a>`
-    + (amCan('sessions', '차단') ? (s.act === 'Block' || ub ? `<button class="btn" data-act="am-unblock-s" data-id="${id}">${ic('lock')}차단 해제</button>` : `<button class="btn btn-d" data-act="am-block" data-id="${id}">${ic('lock')}차단</button>`) + `<button class="btn" data-act="am-bl" data-id="${id}">블랙리스트</button>` : '')
-    + (s.act !== 'Review' && amCan('sessions', '수정') ? `<button class="btn" data-act="am-toreview" data-id="${id}">심사로 전환</button>` : '')
-    + `<button class="btn" data-act="am-memo" data-id="${id}">${ic('memo')}메모</button>` + (s.act === 'Block' && !AMS.ap.some(x => x.sid === id) ? `<button class="btn" data-act="am-appeal" data-id="${id}">이의제기 접수</button>` : ''))
-  + `<div class="am-dh card"><div><span class="muted">판정</span>${amAct(s.act)}</div><div><span class="muted">점수</span><span class="am-scc">${amBar(s.score)}</span></div><div><span class="muted">걸린 룰</span><span class="am-rcs">${s.hits.map(amRule).join('') || '—'}</span></div><div><span class="muted">여권</span><span class="mono">${raw ? s.pno : amMask(s.pno)}</span></div><div><span class="muted">기기</span><span class="mono">${s.dev}</span></div></div>`
-  + rvPanel + `<nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" class="tab ${tab === k ? 'on' : ''}" data-act="am-dtab" data-v="${k}">${l}</button>`).join('')}</nav>` + body;
+  const foot = (amCan('sessions', '차단') ? (s.act === 'Block' || ub ? `<button class="btn btn-sm" data-act="am-unblock-s" data-id="${id}">${ic('lock')}차단 해제</button>` : `<button class="btn btn-sm btn-d" data-act="am-block" data-id="${id}">${ic('lock')}차단</button>`) + `<button class="btn btn-sm" data-act="am-bl" data-id="${id}">블랙리스트</button>` : '')
+    + (s.act !== 'Review' && amCan('sessions', '수정') ? `<button class="btn btn-sm" data-act="am-toreview" data-id="${id}">심사로 전환</button>` : '')
+    + `<span class="grow"></span><button class="btn btn-sm" data-act="am-memo" data-id="${id}">${ic('memo')}메모</button>` + (s.act === 'Block' && !AMS.ap.some(x => x.sid === id) ? `<button class="btn btn-sm" data-act="am-appeal" data-id="${id}">이의제기 접수</button>` : '');
+  return amAside(`<span class="mono">${id}</span> ${amAct(s.act)}`, `${amT(s.t)} · ${esc(amTn(s.ten))} · ${esc(NAT[s.iss] || s.iss)} 발급 여권`, body, foot, tabs);
 }
 
 /* ---------- 국가별 모니터링 ---------- */
@@ -7743,125 +7775,173 @@ function amSuggest(r) {
   if (r.ab < g.min || r.ratio < g.ratio) return null;
   return r.conc * 100 >= g.conc ? 'entity' : r.uniq >= g.uniq ? 'focus' : null;
 }
+const amWAt = c => AMS.watch.find(w => amWActive(w) && w.val === c);
+const amWChip = w => `<span class="am-fc">집중 ${w.lv}</span>`;
 function amCountry() {
   const span = AMS.crange === '6h' ? 6 * AM_H : 24 * AM_H, X = amAll().filter(s => s.t > AM_T0 - span), R = amCStats(X), ab = X.filter(amIsAbuse).length;
-  const sel = R.find(r => r.c === AMS.cSel) || R[0]; AMS.cSel = sel?.c || '';
-  const sug = R.map(r => [r, amSuggest(r)]).filter(x => x[1]), ed = amCan('country', '집중 모니터링 지정'), wAt = c => AMS.watch.find(w => amWActive(w) && w.val === c);
-  const wChip = w => `<span class="am-fc">집중 ${w.lv}</span>`;
-  let det = '';
-  if (sel) { const w = wAt(sel.c), hrs = Array.from({ length:12 }, (_, i) => { const a = AM_T0 - span + i * span / 12, x = sel.S.filter(s => s.t >= a && s.t < a + span / 12); return [x.filter(amIsAbuse).length, x.filter(s => s.act === 'Block').length]; }), mx = Math.max(1, ...hrs.map(h => h[0]));
-    const rc = {}; sel.A.forEach(s => s.hits.forEach(h => { if (h !== 'N01') rc[h] = (rc[h] || 0) + 1; })); const rt = Object.entries(rc).sort((a, b) => b[1] - a[1]).slice(0, 4);
-    const ent = sel.conc * 100 >= AM_FOCUS.conc && sel.ab >= 3;
-    det = `<section class="card am-cd"><div class="card-h"><h3>${natL(sel.c)} ${w ? wChip(w) : ''}</h3><div class="r"><button class="btn btn-sm" data-act="am-ciss" data-v="${sel.c}">${ic('log')}로그</button>${w ? '' : `<button class="btn btn-sm btn-p" data-act="am-wnew" data-v="${sel.c}" ${ed ? '' : 'disabled'}>${ic('eye')}집중 모니터링 지정</button>`}</div></div>
-      <div class="card-b"><div class="am-k3"><div><span>인증</span><b>${sel.n}</b></div><div><span>어뷰징</span><b>${sel.ab}</b><small>${amPct(sel.ab, sel.n)}</small></div><div><span>차단</span><b>${sel.blk}</b></div></div>
-      <h4 class="am-h4">집중도 <span class="muted">어뷰징이 몇 곳에 몰려 있는지</span></h4>
-      <div class="ab-rbars">${[['최다 여권', sel.tp, amMask(sel.tp?.v || '')], ['최다 기기', sel.td, sel.td?.v || '']].map(([l, t, v]) => `<div class="ab-rbar am-cb"><span>${l} <span class="mono">${esc(v || '—')}</span></span><span class="trk"><b style="width:${sel.ab && t ? t.n * 100 / sel.ab : 0}%"></b></span><span class="num">${t ? t.n : 0}/${sel.ab}</span></div>`).join('')}</div>
-      <p class="muted am-n">서로 다른 여권 ${sel.uniq}개</p>
-      ${ent ? `<div class="callout warn">${ic('alert')}<div>어뷰징 ${sel.ab}건 중 ${Math.max(sel.tp?.n || 0, sel.td?.n || 0)}건이 한 대상에서 나왔습니다. <b>국가 지정보다 대상 차단</b>이 맞습니다.${amCan('block', '차단 · 해제') ? ` <button class="btn btn-sm btn-d" data-act="am-went" data-v="${sel.c}">해당 여권 · 기기 차단</button>` : ''}</div></div>` : ''}
-      <h4 class="am-h4">시간별 어뷰징</h4><div class="am-mini">${hrs.map(([a, b]) => `<div><i class="b" style="height:${b / mx * 100}%"></i><i style="height:${(a - b) / mx * 100}%"></i></div>`).join('')}</div><div class="am-lgd"><span><i class="am-Review"></i>탐지</span><span><i class="am-Block"></i>차단</span></div>
-      <h4 class="am-h4">룰별</h4>${rt.map(([id, c]) => `<div class="am-rr"><span>${amRule(id)} ${esc(AM_RM[id].name)}</span><b class="num">${c}</b></div>`).join('') || '<p class="muted">—</p>'}
-      ${w ? `<div class="am-wbox"><b>집중 모니터링 ${w.lv}단계 · ${AM_WLV[w.lv][0]}</b><p class="muted">${w.ten === 'all' ? '전체 고객사' : esc(amTn(w.ten))} · ${AM_WLV[w.lv][1]} · ${Math.ceil((w.until - AM_T0) / 864e5)}일 남음</p><div class="ab-links"><button class="btn btn-sm" data-act="am-wext" data-v="${w.id}" ${ed ? '' : 'disabled'}>연장</button><button class="btn btn-sm" data-act="am-wend" data-v="${w.id}" ${ed ? '' : 'disabled'}>해제</button></div></div>` : ''}</div></section>`; }
-  const pend = AMS.watch.filter(w => w.st === 'pending');
-  return PH('국가별 모니터링', '여권 발급국 기준 · 행을 누르면 오른쪽에 상세. 국적만으로 자동 차단하지 않습니다.', `<span class="seg">${[['6h', '6시간'], ['24h', '24시간']].map(([k, l]) => `<button type="button" class="${AMS.crange === k ? 'on' : ''}" data-act="am-crng" data-v="${k}">${l}</button>`).join('')}</span>`)
-  + sug.map(([r, k]) => `<div class="callout ${k === 'focus' ? 'info' : 'warn'} am-sug">${ic(k === 'focus' ? 'eye' : 'alert')}<div><b>집중 모니터링 제안 · ${esc(NAT[r.c] || r.c)}</b> — 어뷰징 ${r.ab}건 · 전체의 ${amPct(r.ab, ab)} · 평균 대비 ${r.ratio.toFixed(1)}배 · 서로 다른 여권 ${r.uniq}개<br>${k === 'entity' ? `집중도 ${Math.round(r.conc * 100)}% — 한 대상이 대부분입니다. 대상 차단을 권장합니다.` : '여러 여권 · 기기에 분산된 급증입니다. 국가 단위 집중 모니터링을 권장합니다.'}</div><div class="ab-links">${k === 'entity' ? `<button class="btn btn-sm btn-d" data-act="am-went" data-v="${r.c}" ${amCan('block', '차단 · 해제') ? '' : 'disabled'}>대상 차단</button>` : `<button class="btn btn-sm btn-p" data-act="am-wnew" data-v="${r.c}" ${ed ? '' : 'disabled'}>지정</button>`}<button class="btn btn-sm" data-act="am-wdis" data-v="${r.c}">무시</button></div></div>`).join('')
-  + pend.map(w => `<div class="callout warn am-sug">${ic('clock')}<div><b>승인 대기</b> · ${esc(NAT[w.val] || w.val)} · ${w.lv}단계 ${AM_WLV[w.lv][0]} · ${w.ten === 'all' ? '전체 고객사' : esc(amTn(w.ten))} · 요청 ${esc(w.by)}</div><div class="ab-links"><button class="btn btn-sm btn-p" data-act="am-wappr" data-v="${w.id}" ${ed && w.by !== ME.id ? '' : 'disabled'}>승인</button></div></div>`).join('')
-  + KPIS([['탐지 국가', R.filter(r => r.ab).length, '개국', `전체 ${R.length}개국`, 'globe'], ['최다 국가', R[0] ? esc(NAT[R[0].c] || R[0].c) : '—', '', R[0] ? `${R[0].ab}건 · ${amPct(R[0].ab, ab)}` : '', 'alert'], ['집중 모니터링 중', AMS.watch.filter(amWActive).length, '건', AMS.watch.filter(amWActive).map(w => w.val).join(', ') || '—', 'eye'], ['국적 미확인', 0, '건', 'OCR 발급국 추출 실패', 'scan']])
-  + `<div class="am-cg"><section class="card"><div class="card-h"><h3>국가별 현황</h3><span class="sub">어뷰징 많은 순</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>국가</th><th class="n">인증</th><th class="n">어뷰징</th><th>비중</th><th class="n">평균 대비</th><th class="n">집중도</th><th class="n">차단</th><th>상태</th></tr></thead><tbody>
-    ${R.map(r => { const w = wAt(r.c), sg = amSuggest(r); return `<tr class="${sel && sel.c === r.c ? 'sel' : ''}" data-act="am-csel" data-v="${r.c}"><td>${natL(r.c)}</td><td class="n num">${r.n}</td><td class="n num strong">${r.ab}</td><td><span class="am-sb sm"><i class="Block" style="width:${r.share * 100}%"></i></span></td><td class="n num ${r.ratio >= AM_FOCUS.ratio && r.ab >= AM_FOCUS.min ? 'ab-up' : ''}">${r.ab ? r.ratio.toFixed(1) + '×' : '—'}</td><td class="n num ${r.conc * 100 >= AM_FOCUS.conc && r.ab >= 3 ? 'ab-up' : ''}">${r.ab ? Math.round(r.conc * 100) + '%' : '—'}</td><td class="n num">${r.blk}</td><td>${w ? wChip(w) : sg ? badge(sg === 'focus' ? '지정 제안' : '대상 차단 권장', sg === 'focus' ? 'info' : 'warn') : ''}</td></tr>`; }).join('')}</tbody></table></div></section>${det}</div>
-  <section class="card"><div class="card-h"><h3>집중 모니터링 목록</h3><span class="sub">기간 필수 · 만료 시 자동 해제 · 3단계는 다른 관리자 승인 · 모든 변경은 감사 로그</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>대상</th><th>범위</th><th>단계</th><th>기간</th><th>사유</th><th>지정 · 승인</th><th>상태</th></tr></thead><tbody>
-    ${AMS.watch.map(w => { const act = amWActive(w); return `<tr><td>${natL(w.val)}</td><td>${w.ten === 'all' ? '전체 고객사' : esc(amTn(w.ten))}${w.type ? ' · 유형 ' + w.type : ''}</td><td>${w.lv} · ${AM_WLV[w.lv][0]}</td><td class="num">${fDT(new Date(w.from)).slice(5, 16)} → ${fDT(new Date(w.until)).slice(5, 16)}</td><td>${esc(w.why)}</td><td class="mono">${esc(w.by)}${w.ap ? ' / ' + esc(w.ap) : ''}</td><td>${badge(w.st === 'pending' ? '승인 대기' : act ? '진행 중' : '종료', w.st === 'pending' ? 'warn' : act ? 'info' : '')}</td></tr>`; }).join('') || amEmpty(7, '지정된 대상이 없습니다.')}</tbody></table></div></section>`;
+  const sug = R.map(r => [r, amSuggest(r)]).filter(x => x[1]), ed = amCan('country', '집중 모니터링 지정'), pend = AMS.watch.filter(w => w.st === 'pending');
+  const top = !sug.length && !pend.length ? '' : `<div class="am-sugs">${sug.map(([r, k]) => `<div class="callout ${k === 'focus' ? 'info' : 'warn'} am-sug">${ic(k === 'focus' ? 'eye' : 'alert')}<div><b>집중 모니터링 제안 · ${esc(NAT[r.c] || r.c)}</b> — 어뷰징 ${r.ab}건 · 평균 대비 ${r.ratio.toFixed(1)}배 · 여권 ${r.uniq}개 · ${k === 'entity' ? `집중도 ${Math.round(r.conc * 100)}% → 대상 차단 권장` : '분산 급증 → 국가 단위 집중 모니터링 권장'}</div><span class="ab-links">${k === 'entity' ? `<button class="btn btn-sm btn-d" data-act="am-went" data-v="${r.c}" ${amCan('block', '차단 · 해제') ? '' : 'disabled'}>대상 차단</button>` : `<button class="btn btn-sm btn-p" data-act="am-wnew" data-v="${r.c}" ${ed ? '' : 'disabled'}>지정</button>`}<button class="btn btn-sm" data-act="am-wdis" data-v="${r.c}">무시</button></span></div>`).join('')}
+    ${pend.map(w => `<div class="callout warn am-sug">${ic('clock')}<div><b>승인 대기</b> · ${esc(NAT[w.val] || w.val)} · ${w.lv}단계 ${AM_WLV[w.lv][0]} · ${w.ten === 'all' ? '전체 고객사' : esc(amTn(w.ten))} · 요청 ${esc(w.by)}</div><span class="ab-links"><button class="btn btn-sm btn-p" data-act="am-wappr" data-v="${w.id}" ${ed && w.by !== ME.id ? '' : 'disabled'}>승인</button></span></div>`).join('')}</div>`;
+  return amSplit('country', { title:'국가별 모니터링', sub:'여권 발급국 기준 · 국적만으로 자동 차단하지 않습니다', ph:'국가 코드 · 국가명', top,
+    rows:R.filter(r => amHit('country', r.c, NAT[r.c] || '')), id:r => r.c,
+    tools:amSeg('am-crng', [['6h', '6시간'], ['24h', '24시간']], AMS.crange),
+    right:`<span class="muted am-tbn">어뷰징 ${ab}건 · 집중 모니터링 ${AMS.watch.filter(amWActive).length}건</span>`,
+    cols:[['국가', '', r => natL(r.c)], ['인증', 'n num', r => r.n], ['어뷰징', 'n num', r => `<b>${r.ab}</b>`], ['비중', '', r => `<span class="am-sb sm"><i class="Block" style="width:${r.share * 100}%"></i></span>`], ['평균 대비', 'n num', r => `<span class="${r.ratio >= AM_FOCUS.ratio && r.ab >= AM_FOCUS.min ? 'ab-up' : ''}">${r.ab ? r.ratio.toFixed(1) + '×' : '—'}</span>`], ['집중도', 'n num', r => `<span class="${r.conc * 100 >= AM_FOCUS.conc && r.ab >= 3 ? 'ab-up' : ''}">${r.ab ? Math.round(r.conc * 100) + '%' : '—'}</span>`], ['차단', 'n num', r => r.blk], ['상태', '', r => { const w = amWAt(r.c), s = amSuggest(r); return w ? amWChip(w) : s ? badge(s === 'focus' ? '지정 제안' : '대상 차단 권장', s === 'focus' ? 'info' : 'warn') : ''; }]],
+    detail:sel => amCountryDetail(sel, span, ed) });
+}
+function amCountryDetail(sel, span, ed) {
+  const tabs = amTabs('country', [['cd', '국가 상세'], ['wl', `집중 모니터링 목록 ${AMS.watch.length}`]]), w = amWAt(sel.c);
+  if (AMS.dtabs.country === 'wl') return amAside('집중 모니터링 목록', '기간 필수 · 만료 시 자동 해제 · 3단계는 다른 관리자 승인 · 모든 변경은 감사 로그', AMS.watch.map(x => { const act = amWActive(x); return amSec('w' + x.id, `${natL(x.val)} · ${x.lv}단계 ${AM_WLV[x.lv][0]}`, 'eye', amRows([['상태', badge(x.st === 'pending' ? '승인 대기' : act ? '진행 중' : '종료', x.st === 'pending' ? 'warn' : act ? 'info' : '')], ['범위', `${x.ten === 'all' ? '전체 고객사' : esc(amTn(x.ten))}${x.type ? ' · 유형 ' + x.type : ''}`], ['기간', `<span class="num">${fDT(new Date(x.from)).slice(5, 16)} → ${fDT(new Date(x.until)).slice(5, 16)}</span>`], ['사유', esc(x.why)], ['지정 · 승인', `<span class="mono">${esc(x.by)}${x.ap ? ' / ' + esc(x.ap) : ''}</span>`]]), act ? `<button class="btn btn-sm" data-act="am-wext" data-v="${x.id}" ${ed ? '' : 'disabled'}>연장</button><button class="btn btn-sm" data-act="am-wend" data-v="${x.id}" ${ed ? '' : 'disabled'}>해제</button>` : ''); }).join('') || '<p class="muted">지정된 대상이 없습니다.</p>', '', tabs);
+  const hrs = Array.from({ length:12 }, (_, i) => { const a = AM_T0 - span + i * span / 12, x = sel.S.filter(s => s.t >= a && s.t < a + span / 12); return [x.filter(amIsAbuse).length, x.filter(s => s.act === 'Block').length]; }), mx = Math.max(1, ...hrs.map(h => h[0]));
+  const rc = {}; sel.A.forEach(s => s.hits.forEach(h => { if (h !== 'N01') rc[h] = (rc[h] || 0) + 1; })); const rt = Object.entries(rc).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const ent = sel.conc * 100 >= AM_FOCUS.conc && sel.ab >= 3;
+  const body = `<div class="am-k3"><div><span>인증</span><b>${sel.n}</b></div><div><span>어뷰징</span><b>${sel.ab}</b><small>${amPct(sel.ab, sel.n)}</small></div><div><span>차단</span><b>${sel.blk}</b></div></div>`
+    + amSec('conc', '집중도 · 어뷰징이 몇 곳에 몰려 있는지', 'users', `<div class="ab-rbars">${[['최다 여권', sel.tp, amMask(sel.tp?.v || '')], ['최다 기기', sel.td, sel.td?.v || '']].map(([l, t, v]) => `<div class="ab-rbar am-cb"><span>${l} <span class="mono">${esc(v || '—')}</span></span><span class="trk"><b style="width:${sel.ab && t ? t.n * 100 / sel.ab : 0}%"></b></span><span class="num">${t ? t.n : 0}/${sel.ab}</span></div>`).join('')}</div><p class="muted am-n">서로 다른 여권 ${sel.uniq}개</p>
+      ${ent ? `<div class="callout warn am-co">${ic('alert')}<div>어뷰징 ${sel.ab}건 중 ${Math.max(sel.tp?.n || 0, sel.td?.n || 0)}건이 한 대상에서 나왔습니다. <b>국가 지정보다 대상 차단</b>이 맞습니다.</div></div>` : ''}`, ent && amCan('block', '차단 · 해제') ? `<button class="btn btn-sm btn-d" data-act="am-went" data-v="${sel.c}">대상 차단</button>` : '')
+    + amSec('hrs', '시간별 어뷰징', 'chart', `<div class="am-mini">${hrs.map(([a, b]) => `<div><i class="b" style="height:${b / mx * 100}%"></i><i style="height:${(a - b) / mx * 100}%"></i></div>`).join('')}</div><div class="am-lgd"><span><i class="am-Review"></i>탐지</span><span><i class="am-Block"></i>차단</span></div>`)
+    + amSec('rt', '룰별', 'shield', rt.map(([id, c]) => `<div class="am-rr"><span>${amRule(id)} ${esc(AM_RM[id].name)}</span><b class="num">${c}</b></div>`).join('') || '<p class="muted">—</p>')
+    + (w ? amSec('wb', `집중 모니터링 ${w.lv}단계 · ${AM_WLV[w.lv][0]}`, 'eye', `<p class="muted am-n" style="margin:0">${w.ten === 'all' ? '전체 고객사' : esc(amTn(w.ten))} · ${AM_WLV[w.lv][1]} · ${Math.ceil((w.until - AM_T0) / 864e5)}일 남음</p>`, `<button class="btn btn-sm" data-act="am-wext" data-v="${w.id}" ${ed ? '' : 'disabled'}>연장</button><button class="btn btn-sm" data-act="am-wend" data-v="${w.id}" ${ed ? '' : 'disabled'}>해제</button>`) : '');
+  return amAside(`${natL(sel.c)} ${w ? amWChip(w) : ''}`, `최근 ${span / AM_H}시간 · 어뷰징률 ${amPct(sel.ab, sel.n)} · 평균 대비 ${sel.ratio.toFixed(1)}배`, body,
+    `<button class="btn btn-sm" data-act="am-ciss" data-v="${sel.c}">${ic('log')}탐지 내역</button><span class="grow"></span>${w ? '' : `<button class="btn btn-sm btn-p" data-act="am-wnew" data-v="${sel.c}" ${ed ? '' : 'disabled'}>${ic('eye')}집중 모니터링 지정</button>`}`, tabs);
 }
 
 /* ---------- 심사 큐 ---------- */
+const AM_RQ = [['open', '처리 대기', r => r.st !== 'done'], ['mine', '내 담당', r => r.st !== 'done' && r.who === ME.id], ['un', '미배정', r => r.st === 'open'], ['done', '완료', r => r.st === 'done']];
 function amReviewPage() {
-  const all = amReview(), tabs = [['open', '처리 대기', r => r.st !== 'done'], ['mine', '내 담당', r => r.st !== 'done' && r.who === ME.id], ['un', '미배정', r => r.st === 'open'], ['done', '완료', r => r.st === 'done']];
-  const cur = tabs.find(t => t[0] === AMS.rq) || tabs[0], rows = all.filter(cur[2]).sort((a, b) => a.due - b.due);
-  return PH('심사 큐', '점수 60~79 또는 수동 전환된 세션. SLA 안에 승인 · 거절하면 고객사 시스템에 결과가 전달됩니다.', amCan('review', '심사 판정') ? `<button class="btn btn-p" data-act="am-next">${ic('chev')}다음 건 심사</button>` : '')
-  + `<div class="seg ab-tabs" role="tablist">${tabs.map(([k, l, f]) => `<button type="button" class="${cur[0] === k ? 'on' : ''}" data-act="am-rq" data-v="${k}">${l} <b class="num">${all.filter(f).length}</b></button>`).join('')}</div>
-  <section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>세션</th><th>고객사</th><th>발급국</th><th>점수</th><th>걸린 룰</th><th>SLA</th><th>담당</th><th>${cur[0] === 'done' ? '판정' : ''}</th></tr></thead><tbody>
-  ${rows.map(r => { const left = (r.due - AM_T0) / AM_MIN, pct = Math.max(0, Math.min(100, (1 - left / r.sla) * 100)); return `<tr data-act="am-go" data-h="#/am1/sessions?s=${r.s.id}"><td class="mono strong">${r.s.id}<span class="sub">${amT(r.s.t)}</span></td><td>${esc(amTn(r.s.ten))}</td><td>${natL(r.s.iss)}</td><td class="am-scc">${amBar(r.s.score)}</td><td><span class="am-rcs">${r.s.hits.map(amRule).join('')}</span></td>
-    <td>${r.st === 'done' ? '<span class="muted">—</span>' : `<span class="am-sla ${left < 0 ? 'over' : pct > 70 ? 'warn' : ''}"><i style="width:${pct}%"></i></span><span class="num ${left < 0 ? 'ab-up' : 'muted'}">${left < 0 ? `${Math.round(-left)}분 초과` : `${Math.round(left)}분 남음`}</span>`}</td>
-    <td>${r.who ? `<span class="mono">${esc(r.who)}</span>` : r.st === 'done' ? '' : amCan('review', '심사 판정') ? `<button class="btn btn-sm" data-act="am-take" data-id="${r.s.id}">가져오기</button>` : '<span class="muted">미배정</span>'}</td><td>${r.dec ? esc(r.dec) : r.st === 'escalated' ? badge('에스컬레이션', 'warn') : ''}</td></tr>`; }).join('') || amEmpty(8, '처리할 심사가 없습니다.')}</tbody></table></div></section>`;
+  const all = amReview(), cur = AM_RQ.find(t => t[0] === AMS.rq) || AM_RQ[0];
+  return amSplit('review', { title:'심사 큐', sub:'점수 60~79 또는 수동 전환 · SLA 안에 승인 · 거절', ph:'세션 ID · 고객사 · 발급국',
+    rows:all.filter(cur[2]).filter(r => amHit('review', r.s.id, amTn(r.s.ten), r.s.iss, NAT[r.s.iss] || '')).sort((a, b) => a.due - b.due), id:r => r.s.id,
+    tools:amSeg('am-rq', AM_RQ.map(([k, l, f]) => [k, `${l} ${all.filter(f).length}`]), cur[0]),
+    right:amCan('review', '심사 판정') ? `<button class="btn btn-p" data-act="am-next">${ic('chev')}다음 건 심사</button>` : '',
+    empty:'처리할 심사가 없습니다.',
+    cols:[['세션', '', r => `<span class="mono strong">${r.s.id}</span>`], ['고객사', '', r => esc(amTn(r.s.ten))], ['발급국', '', r => natL(r.s.iss)], ['점수', '', r => amBar(r.s.score)], ['걸린 룰', '', r => `<span class="am-rcs">${r.s.hits.map(amRule).join('')}</span>`],
+      ['SLA', '', r => { if (r.st === 'done') return `<span class="muted">${esc(r.dec || '')}</span>`; const left = (r.due - AM_T0) / AM_MIN, pct = Math.max(0, Math.min(100, (1 - left / r.sla) * 100)); return `<span class="am-sla ${left < 0 ? 'over' : pct > 70 ? 'warn' : ''}"><i style="width:${pct}%"></i></span><span class="num ${left < 0 ? 'ab-up' : 'muted'}">${left < 0 ? `${Math.round(-left)}분 초과` : `${Math.round(left)}분 남음`}</span>`; }],
+      ['담당', '', r => r.who ? `<span class="mono">${esc(r.who)}</span>` : r.st === 'done' ? '' : amCan('review', '심사 판정') ? `<button class="btn btn-sm" data-act="am-take" data-id="${r.s.id}">가져오기</button>` : '<span class="muted">미배정</span>'],
+      ['상태', '', r => r.st === 'done' ? badge('완료', 'ok') : r.st === 'escalated' ? badge('에스컬레이션', 'warn') : r.st === 'assigned' ? badge('검토중', 'info') : badge('대기', '')]],
+    detail:r => amSessDetail(r.s.id) });
 }
 
 /* ---------- 이의제기 ---------- */
 const AM_APS = { new:['접수', 'bad'], review:['검토중', 'info'], info:['추가자료 요청', 'warn'], accepted:['인용', 'ok'], rejected:['기각', ''] };
+const amApOpen = a => ['new', 'review', 'info'].includes(a.stt);
+const amApDue = a => a.t + (a.urg ? 4 : 24) * AM_H;
 function amAppeals() {
-  const ed = amCan('appeal', '이의제기 처리');
-  return PH('이의제기', '고객사가 차단 · 거절 판정에 이의를 제기한 티켓. 긴급 4시간 · 일반 24시간 안에 처리합니다.', '')
-  + `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>티켓</th><th>세션</th><th>고객사</th><th>사유</th><th>접수</th><th>처리 기한</th><th>상태</th><th></th></tr></thead><tbody>
-  ${AMS.ap.map(a => { const due = a.t + (a.urg ? 4 : 24) * AM_H, left = (due - AM_T0) / AM_H, open = ['new', 'review', 'info'].includes(a.stt);
-    return `<tr><td class="mono strong">${a.id}${a.urg ? ' ' + badge('긴급', 'bad') : ''}</td><td><a class="mono" href="#/am1/sessions?s=${a.sid}">${a.sid}</a></td><td>${esc(amTn(a.ten))}<span class="sub mono">${esc(a.by)}</span></td><td class="am-wrap">${esc(a.why)}${a.log.length ? `<span class="sub">${a.log.map(esc).join(' · ')}</span>` : ''}</td><td class="num">${amAgo(a.t)}</td><td class="num ${open && left < 0 ? 'ab-up' : ''}">${open ? (left < 0 ? `${Math.round(-left)}시간 초과` : `${Math.round(left)}시간 남음`) : '—'}</td><td>${badge(...AM_APS[a.stt])}</td>
-      <td>${open && ed ? `<span class="ab-links"><button class="btn btn-sm btn-p" data-act="am-ap" data-v="accept" data-id="${a.id}">인용</button><button class="btn btn-sm" data-act="am-ap" data-v="reject" data-id="${a.id}">기각</button><button class="btn btn-sm" data-act="am-ap" data-v="info" data-id="${a.id}">추가자료</button></span>` : ''}</td></tr>`; }).join('') || amEmpty(8, '이의제기가 없습니다.')}</tbody></table></div></section>
-  <div class="callout info">${ic('help')}<div>인용하면 차단이 해제되고 해당 세션은 <b>오탐</b>으로 집계되어 룰 오탐률에 반영됩니다. 기각 사유는 고객사에 전달되지만 탐지 로직 세부는 공개하지 않습니다. 고객사용 이의제기 화면(파트너 관리자)은 2차에서 연결합니다.</div></div>`;
+  const ed = amCan('appeal', '이의제기 처리'), tab = AMS.apTab || 'open', L = AMS.ap.filter(a => tab === 'all' || (tab === 'open' ? amApOpen(a) : !amApOpen(a)));
+  return amSplit('appeal', { title:'이의제기', sub:'긴급 4시간 · 일반 24시간 · 인용 시 차단 해제 + 오탐 집계', ph:'티켓 · 세션 · 고객사',
+    rows:L.filter(a => amHit('appeal', a.id, a.sid, amTn(a.ten), a.why)), id:a => a.id,
+    tools:amSeg('am-aptab', [['open', `처리 중 ${AMS.ap.filter(amApOpen).length}`], ['closed', `종결 ${AMS.ap.filter(a => !amApOpen(a)).length}`], ['all', '전체']], tab),
+    cols:[['티켓', '', a => `<span class="mono strong">${a.id}</span>${a.urg ? ' ' + badge('긴급', 'bad') : ''}`], ['세션', 'mono', a => a.sid], ['고객사', '', a => esc(amTn(a.ten))], ['접수', 'num', a => amAgo(a.t)],
+      ['처리 기한', 'num', a => { if (!amApOpen(a)) return '—'; const left = (amApDue(a) - AM_T0) / AM_H; return `<span class="${left < 0 ? 'ab-up' : ''}">${left < 0 ? `${Math.round(-left)}시간 초과` : `${Math.round(left)}시간 남음`}</span>`; }], ['상태', '', a => badge(...AM_APS[a.stt])]],
+    detail:a => amAside(`<span class="mono">${a.id}</span> ${badge(...AM_APS[a.stt])}${a.urg ? ' ' + badge('긴급', 'bad') : ''}`, `${esc(amTn(a.ten))} · 신청 ${esc(a.by)} · ${amAgo(a.t)}`,
+      amSec('ap', '이의제기 내용', 'message', amRows([['세션', amSLink(a.sid) + ' ' + amAct(amE(AM_SM[a.sid]).act)], ['고객사', esc(amTn(a.ten))], ['신청자', `<span class="mono">${esc(a.by)}</span>`], ['접수', fDT(new Date(a.t)).slice(0, 16)], ['처리 기한', `${fDT(new Date(amApDue(a))).slice(0, 16)} (${a.urg ? '긴급 4시간' : '일반 24시간'})`], ['사유', esc(a.why)]]))
+      + amSec('aplog', '처리 이력', 'history', a.log.length ? `<ul class="am-tl">${a.log.map(l => `<li class="me"><span></span><b>${esc(l.split(': ')[0])}</b><span>${esc(l.split(': ').slice(1).join(': '))}</span></li>`).join('')}</ul>` : '<p class="muted">처리 이력이 없습니다.</p>')
+      + `<div class="callout info am-co">${ic('help')}<div>기각 사유는 고객사에 전달되지만 탐지 로직 세부는 공개하지 않습니다. 고객사(파트너 관리자)용 신청 화면은 2차에 연결합니다.</div></div>`,
+      amApOpen(a) && ed ? `<button class="btn btn-sm" data-act="am-ap" data-v="info" data-id="${a.id}">추가자료 요청</button><span class="grow"></span><button class="btn btn-sm" data-act="am-ap" data-v="reject" data-id="${a.id}">기각</button><button class="btn btn-sm btn-p" data-act="am-ap" data-v="accept" data-id="${a.id}">인용</button>` : '') });
 }
 
 /* ---------- 차단 관리 ---------- */
+const AM_KIND = { session:'세션', device:'기기', passport:'여권', ip:'IP' };
 function amBlocks() {
   const t = AMS.btab, ed = amCan('block', '차단 · 해제'), act = AMS.blocks.filter(b => b.on);
-  const tabs = [['active', `적용 중 ${act.length}`], ['bl', `블랙리스트 ${AMS.bl.length}`], ['wl', `화이트리스트 ${AMS.wl.length}`], ['ended', '해제 · 만료']];
-  const KIND = { session:'세션', device:'기기', passport:'여권', ip:'IP' };
-  let body = '';
-  if (t === 'active' || t === 'ended') { const L = AMS.blocks.filter(b => t === 'active' ? b.on : !b.on);
-    body = `<table class="tbl"><thead><tr><th>ID</th><th>대상</th><th>룰</th><th>고객사</th><th>기간</th><th>조치자</th><th></th></tr></thead><tbody>${L.map(b => `<tr><td class="mono">${b.id}</td><td><span class="chip">${KIND[b.kind]}</span> <a class="mono" href="#/am1/sessions?s=${b.sid}">${esc(b.kind === 'session' ? b.val : amMask(b.val))}</a></td><td>${amRule(b.rule)} ${esc(AM_RM[b.rule]?.name || '')}</td><td>${esc(amTn(b.ten))}</td><td class="num">${amT(b.from)} → ${b.until ? amT(b.until) : '영구'}</td><td class="mono">${esc(b.by)}</td><td>${t === 'active' && ed ? `<button class="btn btn-sm" data-act="am-unblock" data-id="${b.id}">해제</button>` : ''}</td></tr>`).join('') || amEmpty(7, '항목이 없습니다.')}</tbody></table>`; }
-  if (t === 'bl') body = `<table class="tbl"><thead><tr><th>ID</th><th>대상</th><th>범위</th><th>근거</th><th>등록</th><th></th></tr></thead><tbody>${AMS.bl.map(b => `<tr><td class="mono">${b.id}</td><td><span class="chip">${KIND[b.kind]}</span> <span class="mono">${esc(amMask(b.val))}</span></td><td>${b.scope === 'shared' ? badge('교차 공유', 'info') : '자사만'} · ${esc(amTn(b.ten))}</td><td class="am-wrap">${esc(b.why)}</td><td class="num">${esc(b.by)} · ${amAgo(b.t)}</td><td>${ed ? `<button class="btn btn-sm btn-d" data-act="am-rbl" data-id="${b.id}">삭제</button>` : ''}</td></tr>`).join('') || amEmpty(6, '항목이 없습니다.')}</tbody></table>`;
-  if (t === 'wl') body = `<table class="tbl"><thead><tr><th>ID</th><th>기기 · IP</th><th>용도</th><th>고객사</th><th>만료일</th><th>등록</th></tr></thead><tbody>${AMS.wl.map(w => `<tr><td class="mono">${w.id}</td><td class="mono">${esc(w.val)}</td><td>${esc(w.why)}</td><td>${esc(amTn(w.ten))}</td><td class="num">${esc(w.until)}</td><td class="mono">${esc(w.by)}</td></tr>`).join('') || amEmpty(6, '항목이 없습니다.')}</tbody></table>`;
-  return PH('차단 관리', '룰 엔진 자동 차단 · 수동 차단 · 블랙리스트 · 화이트리스트. 해제는 사유가 필요하며 감사 로그에 남습니다.', ed ? (t === 'bl' ? `<button class="btn btn-p" data-act="am-bladd">${ic('plus')}블랙리스트 추가</button>` : t === 'wl' ? `<button class="btn btn-p" data-act="am-wladd">${ic('plus')}화이트리스트 추가</button>` : '') : '')
-  + `<nav class="tabs">${tabs.map(([k, l]) => `<button type="button" class="tab ${t === k ? 'on' : ''}" data-act="am-btab" data-v="${k}">${l}</button>`).join('')}</nav><section class="card"><div class="tbl-wrap">${body}</div></section>`;
+  const base = { title:'차단 관리', sub:'자동 · 수동 차단, 블랙리스트 · 화이트리스트 · 해제는 사유 필수', ph:'ID · 대상 값 · 고객사',
+    tools:amSeg('am-btab', [['active', `적용 중 ${act.length}`], ['bl', `블랙리스트 ${AMS.bl.length}`], ['wl', `화이트리스트 ${AMS.wl.length}`], ['ended', `해제 · 만료 ${AMS.blocks.length - act.length}`]], t),
+    right:ed ? (t === 'bl' ? `<button class="btn btn-p" data-act="am-bladd">${ic('plus')}블랙리스트 추가</button>` : t === 'wl' ? `<button class="btn btn-p" data-act="am-wladd">${ic('plus')}화이트리스트 추가</button>` : '') : '' };
+  if (t === 'bl') return amSplit('block', { ...base, rows:AMS.bl.filter(b => amHit('block', b.id, b.val, amTn(b.ten), b.why)), id:b => b.id,
+    cols:[['ID', 'mono', b => b.id], ['대상', '', b => `<span class="chip">${AM_KIND[b.kind]}</span> <span class="mono">${esc(amMask(b.val))}</span>`], ['범위', '', b => b.scope === 'shared' ? badge('교차 공유', 'info') : '자사만'], ['고객사', '', b => esc(amTn(b.ten))], ['등록', 'num', b => amAgo(b.t)]],
+    detail:b => amAside(`<span class="mono">${b.id}</span> ${badge('블랙리스트', 'bad')}`, `${AM_KIND[b.kind]} · ${esc(amTn(b.ten))}`, amSec('b', '블랙리스트 정보', 'lock', amRows([['대상', `<span class="chip">${AM_KIND[b.kind]}</span> <span class="mono">${esc(amMask(b.val))}</span>`], ['범위', b.scope === 'shared' ? '교차 공유 (참여 고객사)' : '자사만'], ['고객사', esc(amTn(b.ten))], ['근거', esc(b.why)], ['등록', `<span class="mono">${esc(b.by)}</span> · ${amAgo(b.t)}`]])) + `<p class="muted am-n">블랙리스트 대상은 C02 하드 룰로 즉시 차단됩니다.</p>`, ed ? `<span class="grow"></span><button class="btn btn-sm btn-d" data-act="am-rbl" data-id="${b.id}">${ic('trash')}삭제</button>` : '') });
+  if (t === 'wl') return amSplit('block', { ...base, rows:AMS.wl.filter(w => amHit('block', w.id, w.val, w.why)), id:w => w.id,
+    cols:[['ID', 'mono', w => w.id], ['기기 · IP', 'mono', w => esc(w.val)], ['용도', '', w => esc(w.why)], ['고객사', '', w => esc(amTn(w.ten))], ['만료일', 'num', w => esc(w.until)]],
+    detail:w => amAside(`<span class="mono">${w.id}</span> ${badge('화이트리스트', 'ok')}`, esc(amTn(w.ten)), amSec('w', '화이트리스트 정보', 'check', amRows([['기기 · IP', `<span class="mono">${esc(w.val)}</span>`], ['용도', esc(w.why)], ['고객사', esc(amTn(w.ten))], ['만료일', esc(w.until)], ['등록', `<span class="mono">${esc(w.by)}</span>`]])) + `<p class="muted am-n">B 계열(반복 · 속도) 룰에서 제외됩니다. 만료일이 지나면 자동 해제됩니다.</p>`) });
+  const L = AMS.blocks.filter(b => (t === 'active' ? b.on : !b.on) && amHit('block', b.id, b.val, b.sid, amTn(b.ten)));
+  return amSplit('block', { ...base, rows:L, id:b => b.id, empty:'항목이 없습니다.',
+    cols:[['ID', 'mono', b => b.id], ['대상', '', b => `<span class="chip">${AM_KIND[b.kind]}</span> <span class="mono">${esc(b.kind === 'session' ? b.val : amMask(b.val))}</span>`], ['룰', '', b => amRule(b.rule)], ['고객사', '', b => esc(amTn(b.ten))], ['기간', 'num', b => `${amT(b.from)} → ${b.until ? amT(b.until) : '영구'}`], ['조치자', 'mono', b => esc(b.by)]],
+    detail:b => amAside(`<span class="mono">${b.id}</span> ${badge(b.on ? '적용 중' : '해제', b.on ? 'bad' : '')}`, `${AM_KIND[b.kind]} · ${esc(amTn(b.ten))}`,
+      amSec('b', '차단 정보', 'lock', amRows([['대상', `<span class="chip">${AM_KIND[b.kind]}</span> <span class="mono">${esc(b.kind === 'session' ? b.val : amMask(b.val))}</span>`], ['근거 세션', amSLink(b.sid)], ['룰', `${amRule(b.rule)} ${esc(AM_RM[b.rule]?.name || '')}`], ['고객사', esc(amTn(b.ten))], ['시작', fDT(new Date(b.from)).slice(0, 16)], ['종료', b.until ? fDT(new Date(b.until)).slice(0, 16) : '영구'], ['조치자', `<span class="mono">${esc(b.by)}</span>`]])),
+      b.on && ed ? `<span class="grow"></span><button class="btn btn-sm" data-act="am-unblock" data-id="${b.id}">${ic('lock')}차단 해제</button>` : '') });
 }
 
 /* ---------- 룰 관리 ---------- */
 function amRules() {
-  const X = amAll().filter(s => s.t > AM_T0 - 24 * AM_H), ed = amCan('rule', '룰 변경');
+  const X = amAll().filter(s => s.t > AM_T0 - 24 * AM_H), ed = amCan('rule', '룰 변경'), ty = AMS.rty || '';
   const fp = id => { const d = amReview().filter(r => r.st === 'done' && r.s.hits.includes(id)); return d.length ? amPct(d.filter(r => r.s.fp).length, d.length) : '—'; };
-  return PH('룰 관리', '1차는 정해진 룰의 임계치 · 적용 모드만 바꿉니다. 바꾼 값은 이후 인증부터 적용되고 감사 로그에 남습니다.', '')
-  + `<div class="g2e"><section class="card"><div class="card-h"><h3>점수 구간 → 판정</h3><span class="sub">하드 룰은 점수와 관계없이 차단</span></div><div class="card-b"><div class="am-bands">${AM_BAND.map(([a, b, k]) => `<div class="am-band"><span class="am-sb"><i class="${k}" style="width:100%"></i></span><b>${a}${b > 100 ? '+' : '–' + b}</b>${amAct(k)}</div>`).join('')}</div></div></section>
-    <section class="card"><div class="card-h"><h3>2차 이후</h3></div><div class="card-b"><ul class="am-ul"><li>룰 생성 UI · 조건 편집</li><li>백테스트 (지난 30일 데이터로 영향 미리 보기)</li><li>4-eyes 승인 — 변경 요청 → 다른 Policy Admin 승인</li><li>C01 얼굴 1:N 중복 활성화 (법무 승인 고객사)</li></ul></div></section></div>`
-  + ['A', 'B', 'C', 'N'].map(ty => `<section class="card am-rg"><div class="card-h"><h3>${ty} · ${AM_TYPE[ty]}</h3></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>룰</th><th>설명</th><th>판정</th><th>임계치</th><th>모드</th><th class="n">24시간 적중</th><th class="n">오탐률</th></tr></thead><tbody>
-    ${AM_RULES.filter(r => r.t === ty).map(r => `<tr class="${r.phase > 1 ? 'is-del' : ''}"><td>${amRule(r.id)} <b>${esc(r.name)}</b></td><td class="am-wrap muted">${esc(r.desc)}</td><td>${r.hard ? badge('하드 · 즉시 차단', 'bad') : (r.pts > 0 ? '+' : '') + r.pts + '점'}</td>
-      <td>${r.thr ? `<input class="input am-thr" type="number" step="${r.thr.v < 1 ? 0.01 : 1}" min="${r.thr.min}" max="${r.thr.max}" value="${r.thr.v}" data-am="thr" data-id="${r.id}" ${ed && r.phase === 1 ? '' : 'disabled'} aria-label="${r.id} 임계치"> <span class="muted">${r.thr.u} (${r.thr.min}–${r.thr.max})</span>` : '<span class="muted">—</span>'}</td>
-      <td>${r.phase > 1 ? badge('2차', '') : `<select class="select am-mode" data-am="mode" data-id="${r.id}" ${ed ? '' : 'disabled'} aria-label="${r.id} 모드"><option value="on" ${r.mode === 'on' ? 'selected' : ''}>적용</option><option value="mon" ${r.mode === 'mon' ? 'selected' : ''}>모니터링</option></select>`}</td>
-      <td class="n num"><a href="#/am1/sessions" data-act="am-frule" data-v="${r.id}">${X.filter(s => s.hits.includes(r.id)).length}</a></td><td class="n num">${fp(r.id)}</td></tr>`).join('')}</tbody></table></div></section>`).join('')
-  + `<section class="card"><div class="card-h"><h3>집중 모니터링 제안 기준</h3><span class="sub">국가별 모니터링 화면의 제안 조건</span></div><div class="card-b"><div class="fgrid am-fg">${[['min', '최소 어뷰징 건수', 1, 100], ['ratio', '평균 대비 배수', 1, 10], ['uniq', '서로 다른 여권 수', 1, 50], ['conc', '대상 차단 권장 집중도 (%)', 10, 100], ['days', '기본 기간 (일)', 1, 30], ['max', '최대 기간 (일)', 1, 90]].map(([k, l, mn, mxv]) => `<div class="fld"><label>${l}</label><input class="input" type="number" step="${k === 'ratio' ? 0.1 : 1}" min="${mn}" max="${mxv}" value="${AM_FOCUS[k]}" data-am="focus" data-id="${k}" ${ed ? '' : 'disabled'}></div>`).join('')}</div></div></section>`;
+  const judge = r => r.hard ? badge('하드 · 즉시 차단', 'bad') : (r.pts > 0 ? '+' : '') + r.pts + '점';
+  return amSplit('rule', { title:'룰 관리', sub:'1차는 정해진 룰의 임계치 · 모드만 변경 · 이후 인증부터 적용', ph:'룰 코드 · 이름',
+    rows:AM_RULES.filter(r => (!ty || r.t === ty) && amHit('rule', r.id, r.name, r.desc)), id:r => r.id,
+    tools:amSeg('am-rty', [['', '전체'], ...Object.entries(AM_TYPE).map(([k, v]) => [k, `${k} ${v}`])], ty),
+    right:`<button class="btn" data-act="am-bands">${ic('settings')}점수 구간 · 제안 기준</button>`,
+    cols:[['룰', '', r => amRule(r.id)], ['이름', '', r => `<span class="${r.phase > 1 ? 'muted' : 'strong'}">${esc(r.name)}</span>`], ['판정', '', judge], ['임계치', 'num', r => r.thr ? `${r.thr.v} ${r.thr.u}` : '—'], ['모드', '', r => r.phase > 1 ? badge('2차', '') : r.mode === 'on' ? badge('적용', 'ok') : badge('모니터링', 'info')], ['24시간 적중', 'n num', r => X.filter(s => s.hits.includes(r.id)).length], ['오탐률', 'n num', r => fp(r.id)]],
+    detail:r => { const hits = X.filter(s => s.hits.includes(r.id)).slice(0, 8), dis = ed && r.phase === 1 ? '' : 'disabled';
+      return amAside(`${amRule(r.id)} ${esc(r.name)}`, `${r.t} · ${AM_TYPE[r.t]}${r.phase > 1 ? ' · 2차 활성 예정' : ''}`,
+        amSec('i', '룰 정보', 'shield', amRows([['설명', esc(r.desc)], ['판정', judge(r)], ['24시간 적중', `${X.filter(s => s.hits.includes(r.id)).length}건`], ['오탐률', fp(r.id)]]))
+        + amSec('set', '설정', 'settings', `${r.thr ? `<div class="fld"><label for="amthr">임계치 (${r.thr.u} · 허용 ${r.thr.min}–${r.thr.max})</label><input class="input" id="amthr" type="number" step="${r.thr.v < 1 ? 0.01 : 1}" min="${r.thr.min}" max="${r.thr.max}" value="${r.thr.v}" data-am="thr" data-id="${r.id}" ${dis}></div>` : ''}
+          <div class="fld"><label for="ammode">모드</label>${r.phase > 1 ? '<p class="muted am-n" style="margin:0">2차에 활성화 (법무 승인 고객사만)</p>' : `<select class="select" id="ammode" data-am="mode" data-id="${r.id}" ${dis}><option value="on" ${r.mode === 'on' ? 'selected' : ''}>적용 — 점수 · 판정에 반영</option><option value="mon" ${r.mode === 'mon' ? 'selected' : ''}>모니터링 — 기록만, 점수 미반영</option></select>`}</div>
+          <p class="muted am-n">바꾸면 바로 저장되고 감사 로그에 남습니다. 2차에서 4-eyes 승인 · 백테스트를 붙입니다.</p>`)
+        + amSec('h', '최근 적중 세션', 'log', hits.length ? `<div class="tbl-wrap"><table class="tbl compact"><tbody>${hits.map(s => `<tr><td>${amSLink(s.id)}</td><td class="num muted">${amT(s.t)}</td><td>${natL(s.iss)}</td><td>${amAct(s.act)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">24시간 적중이 없습니다.</p>'),
+        `<button class="btn btn-sm" data-act="am-frule" data-v="${r.id}">${ic('log')}탐지 내역에서 보기</button>`); } });
+}
+function amBandsModal() {
+  const ed = amCan('rule', '룰 변경');
+  openModal(MH('점수 구간 · 집중 모니터링 제안 기준', '하드 룰은 점수와 관계없이 차단 · 제안 기준은 국가별 모니터링 화면에 적용') + `<div class="m-b">
+    <div class="am-bands">${AM_BAND.map(([a, b, k]) => `<div class="am-band"><span class="am-sb"><i class="${k}" style="width:100%"></i></span><b>${a}${b > 100 ? '+' : '–' + b}</b>${amAct(k)}</div>`).join('')}</div>
+    <h4 class="am-h4">집중 모니터링 제안 기준</h4><div class="fgrid">${[['min', '최소 어뷰징 건수', 1, 100], ['ratio', '평균 대비 배수', 1, 10], ['uniq', '서로 다른 여권 수', 1, 50], ['conc', '대상 차단 권장 집중도 (%)', 10, 100], ['days', '기본 기간 (일)', 1, 30], ['max', '최대 기간 (일)', 1, 90]].map(([k, l, mn, mxv]) => `<div class="fld"><label>${l}</label><input class="input" type="number" step="${k === 'ratio' ? 0.1 : 1}" min="${mn}" max="${mxv}" value="${AM_FOCUS[k]}" data-am="focus" data-id="${k}" ${ed ? '' : 'disabled'}></div>`).join('')}</div>
+    <h4 class="am-h4">2차 이후</h4><ul class="am-ul"><li>룰 생성 UI · 조건 편집</li><li>백테스트 (지난 30일 데이터로 영향 미리 보기)</li><li>4-eyes 승인 — 변경 요청 → 다른 Policy Admin 승인</li><li>C01 얼굴 1:N 중복 활성화 (법무 승인 고객사)</li></ul></div>
+    <div class="m-f"><button class="btn btn-p" data-act="close-modal">닫기</button></div>`, { wide:true });
 }
 
 /* ---------- 고객사 정책 ---------- */
 const AM_ROLE_MAP = [['Viewer', '조회 전용', '대시보드 · 탐지 내역 조회 (비식별)'], ['Reviewer', '상담원 (CS) + 심사 판정', '심사 큐 판정 · 메모 · 원본 열람(사유 필수)'], ['Operator', '운영 관리자', '차단 · 해제 · 블랙리스트 · 이의제기 처리 · 집중 모니터링'], ['Policy Admin', '운영 관리자 + 룰 · 정책 변경', '룰 임계치 · 모드 · 고객사 정책'], ['Owner', 'SysAdmin', '전체 + 사용자 · 권한 관리']];
+const AM_PROF = { KR:'KR · 개인정보보호법', VN:'VN · PDPL', ID:'ID · PDP Law', JP:'JP · APPI', EU:'EU · GDPR' };
 function amSettings() {
-  const id = AMS.stTen, s = AM_SET[id], ed = amCan('setting', '정책 변경');
-  const sel = (k, l, opts, hint) => `<div class="fld"><label for="ams_${k}">${l}</label><select class="select" id="ams_${k}" data-am="set" data-id="${k}" ${ed ? '' : 'disabled'}>${opts.map(([v, t]) => `<option value="${v}" ${String(s[k]) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>${hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
-  const num = (k, l, mn, mx, hint) => `<div class="fld"><label for="ams_${k}">${l}</label><input class="input" type="number" id="ams_${k}" min="${mn}" max="${mx}" value="${s[k]}" data-am="set" data-id="${k}" ${ed ? '' : 'disabled'}>${hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
-  const grp = (t, inner) => `<section class="card"><div class="card-h"><h3>${t}</h3></div><div class="card-b"><div class="fgrid am-fg">${inner}</div></div></section>`;
-  return PH('고객사 정책', ed ? '바꾸면 바로 저장되고 감사 로그에 기록됩니다.' : '이 역할은 조회만 할 수 있습니다.', `<select class="select" data-am="stTen" aria-label="고객사">${AM_TEN.map(t => `<option value="${t.id}" ${t.id === id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`)
-  + grp('데이터와 규제', sel('prof', '규제 프로파일', [['KR', 'KR · 개인정보보호법'], ['VN', 'VN · PDPL'], ['ID', 'ID · PDP Law'], ['JP', 'JP · APPI'], ['EU', 'EU · GDPR']], '보관기간 · 1:N · 리전의 기본값과 허용 범위') + sel('region', '서버 리전', [['KR', 'KR'], ['SG', 'SG'], ['-', '고객사 환경']]) + sel('mode', '배포 모드', [['A', 'A · SIGNION 저장 · 관리'], ['B', 'B · 고객사 직접 관리']]) + num('img', '여권 · 셀피 이미지 보관 (일)', 0, 90) + num('log', '세션 로그 보관 (일)', 30, 1095))
-  + grp('탐지 기능', sel('cross', '교차 탐지 참여', [['on', '참여'], ['off', '미참여 (주지도 받지도 않음)']], '계약 조항 필요') + sel('n1', '얼굴 1:N (고객사 내부)', [['off', 'OFF'], ['on', 'ON (2차)']], '법무 승인 고객사만 · 동의 없는 세션은 실행 안 함') + sel('fail', '룰 엔진 장애 시', [['open', 'Fail-open · 통과 후 사후 분석'], ['closed', 'Fail-closed · 심사로 보냄']]))
-  + grp('심사와 알림', num('sla', '수동 심사 SLA (분)', 10, 4320, '10분 ~ 72시간') + sel('slaAct', 'SLA 초과 시', [['hold', '대기 유지 + 알림'], ['approve', '자동 승인'], ['reject', '자동 거절']]) + `<div class="fld"><label for="ams_grp">Critical 알림 수신 그룹</label><input class="input" id="ams_grp" value="${esc(s.grp)}" data-am="set" data-id="grp" ${ed ? '' : 'disabled'}></div>`)
-  + `<section class="card"><div class="card-h"><h3>역할 매핑</h3><span class="sub">기획서 5개 역할 ↔ 백오피스 권한관리 역할</span><div class="r"><a class="btn btn-sm btn-ghost" href="#/work/role">권한관리 ${ic('chev')}</a></div></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>기획서 역할</th><th>백오피스 역할</th><th>할 수 있는 일</th></tr></thead><tbody>${AM_ROLE_MAP.map(([a, b, c]) => `<tr><td class="strong">${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div></section>`;
+  const ed = amCan('setting', '정책 변경');
+  return amSplit('setting', { title:'고객사 정책', sub:ed ? '바꾸면 바로 저장되고 감사 로그에 기록됩니다' : '이 역할은 조회만 할 수 있습니다', ph:'고객사 ID · 이름',
+    rows:AM_TEN.filter(t => amHit('setting', t.id, t.name)), id:t => t.id,
+    right:`<button class="btn" data-act="am-rolemap">${ic('users')}역할 매핑</button>`,
+    cols:[['고객사', '', t => `<span class="strong">${esc(t.name)}</span> <span class="mono muted">${t.id}</span>`], ['배포 모드', '', t => AM_SET[t.id].mode === 'A' ? 'A · SIGNION 저장' : 'B · 고객사 저장'], ['리전', '', t => AM_SET[t.id].region], ['규제', '', t => AM_SET[t.id].prof], ['교차 탐지', '', t => AM_SET[t.id].cross === 'on' ? badge('참여', 'info') : '미참여'], ['심사 SLA', 'n num', t => AM_SET[t.id].sla + '분'], ['장애 시', '', t => AM_SET[t.id].fail === 'open' ? 'Fail-open' : 'Fail-closed']],
+    detail:t => { const s = AM_SET[t.id], dis = ed ? '' : 'disabled';
+      const sel = (k, l, opts, hint) => `<div class="fld"><label for="ams_${k}">${l}</label><select class="select" id="ams_${k}" data-am="set" data-id="${k}" data-t="${t.id}" ${dis}>${opts.map(([v, x]) => `<option value="${v}" ${String(s[k]) === String(v) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>${hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
+      const num = (k, l, mn, mx, hint) => `<div class="fld"><label for="ams_${k}">${l}</label><input class="input" type="number" id="ams_${k}" min="${mn}" max="${mx}" value="${s[k]}" data-am="set" data-id="${k}" data-t="${t.id}" ${dis}>${hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
+      return amAside(esc(t.name), `<span class="mono">${t.id}</span> · ${ed ? '항목을 바꾸면 바로 저장' : '조회 전용'}`,
+        amSec('d', '데이터와 규제', 'lock', sel('prof', '규제 프로파일', Object.entries(AM_PROF), '보관기간 · 1:N · 리전의 기본값과 허용 범위') + sel('region', '서버 리전', [['KR', 'KR'], ['SG', 'SG'], ['-', '고객사 환경']]) + sel('mode', '배포 모드', [['A', 'A · SIGNION 저장 · 관리'], ['B', 'B · 고객사 직접 관리']]) + num('img', '여권 · 셀피 이미지 보관 (일)', 0, 90) + num('log', '세션 로그 보관 (일)', 30, 1095))
+        + amSec('f', '탐지 기능', 'shield', sel('cross', '교차 탐지 참여', [['on', '참여'], ['off', '미참여 (주지도 받지도 않음)']], '계약 조항 필요') + sel('n1', '얼굴 1:N (고객사 내부)', [['off', 'OFF'], ['on', 'ON (2차)']], '법무 승인 고객사만 · 동의 없는 세션은 실행 안 함') + sel('fail', '룰 엔진 장애 시', [['open', 'Fail-open · 통과 후 사후 분석'], ['closed', 'Fail-closed · 심사로 보냄']]))
+        + amSec('r', '심사와 알림', 'bell', num('sla', '수동 심사 SLA (분)', 10, 4320, '10분 ~ 72시간') + sel('slaAct', 'SLA 초과 시', [['hold', '대기 유지 + 알림'], ['approve', '자동 승인'], ['reject', '자동 거절']]) + `<div class="fld"><label for="ams_grp">Critical 알림 수신 그룹</label><input class="input" id="ams_grp" value="${esc(s.grp)}" data-am="set" data-id="grp" data-t="${t.id}" ${dis}></div>`)); } });
+}
+function amRoleModal() {
+  openModal(MH('역할 매핑', '기획서 5개 역할 ↔ 백오피스 권한관리 역할 · 버튼 권한은 작업관리 › 권한관리에서 설정') + `<div class="m-b"><div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>기획서 역할</th><th>백오피스 역할</th><th>할 수 있는 일</th></tr></thead><tbody>${AM_ROLE_MAP.map(([a, b, c]) => `<tr><td class="strong">${a}</td><td>${b}</td><td class="am-wrap">${c}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="m-f"><a class="btn" href="#/work/role">권한관리</a><button class="btn btn-p" data-act="close-modal">닫기</button></div>`, { wide:true });
 }
 
 /* ---------- 감사 로그 ---------- */
 const AM_AK = { raw:'원본 열람', block:'차단', unblock:'해제', blacklist:'블랙리스트', rule:'룰 변경', policy:'정책', review:'심사', appeal:'이의제기', note:'메모', export:'다운로드', watch:'집중 모니터링' };
 function amAudit() {
-  const L = AMS.audit.filter(a => !AMS.af || a.k === AMS.af);
-  return PH('감사 로그', '변경 불가 저장 · 원본 열람 · 차단 · 룰 · 정책 변경 등 모든 조치. 백오피스 작업관리 › 감사LOG 에도 함께 남습니다.', `<select class="select" data-am="af" aria-label="유형"><option value="">전체 유형</option>${Object.entries(AM_AK).map(([k, v]) => `<option value="${k}" ${AMS.af === k ? 'selected' : ''}>${v}</option>`).join('')}</select>`)
-  + `<section class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>시각</th><th>사용자</th><th>유형</th><th>행위</th><th>대상</th><th>사유</th></tr></thead><tbody>${L.map(a => `<tr><td class="num">${fDT(new Date(a.t)).slice(0, 16)}</td><td class="mono">${esc(a.u)}</td><td>${badge(AM_AK[a.k] || a.k, ['raw', 'block', 'blacklist'].includes(a.k) ? 'warn' : '')}</td><td>${esc(a.what)}</td><td class="mono">${AM_SM[a.tg] ? `<a href="#/am1/sessions?s=${a.tg}">${a.tg}</a>` : esc(a.tg)}</td><td class="am-wrap">${esc(a.why)}</td></tr>`).join('') || amEmpty(6, '기록이 없습니다.')}</tbody></table></div></section>`;
+  AMS.audit.forEach((a, i) => a._id ||= 'AU' + (a.t + i));
+  return amSplit('audit', { title:'감사 로그', sub:'변경 불가 저장 · 작업관리 › 감사LOG에도 함께 기록', ph:'사용자 · 행위 · 대상 · 사유',
+    rows:AMS.audit.filter(a => (!AMS.af || a.k === AMS.af) && amHit('audit', a.u, a.what, a.tg, a.why)), id:a => a._id,
+    tools:`<select class="select ab-f" data-am="af" aria-label="유형"><option value="">유형 전체</option>${Object.entries(AM_AK).map(([k, v]) => `<option value="${k}" ${AMS.af === k ? 'selected' : ''}>${v}</option>`).join('')}</select>`,
+    empty:'기록이 없습니다.',
+    cols:[['시각', 'num', a => fDT(new Date(a.t)).slice(0, 16)], ['사용자', 'mono', a => esc(a.u)], ['유형', '', a => badge(AM_AK[a.k] || a.k, ['raw', 'block', 'blacklist'].includes(a.k) ? 'warn' : '')], ['행위', '', a => esc(a.what)], ['대상', 'mono', a => esc(a.tg)]],
+    detail:a => amAside(esc(a.what), `${fDT(new Date(a.t))} · ${esc(a.u)}`, amSec('a', '감사 기록', 'history', amRows([['시각', fDT(new Date(a.t))], ['사용자', `<span class="mono">${esc(a.u)}</span>`], ['유형', badge(AM_AK[a.k] || a.k, '')], ['행위', esc(a.what)], ['대상', AM_SM[a.tg] ? amSLink(a.tg) : `<span class="mono">${esc(a.tg || '—')}</span>`], ['사유 · 변경 내용', esc(a.why || '—')], ['접속 IP', `<span class="mono">${ME.ip}</span>`]])) + `<p class="muted am-n">감사 기록은 수정 · 삭제할 수 없습니다.</p>`) });
 }
 
 /* ---------- 이벤트 ---------- */
 function amAddBlock(s, kind = 'session', hours = 72) { AMS.blocks.unshift({ id:'BK-' + (5200 + AMS.blocks.length), kind, val:kind === 'device' ? s.dev : kind === 'passport' ? s.pno : kind === 'ip' ? s.ip : s.id, sid:s.id, rule:s.hits.find(h => h !== 'N01') || 'A06', ten:s.ten, from:Date.now(), until:hours ? Date.now() + hours * AM_H : 0, by:ME.id, on:true }); }
+const amNextReview = skip => amReview().filter(r => r.st !== 'done' && r.st !== 'escalated' && r.s.id !== skip && (!r.who || r.who === ME.id)).sort((a, b) => a.due - b.due)[0];
 const AM_ACTS_H = {
   'am-mok': () => { const o = AM_MD; if (!o) return; const v = {}; for (const f of o.fields) { const el = $('#amf_' + f.id); v[f.id] = f.type === 'check' ? el.checked : el.value.trim(); if (f.req && !v[f.id]) { toast(`「${f.label}」을(를) 입력하세요.`, true); el.focus(); return; } } if (o.on(v) === false) return; AM_MD = null; closeModal(); render(); },
   'am-go': a => amGo(a.dataset.h),
+  'am-gos': a => { amFocusSession(a.dataset.id); AMS.dtabs.sess = 'ov'; if (amKey() === 'sessions') render(); else amGo('#/am1/sessions'); },
+  'am-pick': (a, e) => { if (e.target.closest('button,a,input,select')) return; const k = amKey(); if (AMS.cur[k] === a.dataset.id) return; AMS.cur[k] = a.dataset.id; render(); },
+  'am-pg': a => { const k = amKey(), ids = AM_IDS[k] || [], per = AM_PER[k] || 12, ci = Math.max(0, ids.indexOf(AMS.cur[k])), pg = Math.max(0, Math.min(Math.ceil(ids.length / per) - 1, Math.floor(ci / per) + +a.dataset.d)); if (ids[pg * per]) { AMS.cur[k] = ids[pg * per]; render(); } },
+  'am-search': () => { AMS.q[amKey()] = $('#amq').value.trim(); render(); },
+  'am-qclr': () => { AMS.q[amKey()] = ''; render(); },
+  'am-dtab': a => { AMS.dtabs[amKey() === 'review' || amKey() === 'sessions' ? 'sess' : amKey()] = a.dataset.v; render(); },
   'am-ack': a => { AMS.acks[a.dataset.id] = ME.id; amLog('note', '알림 확인 (Ack)', a.dataset.id); render(); },
-  'am-frule': (a, e) => { e.preventDefault(); Object.assign(AMS.f, { act:'', ten:'', iss:'', q:'', rule:a.dataset.v, rng:'24h' }); AMS.pg = 0; amGo('#/am1/sessions'); render(); },
-  'am-ften': a => { Object.assign(AMS.f, { act:'', rule:'', iss:'', q:'', ten:a.dataset.v }); AMS.pg = 0; amGo('#/am1/sessions'); },
-  'am-ciss': a => { Object.assign(AMS.f, { act:'', rule:'', ten:'', q:'', iss:a.dataset.v, rng:AMS.crange }); AMS.pg = 0; amGo('#/am1/sessions'); },
-  'am-fact': a => { AMS.f.act = a.dataset.v; AMS.pg = 0; render(); },
-  'am-frng': a => { AMS.f.rng = a.dataset.v; AMS.pg = 0; render(); },
-  'am-fclr': () => { AMS.f = { act:'', ten:'', rule:'', iss:'', q:'', rng:AMS.f.rng }; AMS.pg = 0; render(); },
-  'am-pg': a => { AMS.pg += +a.dataset.v; render(); },
+  'am-frule': (a, e) => { e.preventDefault(); AMS.f = { act:'', ten:'', iss:'', rule:a.dataset.v, rng:'24h' }; AMS.q.sessions = ''; AMS.cur.sessions = null; if (amKey() === 'sessions') render(); else amGo('#/am1/sessions'); },
+  'am-ften': a => { AMS.f = { act:'', rule:'', iss:'', ten:a.dataset.v, rng:'24h' }; AMS.cur.sessions = null; amGo('#/am1/sessions'); },
+  'am-ciss': a => { AMS.f = { act:'', rule:'', ten:'', iss:a.dataset.v, rng:AMS.crange }; AMS.cur.sessions = null; amGo('#/am1/sessions'); },
+  'am-fact': a => { AMS.f.act = a.dataset.v; render(); },
+  'am-frng': a => { AMS.f.rng = a.dataset.v; render(); },
+  'am-fclr': () => { AMS.f = { act:AMS.f.act, ten:'', rule:'', iss:'', rng:AMS.f.rng }; render(); },
   'am-export': () => { const n = amFiltered().length; amLog('export', '비식별 CSV 내보내기', '탐지 내역', `${n}건`); toast(`${n}건 비식별 CSV — 데모에서는 파일을 만들지 않고 감사 로그에 기록합니다.`); },
-  'am-dtab': a => { AMS.dtab = a.dataset.v; render(); },
   'am-copy': () => { navigator.clipboard?.writeText($('#amjson').textContent); toast('복사했습니다.'); },
   'am-hide': a => { AMS.raw[a.dataset.id] = 0; render(); },
   'am-raw': a => { if (!amCan('sessions', '원본 열람')) return deny('am1/sessions', '원본 열람'); const id = a.dataset.id; amModal({ title:'원본 보기', desc:'열람자 · 시각 · 사유가 감사 로그에 남고 화면에 워터마크가 표시됩니다.', fields:[{ id:'why', label:'열람 사유', type:'select', opts:[['', '선택'], ['심사 판단', '심사 판단'], ['이의제기 검토', '이의제기 검토'], ['수사 협조', '수사 협조']], req:1 }], ok:'열람', on:v => { AMS.raw[id] = 1; amLog('raw', '원본 열람', id, v.why); } }); },
@@ -7869,29 +7949,33 @@ const AM_ACTS_H = {
   'am-unblock-s': a => { const id = a.dataset.id; amModal({ title:'차단 해제', desc:id, fields:[{ id:'why', label:'사유', type:'textarea', req:1 }], ok:'해제', on:v => { AMS.ov[id] = { ...(AMS.ov[id] || {}), act:'Allow' }; AMS.blocks.filter(b => b.sid === id).forEach(b => b.on = false); amLog('unblock', '차단 해제', id, v.why); toast('해제했습니다.'); } }); },
   'am-unblock': a => { const b = AMS.blocks.find(x => x.id === a.dataset.id); amModal({ title:'차단 해제', desc:`${b.id} · ${b.rule}`, fields:[{ id:'why', label:'사유', type:'textarea', req:1 }], ok:'해제', on:v => { b.on = false; AMS.ov[b.sid] = { ...(AMS.ov[b.sid] || {}), act:'Allow' }; amLog('unblock', '차단 해제 ' + b.id, b.sid, v.why); toast('해제했습니다.'); } }); },
   'am-bl': a => { const s = AM_SM[a.dataset.id]; amModal({ title:'블랙리스트 등록', fields:[{ id:'kind', label:'대상', type:'select', opts:[['device', '기기 ' + s.dev], ['passport', '여권 ' + amMask(s.pno)], ['ip', 'IP ' + s.ip]] }, { id:'scope', label:'범위', type:'select', opts:[['self', '자사만'], ['shared', '교차 공유 (참여 고객사)']] }, { id:'why', label:'근거', type:'textarea', req:1 }], ok:'등록', on:v => { AMS.bl.unshift({ id:'BL-' + (303 + AMS.bl.length), kind:v.kind, val:v.kind === 'device' ? s.dev : v.kind === 'passport' ? s.pno : s.ip, scope:v.scope, ten:s.ten, why:v.why, by:ME.id, t:Date.now() }); amLog('blacklist', '블랙리스트 등록', s.id, v.why); toast('등록했습니다.'); } }); },
-  'am-bladd': () => amModal({ title:'블랙리스트 추가', fields:[{ id:'kind', label:'대상', type:'select', opts:[['device', '기기'], ['passport', '여권'], ['ip', 'IP']] }, { id:'val', label:'값', req:1 }, { id:'ten', label:'고객사', type:'select', opts:AM_TEN.map(t => [t.id, t.name]) }, { id:'scope', label:'범위', type:'select', opts:[['self', '자사만'], ['shared', '교차 공유']] }, { id:'why', label:'근거', type:'textarea', req:1 }], ok:'추가', on:v => { AMS.bl.unshift({ id:'BL-' + (303 + AMS.bl.length), ...v, by:ME.id, t:Date.now() }); amLog('blacklist', '블랙리스트 등록', v.val, v.why); } }),
-  'am-wladd': () => amModal({ title:'화이트리스트 추가', desc:'QA 단말 · 매장 테스트 기기 등. 만료일 필수.', fields:[{ id:'val', label:'기기 ID 또는 IP', req:1 }, { id:'why', label:'용도', req:1 }, { id:'ten', label:'고객사', type:'select', opts:AM_TEN.map(t => [t.id, t.name]) }, { id:'until', label:'만료일', type:'date', req:1 }], ok:'추가', on:v => { AMS.wl.unshift({ id:'WL-' + (12 + AMS.wl.length), ...v, by:ME.id }); amLog('blacklist', '화이트리스트 등록', v.val, v.why); } }),
+  'am-bladd': () => amModal({ title:'블랙리스트 추가', fields:[{ id:'kind', label:'대상', type:'select', opts:[['device', '기기'], ['passport', '여권'], ['ip', 'IP']] }, { id:'val', label:'값', req:1 }, { id:'ten', label:'고객사', type:'select', opts:AM_TEN.map(t => [t.id, t.name]) }, { id:'scope', label:'범위', type:'select', opts:[['self', '자사만'], ['shared', '교차 공유']] }, { id:'why', label:'근거', type:'textarea', req:1 }], ok:'추가', on:v => { const id = 'BL-' + (303 + AMS.bl.length); AMS.bl.unshift({ id, ...v, by:ME.id, t:Date.now() }); AMS.cur.block = id; amLog('blacklist', '블랙리스트 등록', v.val, v.why); } }),
+  'am-wladd': () => amModal({ title:'화이트리스트 추가', desc:'QA 단말 · 매장 테스트 기기 등. 만료일 필수.', fields:[{ id:'val', label:'기기 ID 또는 IP', req:1 }, { id:'why', label:'용도', req:1 }, { id:'ten', label:'고객사', type:'select', opts:AM_TEN.map(t => [t.id, t.name]) }, { id:'until', label:'만료일', type:'date', req:1 }], ok:'추가', on:v => { const id = 'WL-' + (12 + AMS.wl.length); AMS.wl.unshift({ id, ...v, by:ME.id }); AMS.cur.block = id; amLog('blacklist', '화이트리스트 등록', v.val, v.why); } }),
   'am-rbl': a => { AMS.bl = AMS.bl.filter(x => x.id !== a.dataset.id); amLog('blacklist', '블랙리스트 삭제', a.dataset.id); toast('삭제했습니다.'); render(); },
-  'am-btab': a => { AMS.btab = a.dataset.v; render(); },
+  'am-btab': a => { AMS.btab = a.dataset.v; AMS.cur.block = null; render(); },
+  'am-aptab': a => { AMS.apTab = a.dataset.v; render(); },
+  'am-rty': a => { AMS.rty = a.dataset.v; render(); },
+  'am-bands': () => amBandsModal(),
+  'am-rolemap': () => amRoleModal(),
   'am-toreview': a => { AMS.ov[a.dataset.id] = { ...(AMS.ov[a.dataset.id] || {}), act:'Review' }; amLog('review', '심사로 전환', a.dataset.id); render(); },
   'am-memo': a => amModal({ title:'메모', fields:[{ id:'why', label:'내용', type:'textarea', req:1 }], ok:'저장', on:v => amLog('note', '메모', a.dataset.id, v.why) }),
   'am-appeal': a => { const s = AM_SM[a.dataset.id]; amModal({ title:'이의제기 접수 (고객사 대리 접수)', desc:'일반 24시간 · 긴급 4시간 안에 처리합니다.', fields:[{ id:'why', label:'사유', type:'textarea', req:1 }, { id:'urg', label:'긴급', type:'check', hint:'긴급 처리 (4시간)' }], ok:'접수', on:v => { const id = 'AP-' + (1001 + AMS.ap.length); AMS.ap.unshift({ id, sid:s.id, ten:s.ten, why:v.why, urg:v.urg, stt:'new', t:Date.now(), by:ME.id, log:[] }); amLog('appeal', '이의제기 접수 ' + id, s.id, v.why); toast(`${id} 접수됨`); } }); },
-  'am-rv': a => { const id = a.dataset.id, k = a.dataset.v, c = $('#amrvc').value; const s = AM_SM[id];
+  'am-rv': a => { const id = a.dataset.id, k = a.dataset.v, c = $('#amrvc').value, s = AM_SM[id];
     if (k !== 'esc' && !c) { toast('판정 사유 코드를 고르세요.', true); $('#amrvc').focus(); return; }
     if ((k === 'ok' && c.startsWith('FR')) || (k === 'no' && c.startsWith('OK'))) { toast('사유 코드와 판정이 맞지 않습니다.', true); return; }
-    if (k === 'esc') { AMS.assign[id] = { ...(AMS.assign[id] || {}), st:'escalated', who:AMS.assign[id]?.who || ME.id }; amLog('review', '에스컬레이션', id); toast('상위 심사자에게 넘겼습니다.'); render(); return; }
-    const ok = k === 'ok'; AMS.assign[id] = { who:AMS.assign[id]?.who || ME.id, st:'done', dec:(ok ? '승인 · ' : '거절 · ') + c, at:Date.now() }; AMS.ov[id] = { ...(AMS.ov[id] || {}), act:ok ? 'Allow' : 'Block', fp:ok ? 1 : 0 }; if (!ok) amAddBlock(s);
-    amLog('review', ok ? '심사 승인' : '심사 거절', id, c); toast('판정을 고객사 시스템에 전달했습니다.');
-    const nx = amReview().find(r => r.st !== 'done' && r.st !== 'escalated' && (!r.who || r.who === ME.id)); if (nx) amGo('#/am1/sessions?s=' + nx.s.id); else { amGo('#/am1/review'); } },
+    const nx = amNextReview(id);
+    if (k === 'esc') { AMS.assign[id] = { ...(AMS.assign[id] || {}), st:'escalated', who:AMS.assign[id]?.who || ME.id }; amLog('review', '에스컬레이션', id); toast('상위 심사자에게 넘겼습니다.'); }
+    else { const ok = k === 'ok'; AMS.assign[id] = { who:AMS.assign[id]?.who || ME.id, st:'done', dec:(ok ? '승인 · ' : '거절 · ') + c, at:Date.now() }; AMS.ov[id] = { ...(AMS.ov[id] || {}), act:ok ? 'Allow' : 'Block', fp:ok ? 1 : 0 }; if (!ok) amAddBlock(s); amLog('review', ok ? '심사 승인' : '심사 거절', id, c); toast('판정을 고객사 시스템에 전달했습니다.'); }
+    if (amKey() === 'review' && nx) { AMS.cur.review = nx.s.id; AMS.assign[nx.s.id] ||= { who:ME.id, st:'assigned' }; AMS.dtabs.sess = 'ov'; }
+    render(); },
   'am-rq': a => { AMS.rq = a.dataset.v; render(); },
-  'am-take': (a, e) => { e.stopPropagation(); AMS.assign[a.dataset.id] = { who:ME.id, st:'assigned' }; amLog('review', '심사 배정', a.dataset.id); render(); },
-  'am-next': () => { const r = amReview().filter(r => r.st !== 'done' && r.st !== 'escalated' && (!r.who || r.who === ME.id)).sort((a, b) => a.due - b.due)[0]; if (!r) { toast('처리할 심사가 없습니다.'); return; } AMS.assign[r.s.id] = { who:ME.id, st:'assigned' }; AMS.dtab = 'ov'; amGo('#/am1/sessions?s=' + r.s.id); },
+  'am-take': a => { AMS.assign[a.dataset.id] = { who:ME.id, st:'assigned' }; AMS.cur.review = a.dataset.id; amLog('review', '심사 배정', a.dataset.id); render(); },
+  'am-next': () => { const r = amNextReview(); if (!r) { toast('처리할 심사가 없습니다.'); return; } AMS.assign[r.s.id] = { who:ME.id, st:'assigned' }; AMS.rq = 'open'; AMS.cur.review = r.s.id; AMS.dtabs.sess = 'ov'; render(); },
   'am-ap': a => { const ap = AMS.ap.find(x => x.id === a.dataset.id), k = a.dataset.v;
     if (k === 'accept') amModal({ title:'이의제기 인용', desc:'차단을 해제하고 오탐으로 집계합니다.', fields:[{ id:'why', label:'사유', type:'textarea', req:1 }], ok:'인용', on:v => { ap.stt = 'accepted'; ap.log.push(`${ME.id}: ${v.why}`); AMS.ov[ap.sid] = { ...(AMS.ov[ap.sid] || {}), act:'Allow', fp:1 }; AMS.blocks.filter(b => b.sid === ap.sid).forEach(b => b.on = false); amLog('appeal', '이의제기 인용 ' + ap.id, ap.sid, v.why); toast('고객사에 결과 메일을 보냈습니다.'); } });
     if (k === 'reject') amModal({ title:'이의제기 기각', desc:'기각 사유는 전달되지만 탐지 로직 세부는 공개하지 않습니다.', fields:[{ id:'why', label:'고객사에 보낼 사유', type:'select', opts:['위변조 탐지 기준 충족', '다중 명의 시도 기준 충족', '제출 자료로 정상 여부 확인 불가'].map(x => [x, x]), req:1 }], ok:'기각', danger:1, on:v => { ap.stt = 'rejected'; ap.log.push(`${ME.id}: ${v.why}`); amLog('appeal', '이의제기 기각 ' + ap.id, ap.sid, v.why); } });
     if (k === 'info') amModal({ title:'추가자료 요청', fields:[{ id:'why', label:'요청 내용', type:'textarea', req:1 }], ok:'요청', on:v => { ap.stt = 'info'; ap.log.push(`${ME.id}: ${v.why}`); amLog('appeal', '추가자료 요청 ' + ap.id, ap.sid, v.why); } }); },
   'am-crng': a => { AMS.crange = a.dataset.v; render(); },
-  'am-csel': a => { AMS.cSel = a.dataset.v; render(); },
   'am-wdis': a => { AMS.dismiss[a.dataset.v] = 1; amLog('watch', '집중 모니터링 제안 무시 ' + a.dataset.v, a.dataset.v, '24시간'); render(); },
   'am-wnew': a => { const c = a.dataset.v; amModal({ title:`집중 모니터링 지정 · ${NAT[c] || c}`, desc:'범위를 좁힐수록 정상 고객 영향이 줄어듭니다. 국적만으로 자동 차단하지 않습니다.', fields:[{ id:'ten', label:'고객사 범위', type:'select', opts:[['all', '전체 고객사'], ...AM_TEN.map(t => [t.id, t.name])] }, { id:'type', label:'어뷰징 유형', type:'select', opts:[['', '전체 유형'], ['A', 'A · 위변조'], ['B', 'B · 반복 시도'], ['C', 'C · 명의도용']] }, { id:'lv', label:'단계', type:'select', opts:[1, 2, 3].map(n => [n, `${n} · ${AM_WLV[n][0]} — ${AM_WLV[n][1]}`]), full:1 }, { id:'days', label:`기간 (일, 최대 ${AM_FOCUS.max})`, type:'number', val:String(AM_FOCUS.days), req:1 }, { id:'why', label:'사유', type:'textarea', req:1 }], ok:'지정', on:v => {
       const d = Math.round(+v.days); if (!(d >= 1 && d <= AM_FOCUS.max)) { toast(`기간은 1~${AM_FOCUS.max}일입니다.`, true); return false; }
@@ -7903,26 +7987,29 @@ const AM_ACTS_H = {
   'am-went': a => { const c = a.dataset.v, r = amCStats(amAll().filter(s => s.t > AM_T0 - 24 * AM_H)).find(x => x.c === c); if (!r) return;
     amModal({ title:'대상 차단', desc:`${NAT[c] || c} 어뷰징의 대부분을 만든 여권 ${amMask(r.tp?.v || '')} · 기기 ${r.td?.v || ''} 를 차단합니다. 국가 전체에는 영향이 없습니다.`, fields:[{ id:'dur', label:'기간', type:'select', opts:[['72', '72시간'], ['168', '7일']] }, { id:'why', label:'사유', type:'textarea', req:1, val:`${c} 집중도 ${Math.round(r.conc * 100)}% · 단일 대상 반복 시도` }], ok:'차단', danger:1, on:v => { const s = r.A[0]; if (r.td) amAddBlock({ ...s, dev:r.td.v }, 'device', +v.dur); if (r.tp) amAddBlock({ ...s, pno:r.tp.v }, 'passport', +v.dur); AMS.dismiss[c] = 1; amLog('block', '대상 차단 (국가 지정 대신) ' + c, s.id, v.why); toast('여권과 기기를 차단했습니다.'); } }); },
 };
-document.addEventListener('click', e => { const a = e.target.closest('[data-act^="am-"]'); if (!a || !AM_ACTS_H[a.dataset.act]) return; if (!route().startsWith('am1/') && a.dataset.act !== 'am-mok') return; if (a.dataset.act !== 'am-frule') e.preventDefault(); AM_ACTS_H[a.dataset.act](a, e); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-act^="am-"]'); if (!a || !AM_ACTS_H[a.dataset.act]) return; if (!route().startsWith('am1/')) return; if (a.tagName === 'A' || a.dataset.act !== 'am-pick') e.preventDefault(); AM_ACTS_H[a.dataset.act](a, e); });
 document.addEventListener('change', e => { const t = e.target, k = t.dataset?.am; if (!k || !route().startsWith('am1/')) return;
-  if (['ten', 'rule', 'iss'].includes(k)) { AMS.f[k] = t.value; AMS.pg = 0; render(); return; }
-  if (k === 'stTen') { AMS.stTen = t.value; render(); return; }
+  if (['ten', 'rule', 'iss'].includes(k)) { AMS.f[k] = t.value; render(); return; }
   if (k === 'af') { AMS.af = t.value; render(); return; }
   if (k === 'thr') { const r = AM_RM[t.dataset.id], v = +t.value; if (isNaN(v) || v < r.thr.min || v > r.thr.max) { toast(`허용 범위 ${r.thr.min}–${r.thr.max} 밖입니다.`, true); render(); return; } const from = r.thr.v; r.thr.v = v; amLog('rule', '룰 변경 ' + r.id, r.id, `임계치 ${from} → ${v}`); toast(`${r.id} 임계치를 ${v}(으)로 바꿨습니다. 이후 인증부터 적용됩니다.`); render(); return; }
   if (k === 'mode') { const r = AM_RM[t.dataset.id], from = r.mode; r.mode = t.value; amLog('rule', '룰 변경 ' + r.id, r.id, `모드 ${from === 'on' ? '적용' : '모니터링'} → ${t.value === 'on' ? '적용' : '모니터링'}`); toast(`${r.id} 모드를 바꿨습니다.`); render(); return; }
-  if (k === 'focus') { const id = t.dataset.id, v = +t.value; if (isNaN(v) || v < +t.min || v > +t.max) { toast(`허용 범위 ${t.min}–${t.max}`, true); render(); return; } const from = AM_FOCUS[id]; AM_FOCUS[id] = v; amLog('watch', '집중 모니터링 기준 변경', 'focus', `${id}: ${from} → ${v}`); toast('저장했습니다.'); render(); return; }
-  if (k === 'set') { const id = t.dataset.id, s = AM_SET[AMS.stTen]; let v = t.type === 'number' ? +t.value : t.value; if (id === 'sla' && (v < 10 || v > 4320)) { toast('심사 SLA는 10~4320분입니다.', true); render(); return; } if (id === 'grp' && !v) { toast('수신 그룹은 비울 수 없습니다.', true); render(); return; } const from = s[id]; s[id] = v; amLog('policy', '정책 변경 · ' + amTn(AMS.stTen), AMS.stTen, `${id}: ${from} → ${v}`); toast('저장했습니다.'); render(); }
+  if (k === 'focus') { const id = t.dataset.id, v = +t.value; if (isNaN(v) || v < +t.min || v > +t.max) { toast(`허용 범위 ${t.min}–${t.max}`, true); t.value = AM_FOCUS[id]; return; } const from = AM_FOCUS[id]; AM_FOCUS[id] = v; amLog('watch', '집중 모니터링 기준 변경', 'focus', `${id}: ${from} → ${v}`); toast('저장했습니다.'); return; }
+  if (k === 'set') { const id = t.dataset.id, tid = t.dataset.t, s = AM_SET[tid]; let v = t.type === 'number' ? +t.value : t.value; if (id === 'sla' && (v < 10 || v > 4320)) { toast('심사 SLA는 10~4320분입니다.', true); render(); return; } if (id === 'grp' && !v) { toast('수신 그룹은 비울 수 없습니다.', true); render(); return; } const from = s[id]; s[id] = v; amLog('policy', '정책 변경 · ' + amTn(tid), tid, `${id}: ${from} → ${v}`); toast('저장했습니다.'); render(); }
 });
-let amQT; document.addEventListener('input', e => { if (e.target.id !== 'amq') return; clearTimeout(amQT); amQT = setTimeout(() => { AMS.f.q = e.target.value; AMS.pg = 0; const p = e.target.selectionStart; render(); const q = $('#amq'); if (q) { q.focus(); q.setSelectionRange(p, p); } }, 250); });
+document.addEventListener('keydown', e => {
+  if (!route().startsWith('am1/')) return;
+  if (e.key === 'Enter' && e.target.id === 'amq') { e.preventDefault(); AMS.q[amKey()] = e.target.value.trim(); render(); return; }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.target.closest?.('input,select,textarea') && !$('#modal.on')) { const k = amKey(), ids = AM_IDS[k]; if (!ids?.length || !$('.am-md')) return; e.preventDefault(); const i = Math.max(0, Math.min(ids.length - 1, ids.indexOf(AMS.cur[k]) + (e.key === 'ArrowDown' ? 1 : -1))); if (ids[i] !== AMS.cur[k]) { AMS.cur[k] = ids[i]; render(); } }
+});
 
 document.head.insertAdjacentHTML('beforeend', `<style>
 .am-scope{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:-4px 0 16px;border:1px solid var(--brand-100);background:var(--brand-50);border-radius:10px;font-size:12.5px;color:var(--ink-2)}
 .am-scope .i{width:16px;height:16px;color:var(--brand)} .am-scope b{color:var(--brand)} .am-scope-n{margin-left:auto;color:var(--muted)}
-.am-rcs{display:inline-flex;gap:4px;flex-wrap:wrap}
+.am-rcs{display:inline-flex;gap:4px;flex-wrap:nowrap}
 .am-rc{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11.5px;font-weight:700;background:var(--warn-bg);color:var(--warn)}
 .am-rc.h{background:var(--bad-bg);color:var(--bad)} .am-rc.m{background:var(--neutral-bg);color:var(--ink-2);border:1px dashed var(--line)}
 .am-scc{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.am-sb{display:inline-block;width:64px;height:6px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line-2);overflow:hidden;vertical-align:middle} .am-sb.sm{width:80px}
+.am-sb{display:inline-block;width:56px;height:6px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line-2);overflow:hidden;vertical-align:middle} .am-sb.sm{width:72px}
 .am-sb i{display:block;height:100%}
 .am-sb i.Allow,.am-Allow{background:#9FB4D6;fill:#9FB4D6} .am-sb i.Challenge,.am-Challenge{background:var(--info);fill:var(--info)} .am-sb i.Review,.am-Review{background:var(--warn);fill:var(--warn)} .am-sb i.Block,.am-Block{background:var(--bad);fill:var(--bad)}
 .am-gl{stroke:var(--line-2)} .am-ax{fill:var(--muted);font-size:11px}
@@ -7931,32 +8018,35 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .am-ali{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
 .am-ali a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .am-ali a:hover{color:var(--brand)} .am-ali.ack{opacity:.6}
 .am-lv{font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px} .am-lv.Critical{background:var(--bad-bg);color:var(--bad)} .am-lv.Warning{background:var(--warn-bg);color:var(--warn)}
-.am-pg{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px}
-.am-dh{display:flex;flex-wrap:wrap;gap:12px 28px;padding:14px 20px;margin-bottom:16px} .am-dh>div{display:flex;flex-direction:column;gap:6px;font-size:13px} .am-dh .muted{font-size:12px}
-.am-rv{margin-bottom:16px;border-color:var(--warn)} .am-rvr{display:flex;gap:8px;flex-wrap:wrap} .am-rvr .select{min-width:260px} .am-n{font-size:12.5px;margin:8px 0 0}
-.am-pp{width:100%;max-width:440px;display:block} .am-pp .bg{fill:var(--surface-2);stroke:var(--line)} .am-pp .h{font-size:11px;font-weight:700;fill:var(--brand);letter-spacing:.08em}
+.am-md .po-lh .seg button{height:24px;font-size:12px}
+.am-md .po-lh .fchip{margin-left:2px}
+.am-tbn{font-size:12.5px}
+.am-rvr{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px} .am-rvr .btn{flex:1 1 auto} .am-n{font-size:12px;margin:8px 0 0}
+#amrvc{width:100%}
+.am-co{margin:0 0 14px}
+.am-sl{color:var(--brand);text-decoration:none} .am-sl:hover{text-decoration:underline}
+.am-pp{width:100%;max-width:420px;display:block} .am-pp .bg{fill:var(--surface-2);stroke:var(--line)} .am-pp .h{font-size:11px;font-weight:700;fill:var(--brand);letter-spacing:.08em}
 .am-pp .ph{fill:var(--neutral-bg);stroke:var(--line)} .am-pp .fc{fill:#B9C6DA} .am-pp .mk{font-size:10px;fill:var(--muted)} .am-pp .k{font-size:9px;fill:var(--muted)} .am-pp .v{font-size:11px;fill:var(--ink);font-weight:600}
 .am-pp .mz{fill:var(--surface)} .am-pp .mrz{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:10.4px;fill:var(--ink);letter-spacing:.02em} .am-pp .am-wm{font-size:13px;fill:var(--bad);opacity:.35;font-weight:700;text-anchor:middle}
-.am-tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:12px}
-.am-tl li{display:grid;grid-template-columns:70px 150px minmax(0,1fr);gap:10px;font-size:13px;position:relative} .am-tl li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--brand)} .am-tl li.me::before{background:var(--warn);border-color:var(--warn)} .am-tl li span:last-child{color:var(--ink-2)}
-.am-json{margin:0;padding:16px 20px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;line-height:1.6;overflow:auto;max-height:460px;background:var(--surface-2)}
-.am-cg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-bottom:16px;align-items:start} .am-cd{position:sticky;top:76px}
-.am-k3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px} .am-k3>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px} .am-k3 span{font-size:12px;color:var(--ink-2)} .am-k3 b{font-size:20px} .am-k3 small{font-size:11.5px;color:var(--muted)}
-.am-h4{font-size:13px;margin:16px 0 8px} .am-h4 .muted{font-weight:400;font-size:12px}
+.am-tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:10px}
+.am-tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 10px;font-size:13px;position:relative} .am-tl li>span:last-child{grid-column:2;color:var(--ink-2);font-size:12.5px}
+.am-tl li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--brand)} .am-tl li.me::before{background:var(--warn);border-color:var(--warn)}
+.am-json{margin:0;padding:12px;border-radius:8px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.55;overflow:auto;max-height:420px;background:var(--surface-2)}
+.am-k3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px} .am-k3>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px} .am-k3 span{font-size:12px;color:var(--ink-2)} .am-k3 b{font-size:20px} .am-k3 small{font-size:11.5px;color:var(--muted)}
+.am-h4{font-size:13px;margin:16px 0 8px}
 .am-cb{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto!important;cursor:default}
 .am-mini{display:flex;align-items:flex-end;gap:4px;height:64px;border-bottom:1px solid var(--line)} .am-mini>div{flex:1;height:100%;display:flex;flex-direction:column-reverse} .am-mini i{display:block;background:var(--warn)} .am-mini i.b{background:var(--bad)}
 .am-rr{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
 .am-fc{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:11.5px;font-weight:700;background:var(--info-bg);color:var(--info);border:1px solid color-mix(in srgb,var(--info) 30%,transparent)}
-.am-wbox{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--info-bg)} .am-wbox p{margin:4px 0 10px;font-size:12.5px}
-.am-sug{margin-bottom:12px;align-items:center} .am-sug>div:first-of-type{flex:1}
-.am-sla{display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line-2);overflow:hidden;vertical-align:middle;margin-right:8px} .am-sla i{display:block;height:100%;background:var(--ok)} .am-sla.warn i{background:var(--warn)} .am-sla.over i{background:var(--bad)}
-.am-wrap{white-space:normal!important;min-width:220px;max-width:420px}
+.am-sugs{display:grid;gap:6px} .am-sugs:empty{display:none}
+.am-sug{align-items:center;padding:8px 12px;font-size:12.5px} .am-sug>div{flex:1}
+.am-sla{display:inline-block;width:52px;height:6px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line-2);overflow:hidden;vertical-align:middle;margin-right:8px} .am-sla i{display:block;height:100%;background:var(--ok)} .am-sla.warn i{background:var(--warn)} .am-sla.over i{background:var(--bad)}
+.am-wrap{white-space:normal!important}
 .am-bands{display:grid;gap:10px} .am-band{display:grid;grid-template-columns:90px 70px auto;align-items:center;gap:12px;font-size:13px}
 .am-ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
-.am-rg{margin-bottom:16px} .am-thr{width:90px;height:30px} .am-mode{height:30px;width:auto}
-.am-fg{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.am1 > section.card + section.card,.am1 > .am-cg + section.card{margin-top:16px}
-@media (max-width:1100px){.am-cg{grid-template-columns:1fr}.am-cd{position:static}}
+.am-d .dsec-b .fld{margin-bottom:6px}
+.am-d .dsec-b .tbl-wrap{margin:0 -4px}
+.am1 > section.card + section.card{margin-top:16px}
 </style>`);
 
 const MD_AUTO_SKIP = ['work/prog', 'work/role', 'trans', 'abuse/home', 'abuse/queue', 'abuse/excel', 'abuse/policy'];
