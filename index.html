@@ -1038,6 +1038,32 @@ button.vb{border:0;background:none;font:inherit;color:inherit;text-align:left;wi
 .bd-ck{display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:13px;border-bottom:1px dashed var(--line-2);cursor:pointer}
 .bd-ck:last-child{border-bottom:0}
 .bd-ck>span:first-child{flex:1}
+.ad-def{padding:14px 16px;display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px 20px;align-items:end} .ad-dh{display:flex;flex-direction:column;gap:4px} .ad-dh .muted{font-size:12px;line-height:1.5}
+.ad-dg{display:flex;flex-wrap:wrap;gap:10px} .ad-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-2)} .ad-f .select{min-width:150px}
+.ad-co{margin:10px 0}
+.ad-bks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px} .ad-bk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.ad-bk span{font-size:12px;color:var(--ink-2)} .ad-bk b{font-size:20px;line-height:1.2} .ad-bk small{font-size:11px;color:var(--muted)} .ad-bk:hover{border-color:var(--brand)} .ad-bk.on{border-color:var(--brand);background:var(--brand-50);box-shadow:0 0 0 1px var(--brand) inset}
+@media (max-width:1200px){.ad-bks{grid-template-columns:repeat(3,minmax(0,1fr))} .ad-def{grid-template-columns:1fr}}
+.ad-cc{display:inline-block;min-width:26px;padding:1px 5px;margin-right:8px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);font-size:11px;text-align:center;color:var(--ink-2);font-weight:600}
+.ad-sel{width:auto;min-width:120px}
+.tm-card{padding:0;overflow:hidden} .tm-vt table{width:100%;border-collapse:collapse;font-size:13px}
+.tm-vt th{background:var(--brand-50);color:var(--ink);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.tm-vt td{padding:9px 14px;border-bottom:1px solid var(--line-2)} .tm-vt tr:last-child td{border-bottom:0}
+.tm-vb{display:inline-flex;align-items:center;height:24px;padding:0 12px;border-radius:5px;border:0;background:#8EA3CC;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer} .tm-vb.on{background:var(--brand)} .tm-vb:hover{filter:brightness(.95)}
+.tm-f .pf{grid-template-columns:90px minmax(0,1fr)!important;margin-bottom:8px} .tm-f textarea{width:100%;font-size:12px} .tm-langs{flex-wrap:wrap;gap:6px 14px}
+.adp .po-d .pf{grid-template-columns:96px minmax(0,1fr)!important;gap:8px} .adp .po-d .pf>span:last-child:empty{display:none} .adp .po-d .pf .select,.adp .po-d .pf textarea{width:100%}
+.ad-vary{display:flex;align-items:center;gap:8px;margin:8px 0 0 104px;font-size:12.5px;cursor:pointer} .ad-vary input{width:16px;height:16px;accent-color:var(--brand)} .ad-age{width:80px!important;text-align:right}
+.am-hb{align-items:center} .am-hb .grow{flex:1} .am-hb .am-n,.am-hb>.muted{font-size:12px}
+.bd-tr{gap:8px} .bd-rd{width:16px;height:16px;margin:0;accent-color:var(--brand)} .bd-use:has(.bd-rd:checked){color:var(--brand-600);font-weight:600} .bd-tr>.bd-no{flex:0 0 auto!important} .bd-no{flex:none;width:44px;color:var(--brand);font-weight:700;font-size:12.5px;white-space:nowrap} .bd-tr.sub .bd-no{padding-left:12px;width:56px}
+.bd-tl{flex:1;display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px} .bd-tr.na .bd-tl{color:var(--ink-2)}
+.bd-q{display:inline-flex;color:var(--muted);cursor:help} .bd-q svg{width:14px;height:14px}
+.bd-na,.bd-nw{font-style:normal;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)} .bd-nw{background:var(--brand-50);color:var(--brand-600);border-color:transparent}
+.bd-gh{display:flex;align-items:baseline;gap:8px;margin-top:8px;padding:7px 8px;border-radius:6px;background:var(--surface-2);font-size:12.5px;color:var(--ink)} .bd-gh:first-child{margin-top:0} .bd-gh span{color:var(--muted);font-size:12px}
+.bd-hint{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.bd-co{margin-bottom:10px}
+.bd-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:12px} .bd-flow span{padding:3px 9px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)} .bd-flow span.on{background:var(--brand-50);border-color:var(--brand);color:var(--brand-600);font-weight:600} .bd-flow svg{width:12px;height:12px;color:var(--muted)}
+.bd-hw{flex-basis:100%;width:100%} .pf-c:has(.bd-hw){flex-wrap:wrap}
+.bd-rcol{display:flex;flex-direction:column;align-items:flex-start;gap:8px} .bd-rcol .bd-radio{margin:0;line-height:1.35}
 .bd-use{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
 /* 체크된 서비스 · 옵션: 배경색으로 미체크와 구분 */
 /* 사용 체크박스만 색으로 구분 (보기 모드의 비활성 체크도 파랗게) */
@@ -1966,6 +1992,7 @@ const MENU = [
   { id:'kt', label:'KT통신가입관리', icon:'sim', isNew:true, children:[['overview','종합관리'],['docs','등록서류관리'],['doctype','서류종류타입관리'],['ratetype','요금타입관리']] },
   { id:'trans', label:'인증내역관리', icon:'shield' },
   { id:'fee', label:'인증수수료관리', icon:'coins' },
+  { id:'adult', label:'성인인증관리', icon:'user', isNew:true },
   { sec:'대리점 이용 · 과금' },
   { id:'agency', label:'대리점 과금관리', icon:'chart', isNew:true, children:[['setting','계약 · 요금 설정'],['hist','설정 변경 이력'],['usage','사용량 조회'],['pack','확장팩 적용 이력'],['bill','월 정산 · 마감']], newKids:['agency/setting','agency/hist','agency/usage','agency/pack','agency/bill'] },
   { id:'srv', label:'공통 서버 집계', icon:'server', isNew:true, children:[['doclog','문서 처리 이벤트'],['storage','보관 용량 증감'],['auth','여권인증 청구 집계'],['acctuse','유료 계정 최초 이용'],['limit','한도 이벤트'],['purge','개인정보 자동 삭제'],['backup','백업 · 복구']], newKids:['srv/doclog','srv/storage','srv/auth','srv/acctuse','srv/limit','srv/purge','srv/backup'] },
@@ -1986,6 +2013,7 @@ const MENU = [
   { id:'code', label:'기초코드관리', icon:'db', children:[['nation','국가코드관리'],['bank','은행코드관리'],['cardco','카드사코드관리'],['zip','우편번호관리'],['vacct','가상계좌번호채번관리'],['vcard','가상카드번호채번관리']] },
   { id:'issue', label:'발급관리', icon:'card', children:[['card','카드번호발급관리'],['acct','계좌번호발급관리']] },
   { id:'cs', label:'고객센터', icon:'headset', children:[['comment','상담관리'],['reply','댓글관리'],['bot','챗봇관리'],['sms','SMS전송관리'],['push','PUSH전송관리'],['notice','공지사항관리'],['guide','이용안내관리']] },
+  { id:'terms', label:'약관관리', icon:'file', isNew:true, children:[['tos','이용약관'],['privacy','개인정보 처리방침']], newKids:['terms/tos','terms/privacy'] },
   { id:'work', label:'작업관리', icon:'settings', children:[['staff','직원관리'],['prog','프로그램관리'],['memo','자료메모관리'],['datalog','데이터수정LOG'],['role','권한관리'],['audit','감사LOG']], newKids:['work/role','work/audit'] },
 ];
 function crumbOf(r) {
@@ -3017,7 +3045,7 @@ function render() {
   if (MDP[r] || r === 'trans') mqPaint(r);
   if (r === 'partner/overview' || PSUB[r]) { permFilter($('.po-tb'), r); permFilter($('.po-h'), r); permFilter($('.po-d-empty'), r); poFit(); poMultiPaint(); }
   splitInit(); pcModal();
-  if (r.startsWith('am1/')) amFit();
+  if (r.startsWith('am1/') || r === 'adult') amFit();
   if (r !== lastR) S.mdTab = null; else if (S.mdTab && $(`.md-auto-d .pane[data-p="${S.mdTab}"]`)) switchTab(S.mdTab);
   if (r !== lastR) window.scrollTo(0, 0);
   lastR = r;
@@ -3079,6 +3107,9 @@ function Page(r) {
   if (r === 'abuse/excel') { PH_AFTER = abTabs(r); const h = AbExcel(); PH_AFTER = ''; return h; }
   if (r === 'abuse/policy') { PH_AFTER = abTabs(r); const h = AbPolicy(); PH_AFTER = ''; return h; }
   if (r.startsWith('am1/')) { const h = AM1(r); return `<div class="am1">${h}</div>`; }
+  if (r === 'adult') return `<div class="am1 adp">${AdultPage()}</div>`;
+  if (r === 'terms') { location.replace('#/terms/tos'); return ''; }
+  if (r.startsWith('terms/')) return TermsPage(r);
   if (MDP[r]) return mdPage(r);
   if (CFG[r]) return ListPage(r);
   const m = MENU.find(x => x.id === r.split('/')[0]);
@@ -3564,6 +3595,12 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .ab-rbar:hover{background:var(--surface-2)}
 .ab-rbar .trk{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden} .ab-rbar .trk b{display:block;height:100%;background:var(--brand);border-radius:5px;opacity:.8}
 .ab-rbar .num{text-align:right}
+.am-ty{display:grid;gap:2px}
+.am-tyi{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:7px 8px;border-radius:6px;color:var(--ink);font-size:13px}
+.am-tyi:hover{background:var(--surface-2)}
+.am-tyl{display:flex;align-items:baseline;gap:8px;min-width:0} .am-tyl .muted{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-tyi > .num{text-align:right;font-weight:600} .am-tyi > .num .muted{font-weight:400;font-size:11.5px}
+.am-tyi .trk{grid-column:1 / -1;height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden} .am-tyi .trk b{display:block;height:100%;background:var(--brand);border-radius:4px}
 .ab-wl{display:grid;gap:8px}
 .ab-w{display:grid;gap:8px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
 .ab-w:hover{border-color:var(--brand)} .ab-w.hi{border-left:3px solid var(--bad)}
@@ -5987,9 +6024,11 @@ function BI() {
 const ACTS = ['조회', '등록', '수정', '삭제', '엑셀로', '리포트', '삭제자료표시'];
 const PII_ROUTES = ['trans', 'kt/docs'];
 const DRAWER_BTNS = { 'kt/docs':['서류 업로드', '검수 완료', '통합 PDF 발급', '개통 완료 처리'] };
-const PROG_LIST = (() => { const out = []; let mid = 1; [...MENU.filter(m => m.id !== 'am1'), ...MENU.filter(m => m.id === 'am1')].forEach(m => { if (m.sec) return; (m.children ? m.children.map(([id, l]) => [`${m.id}/${id}`, l]) : [[m.id, m.label]]).forEach(([r, l]) => out.push({ mid:mid++, route:r, group:m.id, main:m.label, sub:m.children ? l : '—', icon:m.icon, isNew:!!(m.newKids || []).includes(r) })); }); return out; })();
+const PROG_LIST = (() => { const out = []; let mid = 1; [...MENU.filter(m => !['am1', 'adult', 'terms'].includes(m.id)), ...MENU.filter(m => m.id === 'am1'), ...MENU.filter(m => m.id === 'adult'), ...MENU.filter(m => m.id === 'terms')].forEach(m => { if (m.sec) return; (m.children ? m.children.map(([id, l]) => [`${m.id}/${id}`, l]) : [[m.id, m.label]]).forEach(([r, l]) => out.push({ mid:mid++, route:r, group:m.id, main:m.label, sub:m.children ? l : '—', icon:m.icon, isNew:!!(m.newKids || []).includes(r) })); }); return out; })();
 const PROG_BY = Object.fromEntries(PROG_LIST.map(p => [p.route, p]));
 function progOf(route) {
+  if (route === 'adult') return { acts:['조회', '수정', '엑셀로'], btns:[] };
+  if (route.startsWith('terms/')) return { acts:['조회', '등록'], btns:[] };
   if (route.startsWith('am1/')) return { acts:['조회', '수정', '엑셀로'], btns:({ sessions:['원본 열람', '차단'], review:['심사 판정'], appeal:['이의제기 처리'], block:['차단 · 해제'], rule:['룰 변경'], setting:['정책 변경'], country:['집중 모니터링 지정'] })[route.split('/')[1]] || [] };
   const cfg = CFG[route];
   if (!cfg || route === 'work/role' || route === 'work/prog') return { acts:route === 'work/role' || route === 'work/prog' ? ['조회', '수정'] : ['조회'], btns:[] };
@@ -6556,10 +6595,24 @@ PARTNERS.forEach(p => { const f = poFee(p), b = poBiz(p); p.mods = Object.keys(M
    레거시 등록 창 — 사업자정보 · 거래정보(사용서비스 · 거래수수료 · 기타)
    등록 창과 상세가 같은 정의(bdForm)를 써서 항상 같은 구성
    ===================================================================== */
-const BD_SVC = [['OCR','여권 AI OCR 인식/인증',700,0.55],['NFC','전자여권 인식/인증',500,0.4],['FACE','소유자 안면 인식/인증',300,0.25],['GOV','대한민국 정부 여권인증',500,0.5],['VISA','대한민국 정부 체류자격 인증',500,0.5],
-  ['PKD','여권 발급국 PKD 체인 인증',1000,1],['DID','모바일여권 DID 인증/정보제공',500,0.5],['INFO','여권정보전달',null,null],['VPN','VPN서비스',null,null],['CLOUD','클라우드 관리자 및 자료저장',1000000,1000]];
+/* 사용서비스 — [key, 이름, KRW, USD, 설명]. 실제 개발 화면 구성(모듈 · 번호 · 하위 항목 · 미적용 표시)에 맞춤 */
+const BD_SVC = [['OCR','여권 AI OCR 인식/인증',700,0.55],['NFC','전자여권 인식/인증',500,0.4],['PKD','여권 발급국 PKD 체인 인증',1000,1],['FACE','소유자 안면 인식/인증',300,0.25],
+  ['GOV','대한민국 정부 여권인증 (체류자격 인증)',500,0.5],['VISA','대한민국 정부 체류자격 인증',500,0.5],
+  ['MPASS','모바일여권 발급 (Pikey 기본 함께 발급)',500,null],['DID','모바일여권 DID 인증/정보제공',300,0.5],['ONBOARD','Onboarding 서비스',200,null],
+  ['FLOGIN','얼굴 등록, 수정, 삭제, 찾기',1000,null],['ADULT','성인 인증 설정',null,null,'여권 생년월일로 성인 여부 판정 · 국가별 성인 연령은 성인인증관리 › 국가별 성인인증 설정 기준 · 검사 순서 OCR → NFC → 안면인식 → PKD · 성인 · 정부 여권 · 체류자격'],
+  ['INFO','여권정보전달',null,null,'여권 데이터를 응답 URL로 전달'],['VPN','VPN서비스',null,null,'VPN 연동 후 데이터 전달'],['CLOUD','클라우드 관리자 및 자료저장',1000000,1000,'Backoffice에서 여권정보 저장 · Admin 구축 및 관리 선택 시 자동 선택'],['ADMIN','Admin 구축 및 관리',500000,null,'선택 시 KT용 Admin으로 제공']];
 const BD_FEE_L = { INFO:'여권정보제공', CLOUD:'클라우드 자료저장 및 관리자' };
-const BD_OPT = [['TWOFA','AI OCR 투팩터인증'],['SCREEN','AI OCR 스크린프린트 자료 차단'],['EXPIRY','여권 유효기간 만료 날짜 검사']];
+/* 사용옵션 — [key, 이름, 설명] */
+const BD_OPT = [['TWOFA','AI OCR 투팩터인증'],['SCREEN','AI OCR 스크린프린트 자료 차단'],['MP_EMAIL','Email 고객사 API로 받기'],['MP_PIN','PIN 고객사 API로 받기'],['MP_TERMS','약관 고객사 API로 받기'],
+  ['WEB','Web 연동','Demo web 노출'],['SDK','SDK 연동','iOS · AOS SDK 리스트 · Demo APK · Demo TestFlight 노출'],['EXPIRY','여권 유효기간 만료 날짜 검사']];
+/* 화면 구성 — 모듈 머리글 · 번호 · 하위(└) · na: 미적용(개발 예정) · nw: 신규. VISA 는 4번(정부 여권인증)과 함께 켜고 끔 */
+const BD_TREE = [{ g:'KYC Module', dom:'auth.signion.net' }, { k:'OCR', no:'1' }, { k:'TWOFA', o:1, no:'1-1', sub:1 }, { k:'SCREEN', o:1, no:'1-2', sub:1, na:1 },
+  { k:'NFC', no:'2' }, { k:'PKD', no:'2-1', sub:1, na:1 }, { k:'FACE', no:'3' }, { k:'GOV', no:'4', na:1 },
+  { g:'Mobile Passport Module', dom:'passport.signion.net' }, { k:'MPASS', no:'5' }, { k:'MP_EMAIL', o:1, no:'5-1', sub:1 }, { k:'MP_PIN', o:1, no:'5-2', sub:1 }, { k:'MP_TERMS', o:1, no:'5-3', sub:1 }, { k:'DID', no:'5-4', sub:1, na:1 }, { k:'ONBOARD', no:'5-5', sub:1, na:1 },
+  { g:'Face login Module', dom:'aiface.signion.net' }, { k:'FLOGIN', no:'6', na:1 },
+  { g:'추가 인증 Module' }, { k:'ADULT', no:'7', nw:1 }, { rd:'stop', no:'7-1', sub:1, l:'미성년이면 모달 노출 · 서비스 중지' }, { rd:'flag', no:'7-2', sub:1, l:'서비스 계속 · 결과값에만 미성년 표기 (adult=false)' }];
+const BD_TREE_OPT = [{ k:'INFO', no:'1' }, { k:'VPN', no:'2' }, { k:'CLOUD', no:'3' }, { k:'ADMIN', no:'4', nw:1 }, { k:'WEB', o:1, no:'5', nw:1 }, { k:'SDK', o:1, no:'6', nw:1 }, { k:'EXPIRY', o:1, no:'7' }];
+const bdSvcs = l => { const v = [...new Set(l)].filter(k => k !== 'VISA'); if (v.includes('GOV')) v.push('VISA'); return v; };
 const BD_IND = ['정보통신업','도매 및 소매업','서비스업','운수 및 창고업','제조업','금융 및 보험업','기타'];
 const BD_FEE_KEYS = [...BD_SVC.map(x => x[0]), 'MIN'].flatMap(k => [`fee_${k}_krw`, `fee_${k}_usd`]);
 const bdEnd = (from, term) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(from || '') || !(+term > 0)) return ''; const d = new Date(from + 'T00:00:00'); d.setMonth(d.getMonth() + +term); d.setDate(d.getDate() - 1); return fD(d); };
@@ -6567,7 +6620,8 @@ const bdFeeDefaults = () => Object.fromEntries([...BD_SVC.flatMap(([k, , kr, us]
 PARTNERS.forEach(p => { const [t1, t2] = String(p.kind || '').split(' / ');
   Object.assign(p, { ceoBirth:p.ceoBirth ?? '', ceoMobile:p.ceoMobile ?? '', ceoMail:p.ceoMail ?? (p.tax || p.mail), corpNo:p.corpNo ?? '', bizType:p.bizType ?? (t1 || ''), bizItem:p.bizItem ?? (t2 || ''),
     bzip:p.bzip ?? '', baddr2:p.baddr2 ?? '', industry:p.industry ?? '정보통신업', bdesc:p.bdesc ?? '',
-    svcs:p.svcs ?? [...BD_SVC.map(x => x[0]).filter(k => p.mods.includes(k)), ...(p.kt ? ['INFO', 'CLOUD'] : [])], opts:p.opts ?? ['EXPIRY'], to:p.to ?? bdEnd(p.from, p.term) });
+    svcs:p.svcs ?? bdSvcs([...BD_SVC.map(x => x[0]).filter(k => p.mods.includes(k) || k === 'GOV' && p.mods.includes('VISA')), ...(p.kt ? ['INFO', 'CLOUD'] : [])]), opts:p.opts ?? ['SDK', 'EXPIRY'], to:p.to ?? bdEnd(p.from, p.term) });
+  p.adultAct ??= 'flag';
   if (p.fee_OCR_krw === undefined) { Object.assign(p, bdFeeDefaults());
     if (+p.unit) p.fee_OCR_krw = String(Math.max(0, +p.unit - 300)); p.fee_CLOUD_krw = +p.admin ? String(p.admin) : ''; p.fee_MIN_krw = +p.min ? String(p.min) : ''; if (!+p.min) p.fee_MIN_usd = ''; } });
 
@@ -6575,7 +6629,7 @@ PARTNERS.forEach(p => { const [t1, t2] = String(p.kind || '').split(' / ');
 const PO_X = [['status','등록상태','a'],['rec','추천인','a'],['recName','추천인 이름','a'],
   ['ceo','대표자성명','b'],['ceoBirth','대표자 생년월일','b'],['ceoMobile','대표자 핸드폰번호','b'],['btel','대표자 전화번호','b'],['ceoMail','대표자 E-MAIL','b'],
   ['bname','상호(사업자)','b'],['biz','사업자번호','b'],['corpNo','법인번호','b'],['bizType','업태','b'],['bizItem','종목','b'],['baddr','사업장 주소','b'],['bzip','사업장 우편번호','b'],['baddr2','사업장 상세주소','b'],['industry','사업업종','b'],['bdesc','사업 설명','b'],
-  ['mode','서비스 종류','c','s'],['svcs','서비스','c','s'],['opts','사용옵션','c','s'],
+  ['mode','서비스 종류','c','s'],['svcs','서비스','c','s'],['opts','사용옵션','c','s'],['adultAct','성인 인증 · 미성년 처리','c','s'],
   ...BD_SVC.flatMap(([k, l]) => [[`fee_${k}_krw`, `거래수수료 · ${BD_FEE_L[k] || l} (KRW)`, 'c', 'f'], [`fee_${k}_usd`, `거래수수료 · ${BD_FEE_L[k] || l} (USD)`, 'c', 'f']]),
   ['fee_MIN_krw','월간 기본 이용 금액 (KRW)','c','f'],['fee_MIN_usd','월간 기본 이용 금액 (USD)','c','f'],
   ['from','서비스 시작 일자','c','f'],['term','계약기간','c','f'],['to','서비스 종료 일자','c','f'],['billDay','매월 수수료 청구 일자','c','f'],['memo','비고','c','e']];
@@ -6708,13 +6762,13 @@ function poBasicForm(p) {
 /* =====================================================================
    상세 섹션 카드 — 「아이콘 + 제목 + 그 섹션 버튼」, 수정도 섹션별
    ===================================================================== */
-const PO_EDITABLE = new Set(['base','contact','bank','class','rep','biz','svc','opt','fee','bill','memo']);
+const PO_EDITABLE = new Set(['base','contact','bank','class','rep','biz','svc','opt','adult','fee','bill','memo']);
 const PO_SEC_OF = { loc:'base', nat:'base', rg:'base', rgTo:'base', name:'base', name2:'base', mobile:'contact', tel:'contact', fax:'contact', mail:'contact', addr:'contact', zip:'contact', addr2:'contact',
   bank:'bank', acct:'bank', vacct:'bank', holder:'bank', code:'class', ptype:'class', grade:'class', status:'class', rec:'class', recName:'class',
   ceo:'rep', ceoBirth:'rep', ceoMobile:'rep', btel:'rep', ceoMail:'rep', bname:'biz', biz:'biz', corpNo:'biz', bizType:'biz', bizItem:'biz', baddr:'biz', bzip:'biz', baddr2:'biz', industry:'biz', bdesc:'biz',
-  mode:'svc', svcs:'svc', opts:'opt', from:'bill', term:'bill', to:'bill', billDay:'bill', memo:'memo' };
+  mode:'svc', svcs:'svc', opts:'opt', adultAct:'svc', from:'bill', term:'bill', to:'bill', billDay:'bill', memo:'memo' };
 const poSecOf = k => k.startsWith('fee_') ? 'fee' : PO_SEC_OF[k] || 'base';
-const PO_SEC_TAB = { base:['a'], contact:['a'], bank:['a'], class:['a'], rep:['b'], biz:['b'], svc:['c','s'], opt:['c','s'], fee:['c','f'], bill:['c','f'], memo:['c','e'] };
+const PO_SEC_TAB = { base:['a'], contact:['a'], bank:['a'], class:['a'], rep:['b'], biz:['b'], svc:['c','s'], opt:['c','s'], adult:['c','s'], fee:['c','f'], bill:['c','f'], memo:['c','e'] };
 function dsec(key, title, icon, body, acts = '', cls = 'editing') {
   return `<section class="dsec ${cls}" data-sec="${key}"><header class="dsec-h"><h4>${title}</h4><div class="dsec-a">${acts}</div></header><div class="dsec-b">${body}</div></section>`;
 }
@@ -6743,15 +6797,20 @@ function bdForm(tab, ctx) {
   const sb = (id, l) => `<button type="button" class="${sub === id ? 'on' : ''}" data-act="${subAct}" data-t="${id}">${l}</button>`;
   const seg = `<div class="seg po-seg">${[['s', '사용서비스'], ['f', '거래수수료'], ['e', '기타']].filter(([id]) => !ctx.subs || ctx.subs.includes(id)).map(([id, l]) => sb(id, l)).join('')}</div>`;
   if (sub === 's') { const svcs = val('svcs') || [], opts = val('opts') || [];
-    const ck = (kind, k, l, on) => `<label class="bd-ck"><span>${l}</span><span class="bd-use"><input type="checkbox" class="cbox" data-${a}${kind}="${k}" ${on ? 'checked' : ''} ${D()}>사용</span></label>`;
+    const ck = (kind, k, l, on, hint = '') => `<label class="bd-ck"><span>${l}${hint ? `<small class="bd-hint">${esc(hint)}</small>` : ''}</span><span class="bd-use"><input type="checkbox" class="cbox" data-${a}${kind}="${k}" ${on ? 'checked' : ''} ${D()}>사용</span></label>`;
+    const tree = T => T.map(n => { if (n.g) return `<div class="bd-gh"><b>${n.g}</b>${n.dom ? `<span>${n.dom}</span>` : ''}</div>`;
+      if (n.rd) return `<label class="bd-ck bd-tr sub ${chg('adultAct')}"><span class="bd-no">└ ${n.no}</span><span class="bd-tl">${esc(n.l)}</span><span class="bd-use"><input type="radio" class="bd-rd" name="${idp}adultAct" ${attr}="adultAct" value="${n.rd}" ${val('adultAct') === n.rd ? 'checked' : ''} ${D()}>선택</span></label>`;
+      const [, l, , , h] = (n.o ? BD_OPT : BD_SVC).find(x => x[0] === n.k), h2 = n.o ? BD_OPT.find(x => x[0] === n.k)[2] : h, on = (n.o ? opts : svcs).includes(n.k);
+      return `<label class="bd-ck bd-tr ${n.sub ? 'sub' : ''} ${n.na ? 'na' : ''}"><span class="bd-no">${n.sub ? '└ ' : ''}${n.no}</span><span class="bd-tl">${esc(l)}${h2 ? `<i class="bd-q" title="${esc(h2)}">${ic('help')}</i>` : ''}${n.na ? '<em class="bd-na">미적용</em>' : ''}${n.nw ? '<em class="bd-nw">신규</em>' : ''}</span><span class="bd-use"><input type="checkbox" class="cbox" data-${a}${n.o ? 'opt' : 'svc'}="${n.k}" ${on ? 'checked' : ''} ${D()}>사용</span></label>`; }).join('');
+    
     return seg + W('svc', '서비스', 'shield', () => row('mode', '서비스 종류', ['운영', '테스트'].map(m => `<label class="bd-radio"><input type="radio" name="${idp}mode" ${attr}="mode" value="${m}" ${val('mode') === m ? 'checked' : ''} ${D()}>${m === '운영' ? '상용' : '테스트'}</label>`).join(''))
-        + `<div class="bd-block ${chg('svcs')}" data-fk="svcs"><div class="bd-list">${BD_SVC.map(([k, l]) => ck('svc', k, l, svcs.includes(k))).join('')}</div><div class="err-t" role="alert"></div></div>`)
-      + W('opt', '사용옵션', 'settings', () => `<div class="bd-block ${chg('opts')}" data-fk="opts"><div class="bd-list">${BD_OPT.map(([k, l]) => ck('opt', k, l, opts.includes(k))).join('')}</div></div>`); }
+        + `<div class="bd-block ${chg('svcs') || chg('opts')}" data-fk="svcs"><div class="bd-list">${tree(BD_TREE)}</div><div class="err-t" role="alert"></div></div>`)
+      + W('opt', '서비스 옵션', 'settings', () => `<div class="bd-block ${chg('svcs') || chg('opts')}" data-fk="opts"><div class="bd-list">${tree(BD_TREE_OPT)}</div></div>`); }
   if (sub === 'f') {
     const fv = k => { const v = val(k) ?? ''; return D() && k.endsWith('_krw') && /^\d+$/.test(String(v)) ? fmt(+v) : v; };
     const fi = (k, l) => `<td class="${chg(k)}" data-fk="${k}"><input class="input num" ${attr}="${k}" id="${idp}${k}" value="${esc(fv(k))}" inputmode="decimal" aria-label="${l}" autocomplete="off" ${D()}></td>`;
     const tr = (k, l, cls = '', extra = '') => `<tr class="${cls}"><th>${l}${extra}</th>${fi(`fee_${k}_krw`, l + ' 원화')}${fi(`fee_${k}_usd`, l + ' 미화')}</tr>`;
-    return seg + W('fee', '거래수수료', 'coins', () => `<table class="bd-fee"><thead><tr><th>구분</th><th>원화(KRW)</th><th>미화(USD)</th></tr></thead><tbody>${BD_SVC.map(([k, l]) => tr(k, BD_FEE_L[k] || l)).join('')}</tbody><tfoot>${tr('MIN', '월간 기본 이용 금액(최소금액)', 'bd-min', ` <span class="bd-info" title="여권인증 사용료가 이 금액보다 적으면 이 금액을 청구합니다.">${ic('help')}</span>`)}</tfoot></table>`)
+    return seg + W('fee', '거래수수료', 'coins', () => `<table class="bd-fee"><thead><tr><th>구분</th><th>원화(KRW)</th><th>미화(USD)</th></tr></thead><tbody>${BD_SVC.filter(([k]) => k !== 'VISA').map(([k, l]) => tr(k, BD_FEE_L[k] || l)).join('')}</tbody><tfoot>${tr('MIN', '월간 기본 이용 금액(최소금액)', 'bd-min', ` <span class="bd-info" title="여권인증 사용료가 이 금액보다 적으면 이 금액을 청구합니다.">${ic('help')}</span>`)}</tfoot></table>`)
       + W('bill', '청구정보', 'file', () => row('from', '서비스 시작 일자', date('from', '서비스 시작 일자', D()), 0, find('from')) + row('term', '계약기간', inp('term', { cls:'num', im:'numeric' }) + unit('개월'))
         + row('to', '서비스 종료 일자', date('to', '서비스 종료 일자', D()), 0, find('to')) + row('billDay', '매월 수수료 청구 일자', inp('billDay', { cls:'num', im:'numeric' }) + unit('일')));
   }
@@ -6812,7 +6871,7 @@ function poSync(p) {
   const n = k => +String(p[k] ?? '').replace(/,/g, '') || 0;
   p.svcs = BD_SVC.map(x => x[0]).filter(k => (p.svcs || []).includes(k)); p.mods = p.svcs.filter(k => MOD[k]);
   p.kind = [p.bizType, p.bizItem].filter(Boolean).join(' / '); p.tax = p.ceoMail || p.mail;
-  p.unit = String(n('fee_OCR_krw') + (p.svcs.includes('FACE') ? n('fee_FACE_krw') : 0)); p.min = String(n('fee_MIN_krw')); p.admin = String(p.svcs.includes('CLOUD') ? n('fee_CLOUD_krw') : 0);
+  p.unit = String(n('fee_OCR_krw') + (p.svcs.includes('FACE') ? n('fee_FACE_krw') : 0)); p.min = String(n('fee_MIN_krw')); p.admin = String(p.svcs.includes('ADMIN') ? n('fee_ADMIN_krw') : p.svcs.includes('CLOUD') ? n('fee_CLOUD_krw') : 0);
   let f = poFee(p); if (!f) { f = { id:'fe' + Date.now(), pid:p.pid }; PDATA.fee.rows.unshift(f); }
   Object.assign(f, { name:p.name, unit:+p.unit, min:+p.min, admin:+p.admin, from:p.from, memo:p.memo, rtype:p.mode === '테스트' ? '테스트(무과금)' : +p.admin ? '건당+월정액' : '건당' });
   let b = poBiz(p); if (!b) { b = { id:'bz' + Date.now(), pid:p.pid }; PDATA.biz.rows.unshift(b); }
@@ -6886,7 +6945,7 @@ function nwInit() {
   return { tab:'a', sub:'s', idOk:'', codeOk:'', v:{ loc:'', nat:'KOR', rg:TODAY, name:'', name2:'', mobile:'', tel:'', fax:'', mail:'', addr:'', zip:'', addr2:'', pid:'', pw:'',
     bank:'', acct:'', vacct:false, holder:'', code:'', ptype:'', grade:'', status:'대기중', rec:'', recName:'',
     ceo:'', ceoBirth:'', ceoMobile:'', btel:'', ceoMail:'', bname:'', biz:'', corpNo:'', bizType:'', bizItem:'', baddr:'', bzip:'', baddr2:'', industry:'', bdesc:'',
-    mode:'테스트', svcs:['OCR','FACE'], opts:['EXPIRY'], ...bdFeeDefaults(), from:TODAY, term:'12', to:bdEnd(TODAY, 12), billDay:'5', memo:'' } };
+    mode:'테스트', svcs:['OCR','FACE'], opts:['SDK', 'EXPIRY'], adultAct:'flag', ...bdFeeDefaults(), from:TODAY, term:'12', to:bdEnd(TODAY, 12), billDay:'5', memo:'' } };
 }
 function poNew(start) {
   if (!can(PO_KEY, '등록')) return deny(PO_KEY, '등록');
@@ -6956,7 +7015,8 @@ function nwSave() {
   closeModal(); render(); $(`.po-tw tr[data-id="${p.id}"]`)?.scrollIntoView({ block:'nearest' });
   toast(`${v.name} 등록 완료 · 비밀번호 설정 안내를 ${v.mail}(으)로 발송`);
 }
-const nwStore = el => { const N = MD?.nw; if (!N) return; if (el.dataset.nwsvc || el.dataset.nwopt) { const key = el.dataset.nwsvc ? 'svcs' : 'opts', m = el.dataset.nwsvc || el.dataset.nwopt; N.v[key] = el.checked ? [...new Set([...N.v[key], m])] : N.v[key].filter(x => x !== m); }
+const nwStore = el => { const N = MD?.nw; if (!N) return; if (el.dataset.nwsvc || el.dataset.nwopt) { const key = el.dataset.nwsvc ? 'svcs' : 'opts', m = el.dataset.nwsvc || el.dataset.nwopt; N.v[key] = el.checked ? [...new Set([...N.v[key], m])] : N.v[key].filter(x => x !== m); if (key === 'svcs') N.v.svcs = bdSvcs(N.v.svcs);
+    if (m === 'ADMIN' && el.checked && !N.v.svcs.includes('CLOUD')) { N.v.svcs.push('CLOUD'); const c = $('#nwf [data-nwsvc="CLOUD"]'); if (c) c.checked = true; toast('Admin 구축 및 관리 — 클라우드 관리자 및 자료저장을 함께 선택했습니다.'); } }
   else if (el.dataset.nw) N.v[el.dataset.nw] = el.type === 'checkbox' ? el.checked : el.value; MD.dirty = true; el.closest('.pf')?.classList.remove('err');
   if (el.dataset.nw === 'term' && /^\d+$/.test(el.value)) { N.v.to = bdEnd(N.v.from, el.value) || N.v.to; }
   if (el.dataset.nw === 'biz' && N.bizOk) { N.bizOk = ''; const b = el.closest('.pf-c')?.querySelector('.nw-chk'); if (b) { b.classList.remove('ok'); b.textContent = '사업자번호검증'; } }
@@ -6965,7 +7025,8 @@ document.addEventListener('input', e => { if (e.target.closest?.('#nwf') && (e.t
 document.addEventListener('change', e => { if (e.target.closest?.('#nwf') && (e.target.dataset.nw || e.target.dataset.nwsvc || e.target.dataset.nwopt)) nwStore(e.target); });
 /* 상세: 서비스 · 사용옵션 체크 → 초안 */
 document.addEventListener('change', e => { const el = e.target.closest?.('.po-form [data-pofsvc], .po-form [data-pofopt]'); if (!el) return; const p = PARTNERS.find(x => x.id === $('.po-form').dataset.id), svc = !!el.dataset.pofsvc, key = svc ? 'svcs' : 'opts';
-  poSetDraft(p, key, (svc ? BD_SVC : BD_OPT).map(x => x[0]).filter(k => $(`.po-form [data-pof${svc ? 'svc' : 'opt'}="${k}"]`)?.checked)); const b = el.closest('[data-fk]'); b?.classList.remove('err'); b?.classList.toggle('chg', String(poVal(p, key)) !== String(p[key])); });
+  if (el.dataset.pofsvc === 'ADMIN' && el.checked) { const c = $('.po-form [data-pofsvc="CLOUD"]'); if (c && !c.checked) { c.checked = true; toast('Admin 구축 및 관리 — 클라우드 관리자 및 자료저장을 함께 선택했습니다.'); } }
+  const picked = (svc ? BD_SVC : BD_OPT).map(x => x[0]).filter(k => $(`.po-form [data-pof${svc ? 'svc' : 'opt'}="${k}"]`)?.checked); poSetDraft(p, key, svc ? bdSvcs(picked) : picked); const b = el.closest('[data-fk]'); b?.classList.remove('err'); b?.classList.toggle('chg', String(poVal(p, key)) !== String(p[key])); });
 /* 사업자번호검증 (등록 · 상세 공통) */
 PO_ACT['bd-bizchk'] = () => { const nw = !!MD?.nw, p = nw ? null : PARTNERS.find(x => x.id === ls(PO_KEY).cur), b = String((nw ? MD.nw.v.biz : poVal(p, 'biz')) || '').trim(), f = $(`${nw ? '#nwf' : '.po-form'} [data-fk="biz"]`), dg = b.replace(/-/g, '');
   const bad = !b ? '사업자번호를 입력하세요.' : !/^\d{10}$/.test(dg) ? '사업자번호 10자리(숫자)를 확인하세요.' : PARTNERS.some(x => x !== p && String(x.biz || '').replace(/-/g, '') === dg) ? '이미 등록된 사업자번호입니다.' : '';
@@ -7510,6 +7571,9 @@ const AM_RULES = [
 ];
 AM_RULES.forEach(r => { r.mode ||= 'on'; r.phase ||= 1; });
 const AM_RM = Object.fromEntries(AM_RULES.map(r => [r.id, r]));
+/* Abusing 유형 — 룰을 5개 유형으로 묶어 대시보드 · 탐지 내역 필터에 사용 (한 세션이 여러 유형에 걸리면 유형마다 1건) */
+const AM_TYPES = [['ip', 'IP Abuse', 'IP · 위치', ['B03', 'B06']], ['ocr', 'OCR Abuse', '여권 · OCR 판독', ['A04', 'A05', 'A07', 'C03', 'C05']], ['face', 'FACE Abuse', '얼굴 · 라이브니스', ['A01', 'A02', 'A03', 'A06', 'C01', 'C04']], ['api', 'API Abuse', '반복 호출 · 빠른 재시도', ['B02', 'B05']], ['dev', 'Device Abuse', '기기 · 블랙리스트', ['B01', 'B04', 'C02']]];
+const amTyHit = (s, k) => { const T = AM_TYPES.find(t => t[0] === k); return !T || s.hits.some(h => T[3].includes(h)); };
 const AM_TEN = ['KTGLOBAL', 'HDINFINITY', 'BOUNDARY', 'GDKOREA', 'KTMNS'].map((pid, i) => ({ id:pid, name:PARTNERS.find(p => p.pid === pid)?.name || pid, w:[8, 4, 4, 3, 2][i], mode:i === 3 ? 'B' : 'A' }));
 const amTn = id => AM_TEN.find(t => t.id === id)?.name || id;
 const AM_SET = {};
@@ -7553,6 +7617,8 @@ const AM = (() => {
   for (let i = 0; i < 14; i++) mk({ iss:'PHL', ten:pick(['KTGLOBAL', 'HDINFINITY', 'KTMNS']), t:AM_T0 - R() * 5 * AM_H, sc:'x', hits:i % 3 === 0 ? ['A01'] : i % 3 === 1 ? ['A06', 'C04'] : ['A06'] });
   /* 사례 4 — 블랙리스트 여권 */
   for (let i = 0; i < 2; i++) mk({ iss:'UZB', pno:'U44190027', ten:'HDINFINITY', t:AM_T0 - (8 - i * 3) * AM_H, sc:'x', hits:['C02'] });
+  /* 사례 5 — 같은 IP에서 여러 여권으로 연속 시도 (B03 · 일부 원거리 위치 B06) */
+  for (let i = 0; i < 8; i++) mk({ iss:'VNM', ten:'KTMNS', ip:'113.160.22.7', t:AM_T0 - (3.6 - i * 0.3) * AM_H, sc:'x', hits:i < 2 ? [] : i % 3 ? ['B03'] : ['B03', 'B06'] });
   S.sort((a, b) => b.t - a.t);
   return { S, R, pick };
 })();
@@ -7565,7 +7631,7 @@ function amScore(hits) {
 AM.S.forEach(s => Object.assign(s, amScore(s.hits)));
 
 /* ---------- 화면 상태 ---------- */
-const AMS = { ov:{}, assign:{}, f:{ act:'', ten:'', rule:'', iss:'', q:'', rng:'24h' }, pg:0, dtab:'ov', rq:'open', btab:'active', cSel:'', crange:'24h', af:'', stTen:'KTGLOBAL', dismiss:{}, acks:{}, raw:{},
+const AMS = { ov:{}, assign:{}, ipSel:{}, f:{ act:'', ten:'', rule:'', iss:'', typ:'', q:'', rng:'24h' }, pg:0, dtab:'ov', rq:'open', btab:'active', cSel:'', crange:'24h', af:'', stTen:'KTGLOBAL', dismiss:{}, acks:{}, raw:{},
   blocks:[], bl:[], wl:[], audit:[], watch:[], ap:[], notes:{} };
 const amE = s => ({ ...s, ...(AMS.ov[s.id] || {}) });
 const amAll = () => AM.S.map(amE);
@@ -7621,7 +7687,7 @@ function AM1(r) {
   if (sub === 'sessions' && q.get('s') && AM_SM[q.get('s')]) { amFocusSession(q.get('s')); history.replaceState(null, '', '#/am1/sessions'); }
   return ({ dash:amDash, sessions:amSessions, country:amCountry, review:amReviewPage, appeal:amAppeals, block:amBlocks, rule:amRules, setting:amSettings, audit:amAudit })[sub]?.() || amDash();
 }
-const amKey = () => route().split('/')[1];
+const amKey = () => { const r = route(); return r.startsWith('am1/') ? r.split('/')[1] : r.replace('/', '-'); };
 function amFocusSession(id) { AMS.cur.sessions = id; if (!amFiltered().some(s => s.id === id)) { AMS.f = { act:'', ten:'', rule:'', iss:'', rng:'' }; AMS.q.sessions = ''; } }
 const amQ = k => (AMS.q[k] || '').toLowerCase();
 const amHit = (k, ...vals) => !amQ(k) || vals.join(' ').toLowerCase().includes(amQ(k));
@@ -7642,7 +7708,8 @@ function amSplit(k, o) {
       ${cur ? o.detail(cur) : `<aside class="po-d card po-d-empty"><div class="split-empty">${ic('table')}<div>선택한 자료가 없습니다.</div></div></aside>`}
     </div></div></div></div>`;
 }
-const amAside = (h2, sub, body, foot = '', tabs = '') => `<aside class="po-d card am-d" aria-label="상세"><div class="po-dh"><div style="min-width:0"><h2>${h2}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>${tabs}<div class="po-db">${body}</div>${foot ? `<div class="po-df">${foot}</div>` : ''}</aside>`;
+/* 저장 · 등록 등 동작 버튼은 상세 머리(제목 아래)에 — 다른 메뉴의 po-hbtns 와 같은 위치 */
+const amAside = (h2, sub, body, foot = '', tabs = '') => `<aside class="po-d card am-d" aria-label="상세"><div class="po-dh"><div style="min-width:0"><h2>${h2}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>${foot ? `<div class="po-hbtns am-hb">${foot}</div>` : ''}${tabs}<div class="po-db">${body}</div></aside>`;
 const amTabs = (k, list, def) => { if (!list.some(t => t[0] === AMS.dtabs[k])) AMS.dtabs[k] = def || list[0][0]; return `<div class="tabs po-tabs">${list.map(([v, l]) => `<button type="button" class="tab ${AMS.dtabs[k] === v ? 'on' : ''}" data-act="am-dtab" data-v="${v}">${l}</button>`).join('')}</div>`; };
 const amSec = (key, title, icon, body, acts = '') => dsec(key, title, icon, body, acts, 'view');
 const amRows = list => list.filter(Boolean).map(([l, v]) => mdRow(l, v)).join('');
@@ -7678,6 +7745,8 @@ function amDash() {
     { id:'AL-MMR', lv:'Warning', t:AM_T0 - 40 * AM_MIN, msg:'미얀마 여권 어뷰징 급증 · 기기 D-7C1E 집중', h:'#/am1/country' },
     { id:'AL-SLA', lv:'Warning', t:AM_T0 - 15 * AM_MIN, msg:`심사 SLA 초과 ${over.length}건`, h:'#/am1/review' }].sort((a, b) => b.t - a.t);
   const blk = AMS.blocks.filter(b => b.on).slice(0, 6);
+  const ty = AM_TYPES.map(([k, l, d, ids]) => [k, l, d, ids, X.filter(s => s.hits.some(h => ids.includes(h))).length]).sort((a, b) => b[4] - a[4]), tmx = Math.max(1, ...ty.map(t => t[4])), tsum = ty.reduce((a, t) => a + t[4], 0);
+  const types = `<section class="card"><div class="card-h"><h3>Abusing 유형별 현황</h3><span class="sub">24시간 · 누르면 탐지 내역</span></div><div class="card-b"><div class="am-ty">${ty.map(([k, l, d, ids, c]) => `<a href="#/am1/sessions" class="am-tyi" data-act="am-ftyp" data-v="${k}" data-tip="${dvTip(`<b>${l}</b> · ${d}<br>${ids.map(i => `${i} ${AM_RM[i].name}`).join('<br>')}`)}"><span class="am-tyl"><b>${l}</b><span class="muted">${d}</span></span><span class="num">${fmt(c)}건<span class="muted"> · ${amPct(c, tsum)}</span></span><span class="trk"><b style="width:${c * 100 / tmx}%"></b></span></a>`).join('')}</div></div></section>`;
   return PH('실시간 대시보드', `최근 24시간 · 여권 OCR · 얼굴 인증 어뷰징 판정 현황 · 집계 ${fDT(NOW).slice(0, 16)}`, `<a class="btn" href="#/am1/sessions">${ic('log')}탐지 내역</a><a class="btn btn-p" href="#/am1/review">${ic('alert')}심사 큐 ${rv.length}</a>`)
   + amScope()
   + KPIS([['인증 시도', fmt(X.length), '건', `통과율 <b>${amPct(cnt('Allow'), X.length)}</b>`, 'scan'],
@@ -7686,8 +7755,8 @@ function amDash() {
     ['차단', cnt('Block'), '건', `하드 룰 ${X.filter(s => s.hard).length} · 점수 80 이상 ${cnt('Block') - X.filter(s => s.hard).length}`, 'lock']])
   + `<div class="g2 ab-g2"><section class="card"><div class="card-h"><h3>시간대별 판정</h3><span class="sub">최근 24시간 · 1시간 단위</span></div><div class="card-b">${chart}</div></section>
     <section class="card"><div class="card-h"><h3>알림</h3><span class="sub">Critical · Warning</span></div><div class="card-b am-al">${alerts.map(a => `<div class="am-ali ${AMS.acks[a.id] ? 'ack' : ''}"><span class="am-lv ${a.lv}">${a.lv}</span><a href="${a.h}">${esc(a.msg)}</a><span class="muted num">${amAgo(a.t)}</span>${AMS.acks[a.id] ? `<span class="muted">확인 ${esc(AMS.acks[a.id])}</span>` : `<button class="btn btn-sm" data-act="am-ack" data-id="${a.id}">확인</button>`}</div>`).join('')}</div></section></div>
-  <div class="g2e"><section class="card"><div class="card-h"><h3>많이 걸린 룰</h3><span class="sub">24시간 · 누르면 탐지 내역</span></div><div class="card-b"><div class="ab-rbars">${rtop.map(([id, c]) => `<a href="#/am1/sessions" class="ab-rbar" data-act="am-frule" data-v="${id}"><span>${amRule(id)} ${esc(AM_RM[id].name)}</span><span class="trk"><b style="width:${c * 100 / rmx}%"></b></span><span class="num">${c}건</span><span class="muted">${AM_RM[id].mode === 'mon' ? '모니터링' : AM_RM[id].hard ? '하드' : '+' + AM_RM[id].pts}</span></a>`).join('')}</div></div></section>
-    <section class="card"><div class="card-h"><h3>최근 차단</h3><div class="r"><a class="btn btn-sm btn-ghost" href="#/am1/block">차단 관리 ${ic('chev')}</a></div></div><div class="tbl-wrap"><table class="tbl"><tbody>${blk.map(b => `<tr data-act="am-go" data-h="#/am1/sessions?s=${b.sid}"><td class="mono">${b.sid}</td><td>${amRule(b.rule)}</td><td>${esc(amTn(b.ten))}</td><td class="muted num">${amAgo(b.from)}</td></tr>`).join('')}</tbody></table></div></section></div>
+  <div class="g2e">${types}<section class="card"><div class="card-h"><h3>많이 걸린 룰</h3><span class="sub">24시간 · 누르면 탐지 내역</span></div><div class="card-b"><div class="ab-rbars">${rtop.map(([id, c]) => `<a href="#/am1/sessions" class="ab-rbar" data-act="am-frule" data-v="${id}"><span>${amRule(id)} ${esc(AM_RM[id].name)}</span><span class="trk"><b style="width:${c * 100 / rmx}%"></b></span><span class="num">${c}건</span><span class="muted">${AM_RM[id].mode === 'mon' ? '모니터링' : AM_RM[id].hard ? '하드' : '+' + AM_RM[id].pts}</span></a>`).join('')}</div></div></section></div>
+    <section class="card"><div class="card-h"><h3>최근 차단</h3><div class="r"><a class="btn btn-sm btn-ghost" href="#/am1/block">차단 관리 ${ic('chev')}</a></div></div><div class="tbl-wrap"><table class="tbl"><tbody>${blk.map(b => `<tr data-act="am-go" data-h="#/am1/sessions?s=${b.sid}"><td class="mono">${b.sid}</td><td>${amRule(b.rule)}</td><td>${esc(amTn(b.ten))}</td><td class="muted num">${amAgo(b.from)}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="card"><div class="card-h"><h3>고객사별 현황</h3><span class="sub">솔루션사(SIGNION) 관리자만 · 24시간</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>고객사</th><th>배포 모드</th><th class="n">시도</th><th class="n">통과율</th><th class="n">추가 확인</th><th class="n">심사</th><th class="n">차단</th><th class="n">심사 SLA</th></tr></thead><tbody>${AM_TEN.map(t => { const x = X.filter(s => s.ten === t.id), c = a => x.filter(s => s.act === a).length; return `<tr data-act="am-ften" data-v="${t.id}"><td class="strong">${esc(t.name)}<span class="sub mono">${t.id}</span></td><td>${t.mode === 'A' ? 'A · SIGNION 저장' : 'B · 고객사 저장'}</td><td class="n num">${x.length}</td><td class="n num">${amPct(c('Allow'), x.length)}</td><td class="n num">${c('Challenge')}</td><td class="n num">${c('Review')}</td><td class="n num">${c('Block')}</td><td class="n num">${AM_SET[t.id].sla}분</td></tr>`; }).join('')}</tbody></table></div></section>`;
 }
 
@@ -7696,7 +7765,7 @@ function amDash() {
 const AM_RNG = { '1h':AM_H, '6h':6 * AM_H, '24h':24 * AM_H, '':1e15 };
 function amFiltered() {
   const f = AMS.f, span = AM_RNG[f.rng];
-  return amAll().filter(s => s.t > AM_T0 - span && (!f.act || s.act === f.act) && (!f.ten || s.ten === f.ten) && (!f.rule || s.hits.includes(f.rule)) && (!f.iss || s.iss === f.iss) && amHit('sessions', s.id, s.dev, s.ip, s.pno));
+  return amAll().filter(s => s.t > AM_T0 - span && (!f.act || s.act === f.act) && (!f.ten || s.ten === f.ten) && (!f.rule || s.hits.includes(f.rule)) && (!f.iss || s.iss === f.iss) && (!f.typ || amTyHit(s, f.typ)) && amHit('sessions', s.id, s.dev, s.ip, s.pno));
 }
 function amSessions() {
   const f = AMS.f, inR = amAll().filter(s => s.t > AM_T0 - AM_RNG[f.rng]);
@@ -7705,7 +7774,8 @@ function amSessions() {
       + amSeg('am-frng', [['1h', '1시간'], ['6h', '6시간'], ['24h', '24시간'], ['', '전체']], f.rng),
     right:can('am1/sessions', '엑셀로') ? `<button class="btn" data-act="am-export">${ic('download')}비식별 CSV</button>` : '',
     chips:amSeg('am-fact', [['', '전체'], ...AM_ACTS.map(a => [a, AM_ACT[a][0]])].map(([k, l]) => [k, `${l} ${inR.filter(s => !k || s.act === k).length}`]), f.act)
-      + (f.ten || f.rule || f.iss ? `<button class="fchip" data-act="am-fclr">조건 해제 ${ic('x')}</button>` : ''),
+      + (f.typ ? `<span class="fchip on">유형 · ${esc(AM_TYPES.find(t => t[0] === f.typ)[1])}</span>` : '')
+      + (f.ten || f.rule || f.iss || f.typ ? `<button class="fchip" data-act="am-fclr">조건 해제 ${ic('x')}</button>` : ''),
     cols:[['시각', 'num', s => amT(s.t)], ['세션', '', s => `<span class="mono strong">${s.id}</span>`], ['고객사', '', s => esc(amTn(s.ten))], ['발급국', '', s => natL(s.iss)], ['점수', '', s => amBar(s.score)], ['판정', '', s => amAct(s.act)], ['걸린 룰', '', s => `<span class="am-rcs">${s.hits.map(amRule).join('')}</span>`]],
     detail:s => amSessDetail(s.id) });
 }
@@ -7730,9 +7800,57 @@ function amPassport(s, raw) {
     ${[['Surname', show(s.sur)], ['Given names', show(s.giv)], ['Passport No.', show(s.pno)], ['Date of birth', raw ? s.dob : '••••••'], ['Date of expiry', s.exp]].map(([k, v], i) => `<text x="108" y="${46 + i * 19}" class="k">${k}</text><text x="196" y="${46 + i * 19}" class="v">${esc(v)}</text>`).join('')}
     <rect x="10" y="150" width="320" height="56" rx="4" class="mz"/><text x="18" y="172" class="mrz">${esc(line(m.l1))}</text><text x="18" y="194" class="mrz">${esc(line(m.l2))}</text>${wm}</svg>`;
 }
+/* ---------- 여권 OCR 판독값 · 얼굴 이미지 · IP 위치 (프로토타입 예시 — 이미지는 일러스트, 위치는 GeoIP 추정) ---------- */
+const amHash = v => [...String(v)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const amYmd = v => v && v.length === 6 ? `${+v.slice(0, 2) > 40 ? '19' : '20'}${v.slice(0, 2)}-${v.slice(2, 4)}-${v.slice(4)}` : v;
+function amOcrRows(s, raw) {
+  const h = amHash(s.id), cf = (i, lo) => Math.min(0.999, Math.max(lo || 0.8, s.ocr - 0.04 + ((h >> i) % 9) / 100)).toFixed(3);
+  const show = v => raw ? v : amMask(v);
+  return [['문서 유형', 'P · 여권 (TD3)', cf(1, 0.97)], ['발급국', `${s.iss} · ${NAT[s.iss] || ''}`, cf(2, 0.95)], ['성 (Surname)', show(s.sur), cf(3)], ['이름 (Given names)', show(s.giv), cf(4)],
+    ['여권번호', show(s.pno), s.badCd === 1 ? (s.ocr - 0.21).toFixed(3) : cf(5)], ['국적', s.iss, cf(6, 0.95)], ['생년월일', raw ? amYmd(s.dob) : '••••-••-••', s.badCd === 2 ? (s.ocr - 0.18).toFixed(3) : cf(7)],
+    ['성별', s.sex, cf(8, 0.95)], ['만료일', amYmd(s.exp), s.badCd === 3 ? (s.ocr - 0.19).toFixed(3) : cf(9)]];
+}
+/* 얼굴 일러스트 — 같은 여권은 같은 얼굴, 유사도 · 주입 · 딥페이크 룰에 걸린 셀피는 다른 얼굴로 그림. 원본 보기 전에는 흐리게 */
+function amFace(seed, raw, label, sub) {
+  const h = amHash(seed), sk = ['#E8C3A0', '#D9A982', '#C68E64', '#F1D3B5', '#B37A52'][h % 5], hr = ['#2B2118', '#3B2A1E', '#151515', '#5A3E2B'][(h >> 3) % 4], long = (h >> 5) % 2, bg = ['#E6ECF5', '#EDE7F3', '#E5F0EC'][(h >> 7) % 3];
+  return `<figure class="am-fig"><div class="am-fimg ${raw ? '' : 'blur'}"><svg viewBox="0 0 120 140" role="img" aria-label="${label}"><rect width="120" height="140" fill="${bg}"/>
+    ${long ? `<path d="M28 60c0-30 14-44 32-44s32 14 32 44v46H28z" fill="${hr}"/>` : ''}<path d="M18 140c4-26 20-38 42-38s38 12 42 38z" fill="${['#4B6A9B', '#6B5B95', '#3E7C6B', '#8A5A44'][(h >> 9) % 4]}"/>
+    <rect x="50" y="86" width="20" height="20" rx="6" fill="${sk}"/><ellipse cx="60" cy="64" rx="24" ry="29" fill="${sk}"/><path d="M35 60c0-20 10-32 25-32s25 12 25 32c-6-10-14-14-25-14s-19 4-25 14z" fill="${hr}"/>
+    <circle cx="51" cy="66" r="2.4" fill="#2B2118"/><circle cx="69" cy="66" r="2.4" fill="#2B2118"/><path d="M53 80q7 5 14 0" stroke="#8A4B3A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    ${raw ? `<span class="am-fwm">${ME.id} · 열람 기록</span>` : `<span class="am-fmk">${ic('eye')}가림</span>`}</div><figcaption><b>${label}</b><span class="muted">${sub}</span></figcaption></figure>`;
+}
+/* GeoIP 추정 위치 (예시) — IP 앞 두 자리 기준 */
+const AM_GEO = { '113.160':['VNM', '하노이', 105.8, 21.0], '27.71':['NPL', '카트만두', 85.3, 27.7], '110.44':['KOR', '서울', 127.0, 37.55], '36.85':['IDN', '자카르타', 106.8, -6.2], '202.131':['MNG', '울란바토르', 106.9, 47.9],
+  '84.54':['UZB', '타슈켄트', 69.2, 41.3], '175.100':['KOR', '대전', 127.4, 36.35], '112.198':['PHL', '마닐라', 121.0, 14.6], '103.25':['MMR', '양곤', 96.2, 16.8], '112.134':['KOR', '부산', 129.1, 35.2] };
+const amGeo = ip => AM_GEO[ip.split('.').slice(0, 2).join('.')] || ['KOR', '서울', 127.0, 37.55];
+const amKm = (a, b) => { const R = 6371, d = x => x * Math.PI / 180, la = d(b[3] - a[3]), lo = d(b[2] - a[2]); const q = Math.sin(la / 2) ** 2 + Math.cos(d(a[3])) * Math.cos(d(b[3])) * Math.sin(lo / 2) ** 2; return Math.round(2 * R * Math.asin(Math.sqrt(q))); };
+function amIpTab(s, id) {
+  const uses = amAll().filter(x => x.pno === s.pno).map(amE).sort((a, b) => a.t - b.t), sel = amE(AM_SM[AMS.ipSel[id]] && uses.some(u => u.id === AMS.ipSel[id]) ? AM_SM[AMS.ipSel[id]] : s), sg = amGeo(sel.ip);
+  const W = 640, H = 360, G0 = uses.map(u => amGeo(u.ip)), lo = G0.map(g => g[2]), la = G0.map(g => g[3]);
+  let x0 = Math.min(...lo), x1 = Math.max(...lo), y0 = Math.min(...la), y1 = Math.max(...la); const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, sp = Math.max(16, (x1 - x0) * 1.35, (y1 - y0) * 1.35 * W / H);
+  x0 = cx - sp / 2; x1 = cx + sp / 2; const sy = sp * H / W; y0 = cy - sy / 2; y1 = cy + sy / 2;
+  const px = lon => (lon - x0) / (x1 - x0) * W, py = lat => (y1 - lat) / (y1 - y0) * H, inMap = g => g[2] > x0 && g[2] < x1 && g[3] > y0 && g[3] < y1;
+  const places = [...new Map(uses.map(u => { const g = amGeo(u.ip); return [g[1], g]; })).values()], tens = new Set(uses.map(u => u.ten)), ips = new Set(uses.map(u => u.ip)), devs = new Set(uses.map(u => u.dev));
+  const jumps = uses.slice(1).map((u, i) => { const a = amGeo(uses[i].ip), b = amGeo(u.ip), km = amKm(a, b), hr = (u.t - uses[i].t) / AM_H; return { from:uses[i], to:u, km, hr }; }).filter(j => j.km > 500 && j.hr < 6);
+  const line = uses.map(u => { const g = amGeo(u.ip); return `${px(g[2]).toFixed(1)},${py(g[3]).toFixed(1)}`; }).join(' ');
+  const map = `<div class="am-map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="같은 여권 사용 위치 지도"><defs><pattern id="amdot" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" class="am-md"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#amdot)"/>
+    ${Object.values(AM_GEO).filter(g => !places.includes(g) && inMap(g) && !places.some(q => Math.hypot(px(q[2]) - px(g[2]), py(q[3]) - py(g[3])) < 70)).map(g => `<circle cx="${px(g[2])}" cy="${py(g[3])}" r="4" class="am-mc"/><text x="${px(g[2]) + 9}" y="${py(g[3]) + 5}" class="am-ml">${g[1]}</text>`).join('')}
+    ${uses.length > 1 ? `<polyline points="${line}" class="am-mline"/>` : ''}
+    ${(() => { const ly = []; return places.map(g => { let ty = py(g[3]) + 6; while (ly.some(([x, y]) => Math.abs(x - px(g[2])) < 110 && Math.abs(y - ty) < 22)) ty += 24; ly.push([px(g[2]), ty]); const n = uses.filter(u => amGeo(u.ip)[1] === g[1]), on = g[1] === sg[1]; return `<g class="am-mp ${on ? 'on' : ''}" data-act="am-ipsel" data-id="${id}" data-v="${n[n.length - 1].id}" data-tip="${dvTip(`<b>${g[1]}</b> · ${NAT[g[0]] || g[0]}<br>${n.length}회 · ${[...new Set(n.map(u => u.ip))].join(', ')}`)}">${on ? `<circle cx="${px(g[2])}" cy="${py(g[3])}" r="22" class="am-mring"/>` : ''}<circle cx="${px(g[2])}" cy="${py(g[3])}" r="${on ? 10 : 8}" class="am-mdot ${n.some(u => u.act === 'Block') ? 'bad' : n.some(u => u.act !== 'Allow') ? 'warn' : ''}"/><text x="${px(g[2]) + 14}" y="${ty}" class="am-ml on">${g[1]}${n.length > 1 ? ` ×${n.length}` : ''}</text></g>`; }).join(''); })()}</svg>
+    <div class="am-mcard"><div class="am-mh">${ic('user')}<b>${esc(sel.os)}</b>${amAct(sel.act)}</div><div class="am-mr"><span class="mono strong">${sel.ip}</span><span class="muted">${sg[1]} · ${esc(NAT[sg[0]] || sg[0])}</span></div>
+      <div class="am-mr muted">${fDT(new Date(sel.t)).slice(0, 16)} · SDK ${sel.sdk} · 기기 <span class="mono">${sel.dev}</span></div><div class="am-mr muted">${esc(amTn(sel.ten))} · <span class="mono">${sel.id}</span></div>
+      <div class="am-mt">위험 신호 <b>${sel.hits.filter(h => h !== 'N01').length}</b></div><div class="am-mtags">${sel.hits.filter(h => h !== 'N01').map(h => `<span class="am-tag ${AM_RM[h].hard ? 'bad' : ''}">${esc(AM_RM[h].name)}</span>`).join('') || '<span class="muted">없음</span>'}</div>
+      <div class="am-mbtn">${amCan('sessions', '차단') ? `<button class="btn btn-sm" data-act="am-bl" data-id="${sel.id}">${ic('x')}블랙리스트</button>` : ''}${sel.id !== id ? `<button class="btn btn-sm" data-act="am-gos" data-id="${sel.id}">${ic('chev')}세션 열기</button>` : '<span class="muted am-n">현재 세션</span>'}</div></div></div>`;
+  const same = amAll().filter(x => x.ip === s.ip && x.pno !== s.pno), sameP = new Set(same.map(x => x.pno));
+  return amSec('ipmap', '같은 여권 사용 위치', 'globe', `<div class="am-msum"><span>사용 <b>${uses.length}</b>회</span><span>고객사 <b class="${tens.size > 1 ? 'ab-up' : ''}">${tens.size}</b>곳</span><span>위치 <b class="${places.length > 1 ? 'ab-up' : ''}">${places.length}</b>곳</span><span>IP <b>${ips.size}</b>개</span><span>기기 <b class="${devs.size > 1 ? 'ab-up' : ''}">${devs.size}</b>대</span></div>`
+      + (jumps.length ? `<div class="callout warn am-co">${ic('alert')}<div>짧은 시간 원거리 사용 ${jumps.length}건 · ${jumps.slice(0, 2).map(j => `${amGeo(j.from.ip)[1]} → ${amGeo(j.to.ip)[1]} ${fmt(j.km)}km / ${j.hr < 1 ? Math.round(j.hr * 60) + '분' : j.hr.toFixed(1) + '시간'}`).join(' · ')}</div></div>` : uses.length < 2 ? `<p class="muted am-n" style="margin:0">이 여권은 다른 곳에서 사용된 기록이 없습니다.</p>` : '')
+      + map + `<p class="muted am-n">위치는 IP 기반 추정(GeoIP)이며 실제 위치와 다를 수 있습니다 · 점을 누르면 그 위치의 사용 내역</p>`)
+    + amSec('ipuse', `사용 내역 ${uses.length}`, 'log', `<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>세션 · 시각</th><th>고객사 · 기기</th><th>IP · 위치</th><th>판정</th></tr></thead><tbody>${[...uses].reverse().map(u => { const g = amGeo(u.ip); return `<tr class="${u.id === sel.id ? 'am-sel' : ''}"><td>${u.id === id ? `<span class="mono strong">${u.id}</span>` : amSLink(u.id)}<span class="sub num">${amT(u.t)}</span></td><td>${esc(amTn(u.ten))}<span class="sub mono">${u.dev}</span></td><td><span class="mono">${u.ip}</span><span class="sub">${g[1]} · ${esc(NAT[g[0]] || g[0])}</span></td><td>${amAct(u.act)}</td></tr>`; }).join('')}</tbody></table></div>`)
+    + amSec('ipsame', `같은 IP의 다른 여권 ${sameP.size}`, 'link', sameP.size ? `<p class="muted am-n" style="margin:0 0 6px">IP <span class="mono">${s.ip}</span> · ${amGeo(s.ip)[1]} 에서 다른 여권으로 시도된 세션</p><div class="tbl-wrap"><table class="tbl compact"><tbody>${same.slice(0, 12).map(x => `<tr><td>${amSLink(x.id)}<span class="sub">${amT(x.t)}</span></td><td class="mono">${amMask(x.pno)}</td><td>${esc(amTn(x.ten))}</td><td>${amAct(amE(x).act)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">같은 IP에서 다른 여권으로 시도된 기록이 없습니다.</p>');
+}
 function amSessDetail(id) {
   const s = amE(AM_SM[id]), raw = AMS.raw[id], a = AMS.assign[id] || {}, rel = amAll().filter(x => x.id !== id && (x.dev === s.dev || x.pno === s.pno || x.ip === s.ip)), hist = AMS.audit.filter(x => x.tg === id);
-  const tabs = amTabs('sess', [['ov', '개요'], ['doc', '여권 · 얼굴'], ['tl', '타임라인'], ['raw', '원본 로그'], ['rel', `연관 ${rel.length}`], ['hist', `이력 ${hist.length}`]]), tab = AMS.dtabs.sess;
+  const tabs = amTabs('sess', [['ov', '개요'], ['doc', '여권 · 얼굴'], ['ip', `IP · 위치 ${new Set(amAll().filter(x => x.pno === s.pno).map(x => amGeo(x.ip)[1])).size}`], ['tl', '타임라인'], ['raw', '원본 로그'], ['rel', `연관 ${rel.length}`], ['hist', `이력 ${hist.length}`]]), tab = AMS.dtabs.sess;
   const isOpenRv = s.act === 'Review' && a.st !== 'done' && a.st !== 'escalated';
   let body = '';
   if (tab === 'ov') {
@@ -7745,9 +7863,10 @@ function amSessDetail(id) {
       + amSec('sig', '주요 신호', 'scan', amRows([['OCR 신뢰도', s.ocr], ['얼굴 유사도', `<span class="${s.sim < AM_RM.C04.thr.v ? 'ab-up' : ''}">${s.sim}</span> <span class="muted">기준 ${AM_RM.C04.thr.v}</span>`], ['라이브니스', `<span class="${s.live < AM_RM.A06.thr.v ? 'ab-up' : ''}">${s.live}</span> <span class="muted">기준 ${AM_RM.A06.thr.v}</span>`], ['딥페이크', `<span class="${s.deep >= AM_RM.A03.thr.v ? 'ab-up' : ''}">${s.deep}</span>`], ['NFC 칩', badge(s.nfc, s.nfc === '성공' ? 'ok' : s.nfc === '불일치' ? 'bad' : '')]]));
   }
   if (tab === 'doc') { const m = amMrz(s);
-    body = amSec('pp', '여권 이미지', 'passport', amPassport(s, raw) + `<p class="muted am-n">${raw ? '원본 열람 중 · 워터마크 표시 · 열람 기록됨' : '기본은 비식별 표시'}</p>`, raw ? `<button class="btn btn-sm" data-act="am-hide" data-id="${id}">${ic('eye')}가리기</button>` : AM_SET[s.ten].mode === 'B' ? '<span class="muted">모드 B · 고객사 보관</span>' : `<button class="btn btn-sm" data-act="am-raw" data-id="${id}">${ic('eye')}원본 보기</button>`)
+    body = amSec('pp', '여권 이미지 · OCR 판독값', 'passport', `<div class="am-docg"><div>${amPassport(s, raw)}</div><div class="tbl-wrap"><table class="tbl compact am-ocr"><thead><tr><th>항목</th><th>판독값</th><th class="n">신뢰도</th></tr></thead><tbody>${amOcrRows(s, raw).map(([k, v, c]) => `<tr><td class="muted">${k}</td><td class="strong">${esc(v)}</td><td class="n num ${c < 0.85 ? 'ab-up' : ''}">${c}</td></tr>`).join('')}</tbody></table></div></div>` + `<p class="muted am-n">OCR 엔진이 실제로 읽어 들인 값 · 평균 신뢰도 ${s.ocr} · ${raw ? '원본 열람 중 · 워터마크 표시 · 열람 기록됨' : '기본은 비식별 표시'}</p>`, raw ? `<button class="btn btn-sm" data-act="am-hide" data-id="${id}">${ic('eye')}가리기</button>` : AM_SET[s.ten].mode === 'B' ? '<span class="muted">모드 B · 고객사 보관</span>' : `<button class="btn btn-sm" data-act="am-raw" data-id="${id}">${ic('eye')}원본 보기</button>`)
       + amSec('mrz', 'MRZ 체크디지트', 'scan', `<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>항목</th><th class="n">MRZ</th><th class="n">계산</th><th>결과</th></tr></thead><tbody>${m.checks.map(([l, c, k, ok]) => `<tr><td>${l}</td><td class="n mono">${c}</td><td class="n mono">${k}</td><td>${ok ? badge('일치', 'ok') : badge('불일치', 'bad')}</td></tr>`).join('')}</tbody></table></div>`)
-      + amSec('face', '얼굴', 'face', amRows([['여권 ↔ 셀피 유사도', s.sim], ['라이브니스', s.live], ['셀피 이미지', `<span class="muted">${raw ? '원본 열람 중 (데모 표시 생략)' : '비식별 · 원본 보기로 열람'}</span>`]])); }
+      + amSec('face', '얼굴 비교', 'face', `<div class="am-faces">${amFace(s.pno, raw, '여권 얼굴', '여권 사진 영역 추출')}<div class="am-fvs"><span class="muted">유사도</span><b class="${s.sim < AM_RM.C04.thr.v ? 'ab-up' : ''}">${s.sim}</b><span class="muted">기준 ${AM_RM.C04.thr.v}</span>${s.sim < AM_RM.C04.thr.v ? badge('불일치 의심', 'bad') : badge('동일인', 'ok')}</div>${amFace(s.hits.some(h => ['C04', 'A01', 'A03'].includes(h)) ? s.id + 'x' : s.pno, raw, '셀카 (셀피)', `라이브니스 ${s.live} · 딥페이크 ${s.deep}`)}</div><p class="muted am-n">${raw ? '원본 열람 중 · 워터마크 표시 · 열람 기록됨' : '기본은 흐리게 표시 · 위 「원본 보기」로 열람'}</p>`); }
+  if (tab === 'ip') body = amIpTab(s, id);
   if (tab === 'tl') { const ev = [[0, 'SDK 세션 시작', `${s.os} · SDK ${s.sdk}`], [8, '여권 촬영 · OCR', `신뢰도 ${s.ocr}`], [14, 'MRZ 검증', s.badCd ? '체크디지트 불일치' : '정상'], [19, 'NFC 칩 판독', s.nfc], [31, '셀피 · 라이브니스', `라이브니스 ${s.live} · 딥페이크 ${s.deep}`], [33, '얼굴 비교', `유사도 ${s.sim}`], [34, '룰 엔진 판정', `${s.score}점 → ${AM_ACT[AM_SM[id].act][0]} · ${s.hits.join(', ') || '룰 없음'}`], [35, '판정 콜백 전송', `${amTn(s.ten)} · 200 OK`]];
     body = amSec('tl', '타임라인', 'clock', `<ul class="am-tl">${ev.map(([sec, t, d]) => `<li><span class="num muted">${fDT(new Date(s.t + sec * 1000)).slice(11)}</span><b>${t}</b><span>${esc(d)}</span></li>`).join('')}${hist.map(h => `<li class="me"><span class="num muted">${fDT(new Date(h.t)).slice(11)}</span><b>${esc(h.what)}</b><span>${esc(h.u)} · ${esc(h.why)}</span></li>`).join('')}</ul>`); }
   if (tab === 'raw') { const j = { sessionId:s.id, tenantId:s.ten, ts:new Date(s.t).toISOString(), device:{ id:s.dev, os:s.os, sdk:s.sdk, ip:s.ip }, document:{ issuer:s.iss, number:amMask(s.pno), mrzValid:!s.badCd, ocrConfidence:s.ocr, nfc:s.nfc }, face:{ similarity:s.sim, liveness:s.live, deepfakeScore:s.deep }, rules:s.hits, score:s.score, decision:AM_SM[id].act, override:AMS.ov[id] || null };
@@ -7928,6 +8047,7 @@ const amNextReview = skip => amReview().filter(r => r.st !== 'done' && r.st !== 
 const AM_ACTS_H = {
   'am-mok': () => { const o = AM_MD; if (!o) return; const v = {}; for (const f of o.fields) { const el = $('#amf_' + f.id); v[f.id] = f.type === 'check' ? el.checked : el.value.trim(); if (f.req && !v[f.id]) { toast(`「${f.label}」을(를) 입력하세요.`, true); el.focus(); return; } } if (o.on(v) === false) return; AM_MD = null; closeModal(); render(); },
   'am-go': a => amGo(a.dataset.h),
+  'am-ipsel': a => { AMS.ipSel[a.dataset.id] = a.dataset.v; render(); },
   'am-gos': a => { amFocusSession(a.dataset.id); AMS.dtabs.sess = 'ov'; if (amKey() === 'sessions') render(); else amGo('#/am1/sessions'); },
   'am-pick': (a, e) => { if (e.target.closest('button,a,input,select')) return; const k = amKey(); if (AMS.cur[k] === a.dataset.id) return; AMS.cur[k] = a.dataset.id; render(); },
   'am-pg': a => { const k = amKey(), ids = AM_IDS[k] || [], per = AM_PER[k] || 12, ci = Math.max(0, ids.indexOf(AMS.cur[k])), pg = Math.max(0, Math.min(Math.ceil(ids.length / per) - 1, Math.floor(ci / per) + +a.dataset.d)); if (ids[pg * per]) { AMS.cur[k] = ids[pg * per]; render(); } },
@@ -7940,7 +8060,8 @@ const AM_ACTS_H = {
   'am-ciss': a => { AMS.f = { act:'', rule:'', ten:'', iss:a.dataset.v, rng:AMS.crange }; AMS.cur.sessions = null; amGo('#/am1/sessions'); },
   'am-fact': a => { AMS.f.act = a.dataset.v; render(); },
   'am-frng': a => { AMS.f.rng = a.dataset.v; render(); },
-  'am-fclr': () => { AMS.f = { act:AMS.f.act, ten:'', rule:'', iss:'', rng:AMS.f.rng }; render(); },
+  'am-fclr': () => { AMS.f = { act:AMS.f.act, ten:'', rule:'', iss:'', typ:'', rng:AMS.f.rng }; render(); },
+  'am-ftyp': (a, e) => { e.preventDefault(); AMS.f = { act:'', ten:'', iss:'', rule:'', typ:a.dataset.v, rng:'24h' }; AMS.q.sessions = ''; AMS.cur.sessions = null; amGo('#/am1/sessions'); },
   'am-export': () => { const n = amFiltered().length; amLog('export', '비식별 CSV 내보내기', '탐지 내역', `${n}건`); toast(`${n}건 비식별 CSV — 데모에서는 파일을 만들지 않고 감사 로그에 기록합니다.`); },
   'am-copy': () => { navigator.clipboard?.writeText($('#amjson').textContent); toast('복사했습니다.'); },
   'am-hide': a => { AMS.raw[a.dataset.id] = 0; render(); },
@@ -7987,7 +8108,7 @@ const AM_ACTS_H = {
   'am-went': a => { const c = a.dataset.v, r = amCStats(amAll().filter(s => s.t > AM_T0 - 24 * AM_H)).find(x => x.c === c); if (!r) return;
     amModal({ title:'대상 차단', desc:`${NAT[c] || c} 어뷰징의 대부분을 만든 여권 ${amMask(r.tp?.v || '')} · 기기 ${r.td?.v || ''} 를 차단합니다. 국가 전체에는 영향이 없습니다.`, fields:[{ id:'dur', label:'기간', type:'select', opts:[['72', '72시간'], ['168', '7일']] }, { id:'why', label:'사유', type:'textarea', req:1, val:`${c} 집중도 ${Math.round(r.conc * 100)}% · 단일 대상 반복 시도` }], ok:'차단', danger:1, on:v => { const s = r.A[0]; if (r.td) amAddBlock({ ...s, dev:r.td.v }, 'device', +v.dur); if (r.tp) amAddBlock({ ...s, pno:r.tp.v }, 'passport', +v.dur); AMS.dismiss[c] = 1; amLog('block', '대상 차단 (국가 지정 대신) ' + c, s.id, v.why); toast('여권과 기기를 차단했습니다.'); } }); },
 };
-document.addEventListener('click', e => { const a = e.target.closest('[data-act^="am-"]'); if (!a || !AM_ACTS_H[a.dataset.act]) return; if (!route().startsWith('am1/')) return; if (a.tagName === 'A' || a.dataset.act !== 'am-pick') e.preventDefault(); AM_ACTS_H[a.dataset.act](a, e); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-act^="am-"]'); if (!a || !AM_ACTS_H[a.dataset.act]) return; if (!route().startsWith('am1/') && route() !== 'adult') return; if (a.tagName === 'A' || a.dataset.act !== 'am-pick') e.preventDefault(); AM_ACTS_H[a.dataset.act](a, e); });
 document.addEventListener('change', e => { const t = e.target, k = t.dataset?.am; if (!k || !route().startsWith('am1/')) return;
   if (['ten', 'rule', 'iss'].includes(k)) { AMS.f[k] = t.value; render(); return; }
   if (k === 'af') { AMS.af = t.value; render(); return; }
@@ -7997,7 +8118,7 @@ document.addEventListener('change', e => { const t = e.target, k = t.dataset?.am
   if (k === 'set') { const id = t.dataset.id, tid = t.dataset.t, s = AM_SET[tid]; let v = t.type === 'number' ? +t.value : t.value; if (id === 'sla' && (v < 10 || v > 4320)) { toast('심사 SLA는 10~4320분입니다.', true); render(); return; } if (id === 'grp' && !v) { toast('수신 그룹은 비울 수 없습니다.', true); render(); return; } const from = s[id]; s[id] = v; amLog('policy', '정책 변경 · ' + amTn(tid), tid, `${id}: ${from} → ${v}`); toast('저장했습니다.'); render(); }
 });
 document.addEventListener('keydown', e => {
-  if (!route().startsWith('am1/')) return;
+  if (!route().startsWith('am1/') && route() !== 'adult') return;
   if (e.key === 'Enter' && e.target.id === 'amq') { e.preventDefault(); AMS.q[amKey()] = e.target.value.trim(); render(); return; }
   if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.target.closest?.('input,select,textarea') && !$('#modal.on')) { const k = amKey(), ids = AM_IDS[k]; if (!ids?.length || !$('.am-md')) return; e.preventDefault(); const i = Math.max(0, Math.min(ids.length - 1, ids.indexOf(AMS.cur[k]) + (e.key === 'ArrowDown' ? 1 : -1))); if (ids[i] !== AMS.cur[k]) { AMS.cur[k] = ids[i]; render(); } }
 });
@@ -8025,6 +8146,27 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 #amrvc{width:100%}
 .am-co{margin:0 0 14px}
 .am-sl{color:var(--brand);text-decoration:none} .am-sl:hover{text-decoration:underline}
+.am1 .po-db{container-type:inline-size}
+.am-docg{display:grid;grid-template-columns:minmax(260px,420px) minmax(240px,1fr);gap:14px;align-items:start} @container (max-width:640px){.am-docg{grid-template-columns:1fr}}
+.am-ocr td{padding-top:5px;padding-bottom:5px}
+.am-faces{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:560px}
+.am-fig{margin:0;display:grid;gap:6px} .am-fig figcaption{display:flex;flex-direction:column;gap:1px;font-size:12px} .am-fig figcaption .muted{font-size:11.5px}
+.am-fimg{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:6/7;background:var(--surface-2)} .am-fimg svg{display:block;width:100%;height:100%}
+.am-fimg.blur svg{filter:blur(9px);transform:scale(1.08)} .am-fmk{position:absolute;inset:auto 8px 8px auto;display:inline-flex;gap:4px;align-items:center;font-size:11px;padding:2px 8px;border-radius:10px;background:var(--surface);color:var(--muted);border:1px solid var(--line)} .am-fmk svg{width:12px;height:12px}
+.am-fwm{position:absolute;left:0;right:0;top:45%;text-align:center;transform:rotate(-18deg);font-size:11px;font-weight:700;color:var(--bad);opacity:.5}
+.am-fvs{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px} .am-fvs b{font-size:22px;font-weight:700}
+.am-msum{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-bottom:8px} .am-msum b{color:var(--ink);font-size:14px}
+.am-map{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);overflow:hidden} .am-map > svg{display:block;width:100%;height:auto}
+.am-md{fill:var(--line)} .am-mc{fill:var(--muted);opacity:.35} .am-ml{font-size:17px;fill:var(--muted)} .am-ml.on{fill:var(--ink);font-weight:700;font-size:19px;paint-order:stroke;stroke:var(--surface-2);stroke-width:4px}
+.am-mline{fill:none;stroke:var(--bad);stroke-width:2.2;stroke-dasharray:7 6;opacity:.55}
+.am-mp{cursor:pointer} .am-mdot{fill:var(--brand);stroke:var(--surface);stroke-width:3} .am-mdot.warn{fill:#D97706} .am-mdot.bad{fill:var(--bad)} .am-mring{fill:var(--bad);opacity:.15}
+.am-mcard{position:absolute;top:12px;right:12px;width:268px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(15,23,42,.12);padding:12px;display:grid;gap:6px;font-size:12px}
+.am-mh{display:flex;align-items:center;gap:6px} .am-mh svg{width:14px;height:14px;color:var(--brand)} .am-mh b{color:var(--brand)}
+.am-mr{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline} .am-mt{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px} .am-mt b{color:var(--ink)}
+.am-mtags{display:flex;flex-wrap:wrap;gap:4px} .am-tag{font-size:11px;padding:2px 7px;border-radius:5px;background:#FEF3C7;color:#92400E} .am-tag.bad{background:#FEE2E2;color:#B91C1C}
+.am-mbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px} .am-mbtn .btn{justify-content:center}
+@container (max-width:620px){.am-mcard{position:static;width:auto;margin:8px;box-shadow:none}}
+tr.am-sel td{background:var(--brand-50, rgba(37,99,235,.06))}
 .am-pp{width:100%;max-width:420px;display:block} .am-pp .bg{fill:var(--surface-2);stroke:var(--line)} .am-pp .h{font-size:11px;font-weight:700;fill:var(--brand);letter-spacing:.08em}
 .am-pp .ph{fill:var(--neutral-bg);stroke:var(--line)} .am-pp .fc{fill:#B9C6DA} .am-pp .mk{font-size:10px;fill:var(--muted)} .am-pp .k{font-size:9px;fill:var(--muted)} .am-pp .v{font-size:11px;fill:var(--ink);font-weight:600}
 .am-pp .mz{fill:var(--surface)} .am-pp .mrz{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:10.4px;fill:var(--ink);letter-spacing:.02em} .am-pp .am-wm{font-size:13px;fill:var(--bad);opacity:.35;font-weight:700;text-anchor:middle}
@@ -8048,6 +8190,140 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .am-d .dsec-b .tbl-wrap{margin:0 -4px}
 .am1 > section.card + section.card{margin-top:16px}
 </style>`);
+
+/* =====================================================================
+   성인인증관리 — 국가별 성인인증 설정 (거래처 › 성인 인증 서비스가 이 기준을 사용)
+   국가 목록은 기초코드관리 › 국가코드관리. 연령 · 방식 · 상태는 예시 — 적용 전 법무 검토 필요
+   ===================================================================== */
+const AD_METHOD = ['여권 + 얼굴 인증', '여권 NFC + 얼굴 인증', '여권만'];
+const AD_RE = ['6개월', '12개월', '24개월', '재인증 없음'];
+const AD_ST = ['적용 중', '검토 중', '접속 차단', '기본 정책'];
+const AD_STT = { '적용 중':'ok', '검토 중':'warn', '접속 차단':'bad', '기본 정책':'' };
+const AD_REGION = { 아시아:['KOR','JPN','CHN','MNG','VNM','THA','PHL','IDN','MYS','SGP','KHM','LAO','MMR','TLS','NPL','LKA','BGD','IND','PAK','UZB','KAZ','KGZ'], 유럽:['GRC','NLD','NOR','DNK','DEU','RUS','ROU','LUX'],
+  아프리카:['GHA','GAB','GMB','GIN','NGA','ZAF','RWA'], 북미:['USA'], 중남미:['GUY','GTM','MEX','BRA'], 오세아니아:['NZL'] };
+const AD_SEED = { KOR:{ age:19, st:'적용 중', note:'민법 만 19세 · 청소년 보호법 기준' }, JPN:{ st:'적용 중', note:'2022년 민법 개정 · 만 18세' }, THA:{ age:20, st:'적용 중' }, VNM:{ st:'적용 중' }, MMR:{ st:'적용 중' }, NPL:{ st:'적용 중' },
+  IDN:{ age:21, st:'검토 중', note:'민법 21세 · 일부 법령 18세 — 법무 검토 중' }, NZL:{ age:20, st:'검토 중', note:'계약 능력 연령 확인 필요' }, USA:{ age:21, vary:1, st:'적용 중', reauth:'6개월', note:'주별 18~21세 — 가장 높은 연령 적용' }, CHN:{ st:'적용 중', method:'여권 NFC + 얼굴 인증' } };
+const AD = { def:{ age:'21', method:AD_METHOD[0], reauth:'12개월' }, f:{ b:'', reg:'', st:'' }, hist:[], rows:null };
+const adReg = cc => Object.keys(AD_REGION).find(k => AD_REGION[k].includes(cc)) || '기타';
+function adRows() {
+  if (!AD.rows) AD.rows = CFG['code/nation'].rows.filter(n => n.st !== '중지').map(n => { const x = AD_SEED[n.iso3] || {}; return { id:n.iso3, cc:n.iso3, iso2:n.iso2, ko:n.ko, en:n.en, reg:adReg(n.iso3), age:x.age || 18, vary:!!x.vary, method:x.method || '', reauth:x.reauth || '', st:x.st || '기본 정책', note:x.note || '' }; });
+  return AD.rows;
+}
+const adB = r => r.vary ? 'vary' : String(r.age);
+const adAge = r => r.vary ? `만 ${r.age}세 <span class="muted">주·지역별 상이</span>` : `만 ${r.age}세`;
+const adM = r => r.method || AD.def.method, adRe = r => r.reauth || AD.def.reauth;
+function adFiltered() { const f = AD.f, q = (AMS.q.adult || '').toLowerCase();
+  return adRows().filter(r => (!f.b || adB(r) === f.b) && (!f.reg || r.reg === f.reg) && (!f.st || r.st === f.st) && (!q || [r.cc, r.iso2, r.ko, r.en].some(v => String(v).toLowerCase().includes(q)))); }
+function AdultPage() {
+  const all = adRows(), f = AD.f, regs = Object.keys(AD_REGION).filter(k => all.some(r => r.reg === k));
+  const bk = [...[18, 19, 20, 21].map(a => [String(a), `만 ${a}세`, all.filter(r => !r.vary && r.age === a).length]), ['vary', '주·지역별 상이', all.filter(r => r.vary).length]];
+  return amSplit('adult', { title:'국가별 성인인증 설정', ph:'국가 이름 또는 코드', rows:adFiltered(), id:r => r.id,
+    tools:`<select class="select ad-sel" data-ad="f.reg" aria-label="지역"><option value="">지역 전체</option>${regs.map(k => `<option ${f.reg === k ? 'selected' : ''}>${k}</option>`).join('')}</select>`
+      + `<select class="select ad-sel" data-ad="f.b" aria-label="성인 기준"><option value="">성인 기준 전체</option>${bk.map(([v, l, n]) => `<option value="${v}" ${f.b === v ? 'selected' : ''}>${l} (${n})</option>`).join('')}</select>`,
+    right:`<button class="btn" data-act="ad-def">${ic('settings')}기본 정책 · 이력</button><button class="btn" data-act="ad-csv">${ic('download')}엑셀 내려받기</button>`,
+    chips:amSeg('ad-fst', [['', `전체 ${all.length}`], ...AD_ST.map(s => [s, `${s} ${all.filter(r => r.st === s).length}`])], f.st),
+    cols:[['국가', '', r => `<span class="ad-cc mono">${r.iso2}</span><b>${esc(r.ko)}</b>`], ['지역', '', r => r.reg], ['성인 기준', '', r => `<b>${adAge(r)}</b>`], ['인증 방식', '', r => esc(adM(r)) + (r.method ? '' : ' <span class="muted">기본</span>')], ['재인증', '', r => adRe(r)], ['상태', '', r => badge(r.st, AD_STT[r.st])]],
+    detail:adDetail });
+}
+function adDetail(r) {
+  const dis = can('adult', '수정') ? '' : 'disabled', h = AD.hist.filter(x => x.cc === r.cc);
+  const born = (() => { const d = new Date(TODAY + 'T00:00:00'); d.setFullYear(d.getFullYear() - r.age); d.setDate(d.getDate() + 1); return fD(d); })();
+  const body = amSec('adr', '성인 기준', 'user', `<div class="pf"><label for="ad_age">법정 성인 연령</label><div class="pf-c"><input class="input num ad-age" id="ad_age" value="${r.age}" inputmode="numeric" ${dis}><span class="muted">세 이상</span></div><span></span></div>
+        <label class="ad-vary"><input type="checkbox" class="cbox" id="ad_vary" ${r.vary ? 'checked' : ''} ${dis}>주 · 지역별로 다름 (가장 높은 연령 적용)</label>
+        <p class="muted am-n" style="margin:4px 0 0">오늘(${TODAY}) 기준 <b>${born}</b> 이후 출생이면 미성년 · 연령 값은 예시, 적용 전 법무 검토</p>`)
+    + amSec('adm', '인증 방식 · 재인증', 'scan', `<div class="pf"><label for="ad_m">인증 방식</label><div class="pf-c"><select class="select" id="ad_m" ${dis}><option value="">기본 정책 따름 (${esc(AD.def.method)})</option>${AD_METHOD.map(m => `<option ${r.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div><span></span></div>
+        <div class="pf"><label for="ad_re">재인증 주기</label><div class="pf-c"><select class="select" id="ad_re" ${dis}><option value="">기본 정책 따름 (${AD.def.reauth})</option>${AD_RE.map(m => `<option ${r.reauth === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div><span></span></div>`)
+    + amSec('ads', '상태', 'shield', `<div class="pf"><label for="ad_st">적용 상태</label><div class="pf-c"><select class="select" id="ad_st" ${dis}>${AD_ST.map(m => `<option ${r.st === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div><span></span></div>
+        <p class="muted am-n" style="margin:2px 0 8px">접속 차단 — 이 국가 여권으로는 성인 인증을 진행하지 않고 차단 · 검토 중 — 저장은 되지만 기본 정책으로 판정</p>
+        <div class="pf pf-memo"><label for="ad_note">비고 · 근거</label><textarea class="input" id="ad_note" rows="3" ${dis}>${esc(r.note)}</textarea><span></span></div>`)
+    + amSec('adh', `변경 이력 ${h.length}`, 'history', h.length ? `<ul class="am-tl">${h.map(x => `<li class="me"><span class="num muted">${x.t}</span><b>${esc(x.what)}</b><span>${esc(x.u)}</span></li>`).join('')}</ul>` : '<p class="muted">변경 이력이 없습니다.</p>');
+  const foot = dis ? '<span class="muted">수정 권한이 없습니다.</span>' : `<button class="btn btn-p btn-sm" data-act="ad-save" data-id="${r.id}">${ic('check')}저장</button><button class="btn btn-sm" data-act="ad-reset" data-id="${r.id}">기본 정책으로</button>`;
+  return amAside(`<span class="ad-cc mono">${r.iso2}</span>${esc(r.ko)} ${badge(r.st, AD_STT[r.st])}`, `${r.cc} · ${esc(r.en)} · ${r.reg}`, body, foot);
+}
+const adLog = (r, what) => { const t = fDT(new Date()).slice(0, 16); AD.hist.unshift({ t, cc:r ? r.cc : '기본 정책', ko:r ? r.ko : '기본 정책', what, u:ME.id }); audit('수정', `${r ? r.ko : '기본 정책'} · ${what}`, 'adult', r ? r.cc : 'DEFAULT'); };
+const AD_ACTS = {
+  'ad-fb': a => { AD.f.b = a.dataset.v; AMS.cur.adult = null; render(); },
+  'ad-fst': a => { AD.f.st = a.dataset.v; AMS.cur.adult = null; render(); },
+  'ad-save': a => { if (!can('adult', '수정')) return deny('adult', '수정'); const r = adRows().find(x => x.id === a.dataset.id), age = $('#ad_age').value.trim();
+    if (!/^\d+$/.test(age) || +age < 10 || +age > 30) { toast('법정 성인 연령은 10~30 사이 숫자로 입력하세요.', true); return $('#ad_age').focus(); }
+    const nv = { age:+age, vary:$('#ad_vary').checked, method:$('#ad_m').value, reauth:$('#ad_re').value, st:$('#ad_st').value, note:$('#ad_note').value.trim() };
+    const L = { age:'성인 연령', vary:'주·지역별', method:'인증 방식', reauth:'재인증', st:'상태', note:'비고' }, ch = Object.keys(nv).filter(k => String(nv[k]) !== String(r[k]));
+    if (!ch.length) return toast('바뀐 항목이 없습니다.');
+    if (r.st === '기본 정책' && nv.st === '기본 정책' && ch.some(k => k !== 'note')) nv.st = '적용 중';
+    adLog(r, ch.map(k => `${L[k]} ${r[k] === '' ? '기본' : r[k]} → ${nv[k] === '' ? '기본' : nv[k]}`).join(' · ')); Object.assign(r, nv); render(); toast(`${r.ko} 성인인증 설정을 저장했습니다 · 감사LOG 기록`); },
+  'ad-reset': a => { if (!can('adult', '수정')) return deny('adult', '수정'); const r = adRows().find(x => x.id === a.dataset.id); adLog(r, `기본 정책으로 되돌림 (만 ${r.age}세 유지)`); Object.assign(r, { method:'', reauth:'', st:'기본 정책', vary:false }); render(); toast(`${r.ko} — 기본 정책을 따릅니다.`); },
+  'ad-def': () => { const dis = can('adult', '수정') ? '' : 'disabled', sel = (id, list, v) => `<select class="select" id="${id}" ${dis}>${list.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+    openModal(MH('기본 정책 · 변경 이력', '국가별로 따로 설정하지 않은 국가(상태 「기본 정책」)와 여권 발급국을 확인할 수 없을 때 적용') + `<div class="m-b tm-f">
+      <div class="pf"><label for="add_age">국가 불명 시 기준 연령</label><div class="pf-c">${sel('add_age', ['만 18세', '만 19세', '만 20세', '만 21세'], `만 ${AD.def.age}세`)}</div></div>
+      <div class="pf"><label for="add_m">인증 방식</label><div class="pf-c">${sel('add_m', AD_METHOD, AD.def.method)}</div></div>
+      <div class="pf"><label for="add_re">재인증 주기</label><div class="pf-c">${sel('add_re', AD_RE, AD.def.reauth)}</div></div>
+      <div class="callout warn" style="margin-top:6px">${ic('alert')}<div>법정 성인 연령 · 인증 방식 · 차단 여부는 <b>예시</b>입니다. 성인 연령은 법령(민법 · 청소년 보호법 등)과 서비스 종류에 따라 다르고 자주 바뀌므로 적용 전에 법무 검토를 받으세요. 나이는 여권 생년월일 기준 만 나이로 계산합니다.</div></div>
+      <h4 style="margin:14px 0 6px;font-size:13px">변경 이력 ${AD.hist.length}</h4>${AD.hist.length ? `<div class="tbl-wrap" style="max-height:220px;overflow:auto"><table class="tbl compact"><thead><tr><th>일시</th><th>대상</th><th>변경 내용</th><th>변경자</th></tr></thead><tbody>${AD.hist.map(x => `<tr><td class="num">${x.t}</td><td>${esc(x.ko)}</td><td>${esc(x.what)}</td><td class="mono">${esc(x.u)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted" style="margin:0">아직 변경 이력이 없습니다.</p>'}</div>
+      <div class="m-f"><button class="btn" data-act="close-modal">닫기</button>${dis ? '' : `<button class="btn btn-p" data-act="ad-defsave">${ic('check')}저장</button>`}</div>`, { wide:true }); },
+  'ad-defsave': () => { if (!can('adult', '수정')) return deny('adult', '수정'); const L = { age:'국가 불명 시 기준 연령', method:'인증 방식', reauth:'재인증 주기' }, nv = { age:$('#add_age').value.replace(/\D/g, ''), method:$('#add_m').value, reauth:$('#add_re').value };
+    const ch = Object.keys(nv).filter(k => nv[k] !== AD.def[k]); if (!ch.length) { closeModal(); return toast('바뀐 항목이 없습니다.'); }
+    adLog(null, ch.map(k => `${L[k]} ${AD.def[k]} → ${nv[k]}`).join(' · ')); Object.assign(AD.def, nv); closeModal(); render(); toast('기본 정책을 저장했습니다 · 감사LOG 기록'); },
+  'ad-csv': () => { const R = adFiltered(); downloadText(`국가별성인인증설정_${TODAY}.csv`, [['국가코드', '2자리', '국가', '지역', '성인 연령', '주·지역별 상이', '인증 방식', '재인증', '상태', '비고'], ...R.map(r => [r.cc, r.iso2, r.ko, r.reg, r.age, r.vary ? 'Y' : '', adM(r), adRe(r), r.st, r.note])]); audit('엑셀로', `국가별 성인인증 설정 ${R.length}건`, 'adult', ''); toast(`${R.length}개국 CSV를 내려받았습니다.`); },
+  'ad-hist': () => openModal(MH('변경 이력', '국가별 성인인증 설정 · 기본 정책 변경 기록') + `<div class="m-b">${AD.hist.length ? `<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>일시</th><th>국가</th><th>변경 내용</th><th>변경자</th></tr></thead><tbody>${AD.hist.map(x => `<tr><td class="num">${x.t}</td><td>${esc(x.ko)}</td><td>${esc(x.what)}</td><td class="mono">${esc(x.u)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">아직 변경 이력이 없습니다.</p>'}</div><div class="m-f"><button class="btn" data-act="close-modal">닫기</button></div>`, { wide:true }),
+};
+document.addEventListener('click', e => { const a = e.target.closest('[data-act^="ad-"]'); if (!a || !AD_ACTS[a.dataset.act] || route() !== 'adult') return; e.preventDefault(); AD_ACTS[a.dataset.act](a, e); });
+document.addEventListener('change', e => { const k = e.target.dataset?.ad; if (!k || route() !== 'adult') return; const v = e.target.value;
+  if (k === 'f.reg') AD.f.reg = v; else if (k === 'f.b') AD.f.b = v; else return; AMS.cur.adult = null; render(); });
+
+/* =====================================================================
+   약관관리 — 파트너 개발자 센터의 버전 기록처럼 단순하게: 약관별 버전 표(버전 · 시행일 · 개정 내용), 최신이 위
+   버전을 누르면 그 버전 약관이 새 탭에서 HTML 로 열림 · 「등록」으로 새 버전 추가 (이전 버전은 그대로 기록으로 남음)
+   본문은 예시 — 실제 문안은 법무 검토 후 등록
+   ===================================================================== */
+const TM_KIND = [['tos', 'SIGNION 서비스 이용약관'], ['privacy', '개인정보 처리방침']];
+const tmKind = k => TM_KIND.find(x => x[0] === k);
+const tmAdd = (a, n) => { const d = new Date(a + 'T00:00:00'); d.setDate(d.getDate() + n); return fD(d); };
+const tmClean = h => String(h || '').replace(/<\s*(script|iframe|object|embed|style)[\s\S]*?<\s*\/\s*\1\s*>/gi, '').replace(/<\s*(script|iframe|object|embed|style)[^>]*>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
+function tmBody(k, v) {
+  if (k === 'tos') return `<h2>제1장 총칙</h2><h3>제1조 (목적)</h3><p>본 약관은 이용자가 (주)로드시스템(이하 '회사')에서 제공하는 디지털 신원 확인 서비스 "SIGNION"(이하 "서비스")를 이용함에 있어 회사와 이용자의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.</p>
+<h3>제2조 (약관의 효력 및 변경)</h3><p>1. 본 약관은 서비스 화면에 게시하거나 기타의 방법으로 이용자에게 공지하고, 이에 동의한 이용자가 서비스를 이용함으로써 효력이 발생합니다.</p><p>2. 회사는 필요한 경우 관련 법령을 위배하지 않는 범위에서 본 약관을 변경할 수 있으며, 변경 시 적용일자 및 변경 사유를 명시하여 적용일자 7일 전부터 공지합니다. 다만, 이용자에게 불리한 변경의 경우 30일 전부터 공지합니다.</p>
+<h3>제3조 (약관 외 준칙)</h3><p>본 약관에 명시되지 않은 사항은 관련 법령에 따릅니다.</p>
+<h2>제2장 서비스 이용</h2><h3>제4조 (서비스의 내용)</h3><p>회사는 여권 판독(OCR) · 전자여권 칩 확인(NFC) · 얼굴 확인을 통한 본인 확인 결과를 이용자가 이용하려는 고객사에 제공합니다.</p>${v >= 1.2 ? '<h3>제5조 (부정 이용 방지)</h3><p>회사는 위 · 변조 여권, 타인 명의 도용 등 부정 이용이 의심되는 경우 인증을 제한하거나 추가 확인을 요청할 수 있습니다.</p>' : ''}
+<h2>부칙</h2><p>본 약관은 시행일부터 적용합니다.</p>`;
+  return `<h3>1. 처리하는 개인정보 항목</h3><p>여권 정보(성명, 여권번호, 국적, 생년월일, 성별, 만료일), 여권 사진 및 얼굴 촬영 이미지, 기기 정보(기기 식별값, OS, IP 주소)</p>
+<h3>2. 처리 목적</h3><p>본인 확인 결과 제공, 부정 이용 방지, 민원 처리${v >= 1.1 ? ', 성인 여부 판정(고객사 요청 시)' : ''}</p><h3>3. 보유 및 이용 기간</h3><p>인증 결과는 고객사 계약에 따른 기간 보관 후 파기하며, 얼굴 이미지는 비교 완료 후 즉시 파기합니다.</p>
+<h3>4. 정보주체의 권리</h3><p>이용자는 개인정보 열람 · 정정 · 삭제 · 처리정지를 요구할 수 있습니다.</p><h3>5. 개인정보 보호책임자</h3><p>privacy@signion.example</p>`;
+}
+/* 버전 기록: [약관, 버전, 시행일, 개정 내용] — 오래된 순으로 쌓고 화면은 최신이 위 */
+const TM_REV = [['tos', 'v1.0', '2026-03-01', '최초 제정'], ['tos', 'v1.1', '2026-07-01', '서비스 내용(NFC 칩 확인) 추가 · 문구 정리'], ['tos', 'v1.2', '2026-10-01', '부정 이용 방지 조항(제5조) 신설'],
+  ['privacy', 'v1.0', '2026-03-01', '최초 제정'], ['privacy', 'v1.1', '2026-09-15', '처리 목적에 성인 여부 판정 추가']].map(([kind, ver, eff, memo]) => ({ kind, ver, eff, memo, by:'signion.admin', body:tmBody(kind, +ver.slice(1)) }));
+function tmHtml(t) {
+  const K = tmKind(t.kind), list = TM_REV.filter(x => x.kind === t.kind), latest = list[list.length - 1] === t;
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${K[1]} ${t.ver}</title><style>body{margin:0;font:15px/1.75 -apple-system,"Pretendard","Noto Sans KR",sans-serif;color:#1a2233;background:#f5f7fb}header{background:#fff;border-bottom:1px solid #e3e8f0}.w{max-width:820px;margin:0 auto;padding:18px 24px}header b{color:#1f5cf0}main{background:#fff;margin:24px auto;border-radius:12px;border:1px solid #e3e8f0}h1{font-size:24px;margin:0 0 6px}.m{color:#6b7790;font-size:13px;margin-bottom:22px}h2{font-size:18px;margin:26px 0 8px}h3{font-size:15.5px;margin:18px 0 4px}p{margin:4px 0}.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#e8f0ff;color:#1f5cf0;margin-left:6px;vertical-align:middle}.tag.old{background:#eef1f5;color:#6b7790}</style></head><body><header><div class="w"><b>SIGNION</b> · 약관</div></header><main class="w">
+    <h1>${K[1]} ${t.ver} <span class="tag ${latest ? '' : 'old'}">${latest ? '최신' : '지난 버전'}</span></h1><div class="m">시행일 ${t.eff} · ${esc(t.memo)}</div>${tmClean(t.body)}</main></body></html>`;
+}
+function TermsPage(r) {
+  const k = r.split('/')[1], K = tmKind(k); if (!K) { location.replace('#/terms/tos'); return ''; }
+  const H = TM_REV.filter(x => x.kind === k).reverse(), ed = can(r, '등록');
+  return PH(K[1], `${K[1]}을(를) 버전별로 기록합니다. 버전을 누르면 해당 버전이 새 탭에서 HTML 문서로 열립니다. 최신 버전이 SDK · Web 본인인증 화면에 표시됩니다.`, ed ? `<button class="btn btn-p" data-act="tm-new" data-k="${k}">${ic('plus')}등록</button>` : '')
+    + `<section class="card tm-card"><div class="tm-vt"><table><colgroup><col style="width:18%"><col style="width:18%"><col><col style="width:16%"></colgroup><thead><tr><th>버전</th><th>시행일</th><th>개정 내용</th><th>등록</th></tr></thead><tbody>
+      ${H.map((t, i) => `<tr><td><button class="tm-vb ${i ? '' : 'on'}" data-act="tm-view" data-k="${k}" data-v="${t.ver}" title="${K[1]} ${t.ver} 열기 (새 탭)">${t.ver}</button></td><td class="num">${t.eff}${t.eff > TODAY ? ' <span class="muted">시행 예정</span>' : ''}</td><td>${esc(t.memo)}</td><td class="mono">${esc(t.by)}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+const TM_ACTS = {
+  'tm-view': a => { const t = TM_REV.find(x => x.kind === a.dataset.k && x.ver === a.dataset.v), w = window.open('', '_blank'); if (!w) return toast('팝업이 차단되었습니다 · 브라우저에서 팝업을 허용해 주세요.', true); w.document.open(); w.document.write(tmHtml(t)); w.document.close(); audit('조회', `${tmKind(t.kind)[1]} ${t.ver} 열람`, route(), t.ver); },
+  'tm-new': a => { const k = a.dataset.k; if (!can('terms/' + k, '등록')) return deny('terms/' + k, '등록');
+    const list = TM_REV.filter(x => x.kind === k), last = list[list.length - 1], nv = 'v' + (last ? (+last.ver.slice(1) + 0.1).toFixed(1) : '1.0');
+    openModal(MH(`${tmKind(k)[1]} 새 버전 등록`, '등록하면 버전 기록에 추가됩니다. 이전 버전은 그대로 남습니다.') + `<div class="m-b tm-f">
+      <div class="pf"><label for="tmf_ver">버전</label><div class="pf-c"><input class="input mono" id="tmf_ver" value="${nv}"></div></div>
+      <div class="pf"><label for="tmf_eff">시행일</label><div class="pf-c"><input class="input num" id="tmf_eff" value="${tmAdd(TODAY, 7)}" placeholder="YYYY-MM-DD"></div></div>
+      <div class="pf"><label for="tmf_memo">개정 내용</label><div class="pf-c"><input class="input" id="tmf_memo" placeholder="무엇이 바뀌었는지 한 줄로"></div></div>
+      <div class="pf pf-memo"><label for="tmf_body">본문 (HTML)</label><textarea class="input mono" id="tmf_body" rows="12">${esc(last ? last.body : tmBody(k, 1))}</textarea></div>
+      <p class="muted am-n">시행일은 오늘부터 7일 뒤(불리한 변경은 30일 뒤) 이후로 정해 미리 공지하세요.</p></div>
+      <div class="m-f"><button class="btn" data-act="close-modal">취소</button><button class="btn btn-p" data-act="tm-save" data-k="${k}">${ic('check')}등록</button></div>`, { wide:true }); },
+  'tm-save': a => { const k = a.dataset.k, ver = $('#tmf_ver').value.trim(), eff = $('#tmf_eff').value.trim(), memo = $('#tmf_memo').value.trim(), body = tmClean($('#tmf_body').value), list = TM_REV.filter(x => x.kind === k), last = list[list.length - 1];
+    if (!/^v\d+\.\d+$/.test(ver)) return toast('버전은 v1.3 처럼 입력하세요.', true);
+    if (list.some(x => x.ver === ver)) return toast('이미 있는 버전입니다.', true);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(eff) || (last && eff <= last.eff)) return toast(`시행일은 이전 버전(${last?.eff || '—'}) 이후 날짜(YYYY-MM-DD)로 입력하세요.`, true);
+    if (!memo) return toast('개정 내용을 입력하세요.', true);
+    if (body.replace(/<[^>]+>/g, '').trim().length < 20) return toast('본문을 입력하세요.', true);
+    TM_REV.push({ kind:k, ver, eff, memo, by:ME.id, body }); audit('등록', `${tmKind(k)[1]} ${ver} · 시행 ${eff} · ${memo}`, 'terms/' + k, ver); closeModal(); render(); toast(`${ver} 을(를) 등록했습니다.`); },
+};
+document.addEventListener('click', e => { const a = e.target.closest('[data-act^="tm-"]'); if (!a || !TM_ACTS[a.dataset.act] || !route().startsWith('terms/')) return; e.preventDefault(); TM_ACTS[a.dataset.act](a, e); });
 
 const MD_AUTO_SKIP = ['work/prog', 'work/role', 'trans', 'abuse/home', 'abuse/queue', 'abuse/excel', 'abuse/policy'];
 Object.keys(CFG).forEach(k => { if (!MDP[k] && !MD_AUTO_SKIP.includes(k) && !k.startsWith('partner/') && !PSUB[k]) MDP[k] = mdAuto(k); });
