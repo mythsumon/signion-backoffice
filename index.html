@@ -3459,7 +3459,8 @@ function cell(c, r) {
     case 'mono': return `<span class="mono">${esc(v)}</span>`;
     case 'strong': return `<span class="strong">${esc(v)}</span>`;
     case 'num': return typeof v === 'number' ? fmt(v) : esc(v);
-    case 'won': return v ? fmt(v) + '원' : '<span class="muted">—</span>';
+    case 'won': if (c.k === 'min' && r.agid && r.from && r.to) { const [a, b] = minEnds(v, r.from, r.to); return `${fmt(v)}원<span class="sub" style="color:var(--muted)">첫 달 ${fmt(a.amt)} · 마지막 달 ${fmt(b.amt)}</span>`; }
+      return v ? fmt(v) + '원' : '<span class="muted">—</span>';
     case 'nat': return natL(v);
     case 'mods': return modChips(v);
     case 'date': return `<span class="num">${esc(v)}</span>`;
