@@ -1039,6 +1039,21 @@ button.vb{border:0;background:none;font:inherit;color:inherit;text-align:left;wi
 .bd-ck:last-child{border-bottom:0}
 .bd-ck>span:first-child{flex:1}
 /* ---------- 화면 커스터마이즈 (백오피스 · 파트너 관리자 공통 UI) ---------- */
+.thl-ks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.thl-k{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.thl-k span{font-size:12.5px;color:var(--ink-2)} .thl-k b{font-size:22px;line-height:1.1}
+.thl-k:hover{border-color:var(--brand)} .thl-k.on{border-color:var(--brand);background:var(--brand-50)}
+.thl-k.bad b{color:var(--bad)} .thl-k.warn b{color:var(--warn)}
+.thl-tb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.thl-q{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:240px} .thl-q .i{width:15px;height:15px;color:var(--muted)}
+.thl-q input{border:0;outline:0;background:none;font:inherit;font-size:13px;color:var(--ink);flex:1;min-width:0}
+.thl-q:focus-within{border-color:var(--brand)}
+.thl-l{font-size:12px;color:var(--muted);margin-left:6px}
+.thl-ck{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-2);margin-left:6px;cursor:pointer}
+.thl-sort{height:32px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:0 8px}
+.thl-cr{display:inline-grid;place-items:center;width:26px;height:20px;border-radius:5px;font-size:10.5px;font-weight:700;vertical-align:middle}
+.thl-ft{padding:10px 16px;font-size:12px;border-top:1px solid var(--line-2)}
+@media(max-width:1100px){.thl-ks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .th-tr{cursor:pointer} .th-tr:hover td{background:var(--surface-2)} .th-ds{font-size:12px;margin-top:2px;font-weight:400}
 .th-dots2{display:inline-flex;gap:3px} .th-dots2 i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
 .th-ed{display:flex;flex-direction:column;gap:10px;height:calc(100vh - var(--top) - var(--wtabs) - 40px);min-height:620px}
@@ -1094,7 +1109,15 @@ button.vb{border:0;background:none;font:inherit;color:inherit;text-align:left;wi
 .th-pvo .csel{flex:1;min-width:0}
 .th-sb{flex:1;overflow:auto;padding:4px 16px 16px} .th-sb.ro .th-g{pointer-events:none;opacity:.75}
 .th-g{padding:14px 0;border-bottom:1px solid var(--line-2)} .th-g:last-child{border-bottom:0}
-.th-g h3{margin:0 0 10px;font-size:14px} .th-n{margin:-4px 0 10px;font-size:12px;line-height:1.5;color:var(--muted)}
+.th-g h3{margin:0 0 10px;font-size:14px}
+.th-sec{display:flex;align-items:center;gap:8px;margin:16px -16px 0;padding:9px 16px;background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink)}
+.th-sec:first-child{margin-top:-4px;border-top:0}
+.th-sec span{width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700}
+.th-sec + .th-g{border-top:0}
+.th-auto{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 10px;padding:10px 12px;border:1.5px solid var(--brand);border-radius:10px;background:var(--brand-50);color:var(--brand);font:inherit;text-align:left;cursor:pointer}
+.th-auto:hover{background:var(--brand);color:#fff} .th-auto:hover small{color:#fff}
+.th-auto .i{width:18px;height:18px;flex:none}
+.th-auto span{display:flex;flex-direction:column;gap:2px} .th-auto b{font-size:13.5px} .th-auto small{font-size:11.5px;color:var(--ink-2);font-weight:400} .th-n{margin:-4px 0 10px;font-size:12px;line-height:1.5;color:var(--muted)}
 .th-kv{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;font-size:13px} .th-kv dt{color:var(--muted)} .th-kv dd{margin:0}
 .th-rc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer} .th-rc.on{border-color:var(--brand);background:var(--brand-50)}
 .th-rc input{margin:0} .th-rc span{flex:1;display:flex;flex-direction:column;gap:2px;font-size:13px} .th-rc small{color:var(--muted);font-size:11.5px;line-height:1.4}
@@ -2996,17 +3019,24 @@ const BILL_ST = {
   'BOUNDARY|2026-10':{ st:'확정', at:'2026-11-02 10:02', by:'signion.admin', fixes:[] },
   'GDKOREA|2026-10':{ st:'마감 대기', fixes:[] },
 };
+/* 오픈월 최소 이용금액 일할 — 월 최소료 × (해당 월 총 일수 − 오픈일 + 1) ÷ 해당 월 총 일수 · 원 미만 반올림 · 익월부터 정상 최소료 */
+function minOf(min, open, m) {
+  if (!open || open.slice(0, 7) !== m) return { amt:min, pr:false };
+  const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate(), days = dim - +open.slice(8) + 1;
+  return { amt:Math.round(min * days / dim), pr:true, days, dim, open };
+}
+const minNote = (M, min) => M.pr ? `오픈월 일할 ${fmt(min)}원 × ${M.days}/${M.dim}일 = ${fmt(M.amt)}원` : `${fmt(min)}원`;
 /* 정산서 산정 — 필수 2개(기본료 · 여권인증) 매월 / 선택(추가 총괄 · 추가 서브 · 확장팩)은 발생 시에만 */
 function calcStmt(ag, m) {
-  const s = agRow(ag), n = USEB[ag]?.[m]?.auth || 0, use = n * s.unit, minAp = use < s.min;
+  const s = agRow(ag), n = USEB[ag]?.[m]?.auth || 0, use = n * s.unit, M = minOf(s.min, s.from, m), minAp = use < M.amt;
   const ex = lv => USE_LOG.filter(u => u.agid === ag && u.m === m && u.lv === lv), pk = packN(ag, m);
   const items = [
     { g:'필수', n:'관리자 시스템 · 고객정보 위탁운영 기본료', q:1, u:s.base, amt:s.base, note:'월 정액 · 매월 표시' },
-    { g:'필수', n:'여권인증 사용료', q:n, u:s.unit, amt:Math.max(use, s.min), note:minAp ? `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 → 월 최소료 ${fmt(s.min)}원 적용` : `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 (실사용료)` } ];
+    { g:'필수', n:'여권인증 사용료', q:n, u:s.unit, amt:Math.max(use, M.amt), note:minAp ? `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 → ${M.pr ? '오픈월 최소료' : '월 최소료'} ${minNote(M, s.min)} 적용` : `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 (실사용료${M.pr ? ` · 오픈월 최소료 ${fmt(M.amt)}원 이상` : ''})` } ];
   if (ex('general').length) items.push({ g:'선택', n:'추가 총괄 관리자', q:ex('general').length, u:s.xg, amt:ex('general').length * s.xg, note:'최초 실제 이용 ' + ex('general').map(u => `${u.uid}(${u.at.slice(5)})`).join(', ') });
   if (ex('sub').length) items.push({ g:'선택', n:'추가 서브 관리자', q:ex('sub').length, u:s.xs, amt:ex('sub').length * s.xs, note:'최초 실제 이용 ' + ex('sub').map(u => `${u.uid}(${u.at.slice(5)})`).join(', ') });
   if (pk) items.push({ g:'선택', n:'이용량 확장팩', q:pk, u:s.packPrice, amt:pk * s.packPrice, note:'마스터 신청 ' + PACKS.filter(p => p.agid === ag && p.m === m).map(p => `${p.dt.slice(5)} ${p.qty}팩`).join(', ') });
-  return { items, n, minAp, cfg:{ base:s.base, unit:s.unit, min:s.min, xg:s.xg, xs:s.xs, packPrice:s.packPrice } };
+  return { items, n, minAp, M, cfg:{ base:s.base, unit:s.unit, min:s.min, minEff:M.amt, xg:s.xg, xs:s.xs, packPrice:s.packPrice } };
 }
 function stmtOf(ag, m) {
   const st = BILL_ST[`${ag}|${m}`] ||= { st:m >= CUR_M ? '집계 중' : '마감 대기', fixes:[] };
@@ -3014,18 +3044,19 @@ function stmtOf(ag, m) {
   const supply = items.reduce((a, r) => a + r.amt, 0), vat = Math.floor(supply * .1);
   return { ...base, items, supply, vat, total:supply + vat, state:st };
 }
-CFG['agency/bill'] = { title:'월 정산 · 마감', desc:'대리점별 설정 단가와 확정된 이용 로그로 기본료 · 여권인증료 · 추가 계정료 · 확장팩료를 산정하고, 월 마감 확정 · 정정 · 정산서 다운로드를 합니다. 확정된 정산서는 그 시점 설정값으로 고정되어 이후 설정 변경의 영향을 받지 않습니다. (VAT 10% 별도 계산)',
+CFG['agency/bill'] = { title:'월 정산 · 마감', desc:'대리점별 설정 단가와 확정된 이용 로그로 기본료 · 여권인증료 · 추가 계정료 · 확장팩료를 산정하고, 월 마감 확정 · 정정 · 정산서 다운로드를 합니다. 확정된 정산서는 그 시점 설정값으로 고정되어 이후 설정 변경의 영향을 받지 않습니다. 진행 중인 달은 오늘까지의 누적 금액을 「집계 중」으로 함께 보여줍니다. (VAT 10% 별도 계산)',
   noCreate:true, noEdit:true,
   cols:[ C('m','정산월','mono',{main:1}), C('agid','대리점ID','mono'), C('name','대리점','strong'), C('authN','인증 건수','num'), C('base','기본료','won'), C('bill','여권인증 사용료','billcell'),
-    C('xg','추가 총괄','won'), C('xs','추가 서브','won'), C('pack','확장팩','won'), C('fix','정정 조정','won'), C('supply','공급가액','won'), C('vat','부가세','won'), C('total','총 청구금액','won'), C('status','상태','badge'), C('closed','확정 일시','date') ],
+    C('xg','추가 총괄','won'), C('xs','추가 서브','won'), C('pack','확장팩','won'), C('fix','정정 조정','won'), C('supply','공급가액','won'), C('vat','부가세','won'), C('total','총 청구금액','won'), C('status','상태','badge'), C('closed','확정 · 집계 기준','date') ],
   rows:[], opts:{ m:MONTHS, agid:Object.values(AG_OF), status:['집계 중','마감 대기','확정','정정'] }, filters:['m','agid','status'],
   extra:[['check','월 마감 확정'],['edit','정정'],['download','정산서 다운로드']], detail: billDetail,
-  kpis: rs => [['정산 건', rs.length, '건'], ['마감 대기', rs.filter(r => r.status === '마감 대기').length, '건'], ['공급가액 합계', fmt(rs.reduce((a, r) => a + r.supply, 0)), '원'], ['총 청구금액', fmt(rs.reduce((a, r) => a + r.total, 0)), '원', 'VAT 포함']] };
+  kpis: rs => { const tot = m => fmt(rs.filter(r => r.m === m).reduce((a, r) => a + r.total, 0)), pm = MONTHS.filter(m => m < CUR_M).at(-1);
+    return [[`${+CUR_M.slice(5)}월 누적 (진행 중)`, tot(CUR_M), '원', `${TODAY.slice(5)} 기준 · VAT 포함`], [`${+pm.slice(5)}월 청구`, tot(pm), '원', 'VAT 포함'], ['마감 대기', rs.filter(r => r.status === '마감 대기').length, '건'], ['정산 건', rs.length, '건']]; } };
 function refreshBills() {
   const R = CFG['agency/bill'].rows;
   AGS().forEach(s => MONTHS.forEach(m => {
     const x = stmtOf(s.agid, m), amt = n => x.items.filter(i => i.n === n).reduce((a, i) => a + i.amt, 0), id = `bl_${s.agid}_${m}`;
-    const o = { id, m, agid:s.agid, name:s.name, authN:x.n, base:amt('관리자 시스템 · 고객정보 위탁운영 기본료'), bill:amt('여권인증 사용료'), minApplied:x.minAp, xg:amt('추가 총괄 관리자'), xs:amt('추가 서브 관리자'), pack:amt('이용량 확장팩'), fix:amt('정정 조정'), supply:x.supply, vat:x.vat, total:x.total, status:x.state.st, closed:x.state.at || '—' };
+    const o = { id, m, agid:s.agid, name:s.name, authN:x.n, base:amt('관리자 시스템 · 고객정보 위탁운영 기본료'), bill:amt('여권인증 사용료'), minApplied:x.minAp, xg:amt('추가 총괄 관리자'), xs:amt('추가 서브 관리자'), pack:amt('이용량 확장팩'), fix:amt('정정 조정'), supply:x.supply, vat:x.vat, total:x.total, status:x.state.st, closed:m === CUR_M ? `${TODAY.slice(5)} 기준 누적` : x.state.at || '—' };
     const cur = R.find(r => r.id === id); cur ? Object.assign(cur, o) : R.push(o);
   }));
   R.sort((a, b) => b.m.localeCompare(a.m) || a.agid.localeCompare(b.agid));
@@ -3066,28 +3097,34 @@ function agencyDetail(r) {
   const hist = CFG['agency/hist'].rows.filter(h => h.agid === r.agid);
   return { title:`${esc(r.name)} ${badge(r.status)}`, sub:`<span class="mono">${r.agid}</span> · 계약 ${r.from} ~ ${r.to} · 최종 변경 ${r.upd}`,
     body:`<div class="tabs">${tab('a','계약 · 요금',1)}${tab('b','계정 · 한도 · 확장팩')}${tab('c','이번 달 사용')}${tab('d',`변경 이력 ${hist.length}`)}</div>
-    <div class="pane on" data-p="a"><dl class="kv"><dt>계약 기간</dt><dd class="num">${r.from} ~ ${r.to}</dd><dt>플랫폼 월 기본료</dt><dd class="num">${won(r.base)}</dd><dt>여권인증 건당 단가</dt><dd class="num">${won(r.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(r.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 단가, 월 최소 사용료)</dd></dl>
+    <div class="pane on" data-p="a"><dl class="kv"><dt>계약 기간</dt><dd class="num">${r.from} ~ ${r.to}</dd><dt>플랫폼 월 기본료</dt><dd class="num">${won(r.base)}</dd><dt>여권인증 건당 단가</dt><dd class="num">${won(r.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(r.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 단가, 월 최소 사용료)</dd><dt>오픈월 최소료</dt><dd>${(M => `${r.from} 오픈 → ${won(M.amt)} (${M.days}/${M.dim}일 일할) · 익월부터 ${won(r.min)}`)(minOf(r.min, r.from, r.from.slice(0, 7)))}</dd></dl>
       <div class="callout info" style="margin-top:16px">${ic('link')}<div>저장 즉시 고객사 어드민 「계약 · 요금」에 읽기 전용으로 반영됩니다. 집계 중인 월 정산은 새 값으로 재산정되고, 확정된 월은 바뀌지 않습니다.</div></div></div>
     <div class="pane" data-p="b"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>위계</th><th class="n">기본 제공</th><th class="n">현재</th><th class="n">유료 추가</th><th class="n">추가 단가(월)</th></tr></thead><tbody>
       ${[[1,'bm',null],[2,'bg','xg'],[3,'bs','xs']].map(([t, b, x]) => `<tr><td>${TIERS[t]}</td><td class="n num">${r[b]}${t === 3 ? ' <span class="muted" style="font-size:11.5px">(총괄별)</span>' : ''}</td><td class="n num">${cnt(t)}</td><td class="n num">${Math.max(0, cnt(t) - r[b]) || '—'}</td><td class="n num">${x ? won(r[x]) : '—'}</td></tr>`).join('')}</tbody></table></div>
       <dl class="kv" style="margin-top:16px"><dt>문서 월 처리 한도</dt><dd class="num">${fmt(r.docLim)}건</dd><dt>동시 보관 용량</dt><dd class="num">${r.storGB}GB</dd><dt>월 외부 전송량</dt><dd class="num">${r.xferGB || 0}GB</dd><dt>확장팩</dt><dd class="num">${won(r.packPrice)} / 팩 · +${fmt(r.packDocs)}건 · 보관 +${r.packGB}GB · 전송 +${r.packXfer || 0}GB</dd><dt>필요 팩 수</dt><dd>세 항목 중 가장 많이 필요한 수량만 청구</dd></dl></div>
-    <div class="pane" data-p="c"><dl class="kv"><dt>문서 처리</dt><dd class="num">${fmt(used)} / ${fmt(L.docs)}건 (업로드 ${fmt(u.up)} · 재업로드 ${fmt(u.reup)} · 다운로드 ${fmt(u.dl)})</dd><dt>동시 보관</dt><dd class="num">${(STOR[r.agid] || 0).toFixed(2)} / ${L.gb}GB</dd><dt>확장팩</dt><dd class="num">${L.n}팩</dd><dt>외부 전송</dt><dd class="num">${u.eg} / ${L.xfer}GB</dd><dt>여권인증 (청구 대상)</dt><dd class="num">${fmt(USEB[r.agid]?.[CUR_M]?.auth || 0)}건</dd></dl></div>
+    <div class="pane" data-p="c"><dl class="kv"><dt>문서 처리</dt><dd class="num">${fmt(used)} / ${fmt(L.docs)}건 (업로드 ${fmt(u.up)} · 재업로드 ${fmt(u.reup)} · 다운로드 ${fmt(u.dl)})</dd><dt>동시 보관</dt><dd class="num">${(STOR[r.agid] || 0).toFixed(2)} / ${L.gb}GB</dd><dt>확장팩</dt><dd class="num">${L.n}팩</dd><dt>외부 전송</dt><dd class="num">${u.eg} / ${L.xfer}GB</dd><dt>여권인증 (청구 대상)</dt><dd class="num">${fmt(USEB[r.agid]?.[CUR_M]?.auth || 0)}건</dd><dt>이번 달 누적 청구</dt><dd class="num"><b>${won(stmtOf(r.agid, CUR_M).total)}</b> <span class="muted">VAT 포함 · ${TODAY.slice(5)} 기준 · 집계 중</span></dd></dl></div>
     <div class="pane" data-p="d">${hist.length ? `<ul class="tl">${hist.map(h => `<li><span class="dot">${ic('edit')}</span><div class="t">${esc(h.field)} · ${esc(h.before)} → ${esc(h.after)}</div><div class="c">${h.dt} · ${esc(h.who)} · ${esc(h.apply)}</div></li>`).join('')}</ul>` : '<p class="muted">변경 이력이 없습니다.</p>'}</div>`,
     foot:`<span class="sp"></span><button class="btn btn-p" data-act="edit-one">${ic('edit')}설정 변경</button>` };
 }
+function billCum(r, x) {
+  const s = agRow(r.agid), [y, mo] = r.m.split('-').map(Number), dim = new Date(y, mo, 0).getDate(), d0 = s.from.slice(0, 7) === r.m ? +s.from.slice(8) : 1, d1 = +TODAY.slice(8);
+  const mn = x.cfg.minEff ?? x.cfg.min, use = x.n * x.cfg.unit, left = Math.max(0, Math.ceil((mn - use) / x.cfg.unit));
+  return `<div class="callout info" style="margin-bottom:14px">${ic('clock')}<div><b>진행 중인 달 · 누적 금액</b> — ${r.m}-${String(d0).padStart(2, '0')} ~ ${TODAY} (${d1 - d0 + 1}/${dim - d0 + 1}일) 사용분 기준입니다.<br><span style="font-size:12px">월 말일까지 인증 건수 · 추가 계정 · 확장팩이 늘면 자동으로 다시 산정되고, 말일 이후 「마감 대기」로 바뀝니다.</span></div></div>
+    <dl class="kv" style="margin-bottom:16px"><dt>누적 인증</dt><dd class="num">${fmt(x.n)}건 × ${fmt(x.cfg.unit)}원 = ${fmt(use)}원</dd><dt>${x.M?.pr ? '오픈월 최소료' : '월 최소료'}</dt><dd class="num">${fmt(mn)}원 ${x.minAp ? `${badge('현재 최소료 적용', 'warn')} <span class="muted">실사용료가 넘으려면 ${fmt(left)}건 더 필요</span>` : badge('실사용료 적용', 'ok')}</dd><dt>누적 청구 (VAT 포함)</dt><dd class="num"><b>${fmt(x.total)}원</b></dd></dl>`;
+}
 function billDetail(r) {
-  const x = stmtOf(r.agid, r.m), st = x.state;
-  return { title:`${esc(r.name)} · ${r.m} ${badge(st.st)}`, sub:`<span class="mono">${r.agid}</span> · 월 정산서 · VAT 10%`,
-    body:`<div class="inv"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="width:120px">${logo('h')}</div><span class="muted mono">STMT-${r.m.replace('-', '')}-${r.agid}</span></div>
-      <h4 style="margin-top:22px">월 정 산 서</h4>
-      <div class="meta"><span>대리점 <b style="color:var(--ink)">${esc(r.name)}</b></span><span>정산월 ${r.m}</span><span>${st.at ? `확정 ${st.at}` : st.st}</span></div>
+  const x = stmtOf(r.agid, r.m), st = x.state, cum = r.m === CUR_M, s = agRow(r.agid), first = s.from.slice(0, 7) === r.m;
+  return { title:`${esc(r.name)} · ${r.m} ${badge(st.st)}${cum ? ' ' + badge('누적', 'info') : ''}`, sub:`<span class="mono">${r.agid}</span> · ${cum ? `${TODAY} 기준 누적 정산서` : '월 정산서'} · VAT 10%${first ? ` · 오픈월 (서비스 오픈 ${s.from} · 최소료 일할)` : ''}`,
+    body:`${cum ? billCum(r, x) : ''}<div class="inv"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="width:120px">${logo('h')}</div><span class="muted mono">STMT-${r.m.replace('-', '')}-${r.agid}</span></div>
+      <h4 style="margin-top:22px">${cum ? '월 정 산 서 (누적 · 잠정)' : '월 정 산 서'}</h4>
+      <div class="meta"><span>대리점 <b style="color:var(--ink)">${esc(r.name)}</b></span><span>정산월 ${r.m}</span><span>${st.at ? `확정 ${st.at}` : cum ? `${TODAY} 기준 누적` : st.st}</span>${first ? `<span>오픈월 · ${s.from.slice(5)} 오픈 · 최소료 ${fmt(x.M.amt)}원 (${x.M.days}/${x.M.dim}일)</span>` : ''}</div>
       <table><thead><tr><th>구분</th><th>항목</th><th style="text-align:right">수량</th><th style="text-align:right">단가</th><th style="text-align:right">금액</th></tr></thead><tbody>
       ${x.items.map(i => `<tr><td class="muted">${i.g}</td><td>${esc(i.n)}<div class="muted" style="font-size:12px">${esc(i.note)}</div></td><td class="num" style="text-align:right">${fmt(i.q)}</td><td class="num" style="text-align:right">${fmt(i.u)}</td><td class="num" style="text-align:right">${fmt(i.amt)}</td></tr>`).join('')}
       <tr class="tot"><td></td><td>공급가액</td><td></td><td></td><td class="num" style="text-align:right">${fmt(x.supply)}원</td></tr>
       <tr><td></td><td>부가세 (10%)</td><td></td><td></td><td class="num" style="text-align:right">${fmt(x.vat)}원</td></tr>
       <tr class="tot"><td></td><td>총 청구금액</td><td></td><td></td><td class="num" style="text-align:right">${fmt(x.total)}원</td></tr></tbody></table></div>
       <div class="sec-t">적용 설정값 ${st.snap ? '<span class="badge t-ok">확정 시점 고정</span>' : '<span class="badge t-info">현재 설정 · 자동 재산정</span>'}</div>
-      <dl class="kv"><dt>기본료 · 단가</dt><dd class="num">${fmt(x.cfg.base)}원 · ${fmt(x.cfg.unit)}원/건 · 최소 ${fmt(x.cfg.min)}원</dd><dt>추가 계정 단가</dt><dd class="num">총괄 ${fmt(x.cfg.xg)}원 · 서브 ${fmt(x.cfg.xs)}원</dd><dt>확장팩 단가</dt><dd class="num">${fmt(x.cfg.packPrice)}원</dd><dt>월 최소료</dt><dd>${x.minAp ? badge('적용', 'warn') : badge('미적용 · 실사용료', 'ok')}</dd></dl>
+      <dl class="kv"><dt>기본료 · 단가</dt><dd class="num">${fmt(x.cfg.base)}원 · ${fmt(x.cfg.unit)}원/건 · 최소 ${fmt(x.cfg.min)}원</dd><dt>추가 계정 단가</dt><dd class="num">총괄 ${fmt(x.cfg.xg)}원 · 서브 ${fmt(x.cfg.xs)}원</dd><dt>확장팩 단가</dt><dd class="num">${fmt(x.cfg.packPrice)}원</dd>${x.M?.pr ? `<dt>오픈월 최소료</dt><dd class="num">${minNote(x.M, x.cfg.min)} <span class="muted">(오픈일 ${x.M.open} · 익월부터 ${fmt(x.cfg.min)}원)</span></dd>` : ''}<dt>월 최소료</dt><dd>${x.minAp ? badge('적용', 'warn') : badge('미적용 · 실사용료', 'ok')}</dd></dl>
       <div class="sec-t">마감 · 정정 이력</div>
       <ul class="tl">${st.fixes.map(f => `<li><span class="dot">${ic('edit')}</span><div class="t">정정 ${f.amt > 0 ? '+' : ''}${fmt(f.amt)}원 · ${esc(f.reason)}</div><div class="c">${f.at} · ${f.by}</div></li>`).reverse().join('')}${st.at ? `<li><span class="dot">${ic('check')}</span><div class="t">월 마감 확정</div><div class="c">${st.at} · ${st.by}</div></li>` : `<li><span class="dot">${ic('clock')}</span><div class="t">${st.st}</div><div class="c">${r.m >= CUR_M ? '월 말일 이후 마감 가능' : '마감 확정 전'}</div></li>`}</ul>`,
     foot:`<button class="btn" data-act="extra" data-l="정산서 다운로드">${ic('download')}정산서 다운로드</button><span class="sp"></span><button class="btn" data-act="extra" data-l="정정">${ic('edit')}정정</button><button class="btn btn-p" data-act="extra" data-l="월 마감 확정">${ic('check')}월 마감 확정</button>` };
@@ -7677,7 +7714,7 @@ function mdAutoDetail(key, r) {
 function mdAuto(key) {
   const cfg = CFG[key];
   return { auto:true, ph:'검색어 입력 후 Enter',
-    top:key.startsWith('abuse/') && cfg.kpis ? (k, all) => `<div class="ab-top">${abTabs(k)}${KPIS(cfg.kpis(all))}</div>` : undefined,
+    top:key.startsWith('abuse/') && cfg.kpis ? (k, all) => `<div class="ab-top">${abTabs(k)}${KPIS(cfg.kpis(all))}</div>` : key === 'agency/bill' ? (k, all) => `<div class="ab-top">${KPIS(cfg.kpis(all))}</div>` : undefined,
     get cols() { return visCols(key).map(c => [c.k, c.l, (NUMT.includes(c.t) ? 'n num ' : '') + (c.main ? 'main-c ' : '') + 'md-ell', r => cell(c, r)]); },
     tools:k => { const st = ls(k), r = cfg.rows.find(x => x.id === st.cur), one = st.sel.size === 1;
       return (cfg.noCreate || !can(k, '등록') ? '' : `<button class="btn" data-act="create">${ic('plus')}등록</button>`)
@@ -8560,17 +8597,16 @@ function thPreview(t, id) {
 const thSwIn = t => { const cr = thContrast(t.btnBg, t.btnFg); return `<span class="th-b" style="background:${t.btnBg};color:${t.btnFg}">시작하기</span><span class="${cr < 4.5 ? 'th-bad' : 'muted'}">대비 ${cr.toFixed(1)} : 1 ${cr < 4.5 ? '· 글자가 잘 안 보일 수 있어요 (4.5 이상 권장)' : '· 읽기 좋음'}</span>`; };
 const thColor = (key, label, t, dis, hint = '') => `<div class="th-cl"><span class="th-cll">${label}${hint ? `<small>${hint}</small>` : ''}</span><span class="th-clv"><input type="color" value="${t[key]}" data-th="${key}" ${dis} aria-label="${label}"><input class="input mono" value="${t[key].toUpperCase()}" data-thx="${key}" maxlength="7" ${dis} aria-label="${label} HEX"></span></div>`;
 function thPanel(t, id, ed) {
-  const dis = ed ? '' : 'disabled', s = THC.saved(id);
-  if (TE.sec === 'gen') return `<div class="th-g"><h3>고객사</h3><dl class="th-kv"><dt>이름</dt><dd><b>${esc(THC.name(id))}</b></dd><dt>마지막 저장</dt><dd class="num">${s.at ? `${esc(s.at)} · ${esc(s.by)}` : '<span class="muted">저장 기록 없음 · SIGNION 기본값</span>'}</dd></dl></div>
-    <div class="th-g"><h3>SDK 테마</h3>${TH_MODE.map(([v, l, d]) => `<label class="th-rc ${t.mode === v ? 'on' : ''}"><input type="radio" name="th_m" value="${v}" data-thr="mode" ${t.mode === v ? 'checked' : ''} ${dis}><span><b>${l}</b><small>${d}</small></span><i class="th-md m-${v}"><em>Aa</em></i></label>`).join('')}</div>`;
-  if (TE.sec === 'logo') return `<div class="th-g"><h3>로고</h3><p class="th-n">PNG · SVG · JPG · 1MB 이하 · 가로형 권장 (높이 40px 기준)${t.mode === 'dark' ? ' · 블랙 테마는 밝은 색 로고 권장' : ''}</p>
+  const dis = ed ? '' : 'disabled', H = (n, l) => `<div class="th-sec"><span>${n}</span>${l}</div>`;
+  return H(1, '일반') + `<div class="th-g"><h3>SDK 테마</h3>${TH_MODE.map(([v, l, d]) => `<label class="th-rc ${t.mode === v ? 'on' : ''}"><input type="radio" name="th_m" value="${v}" data-thr="mode" ${t.mode === v ? 'checked' : ''} ${dis}><span><b>${l}</b><small>${d}</small></span><i class="th-md m-${v}"><em>Aa</em></i></label>`).join('')}</div>`
+    + H(2, '로고 &amp; 색상') + `<div class="th-g"><h3>로고</h3><p class="th-n">PNG · SVG · JPG · 1MB 이하 · 가로형 권장 (높이 40px 기준)${t.mode === 'dark' ? ' · 블랙 테마는 밝은 색 로고 권장' : ''}</p>
       <div class="th-up m-${t.mode}">${t.logo ? `<img src="${t.logo}" alt="업로드한 로고">` : `<span class="muted">${ic('upload')}로고 없음 · SIGNION 로고 표시</span>`}</div>
       <div class="th-ub">${ed ? `<label class="btn btn-sm">${ic('upload')}${t.logo ? '변경' : '업로드'}<input type="file" accept="image/png,image/svg+xml,image/jpeg" data-th-file hidden></label>${t.logo ? `<button type="button" class="btn btn-sm" data-act="th-logo-del">${ic('trash')}삭제</button>` : ''}` : ''}</div></div>
-    <div class="th-g"><h3>브랜드 색상</h3>${thColor('btnBg', '버튼 색상', t, dis)}${thColor('btnFg', '버튼 텍스트 색상', t, dis)}<div class="th-sw">${thSwIn(t)}</div></div>`;
-  return `<div class="th-g"><h3>이미지 색상</h3><p class="th-n">안내 그림(여권 · NFC · 얼굴 · 완료)에 쓰는 세 가지 색상입니다.</p>
+    <div class="th-g"><h3>브랜드 색상</h3>${thColor('btnBg', '버튼 색상', t, dis)}${thColor('btnFg', '버튼 텍스트 색상', t, dis)}<div class="th-sw">${thSwIn(t)}</div></div>`
+    + H(3, '이미지 색상') + `<div class="th-g"><p class="th-n">안내 그림(여권 · NFC · 얼굴 · 완료)에 쓰는 세 가지 색상입니다.</p>
+    ${ed ? `<button type="button" class="th-auto" data-act="th-img-reset">${ic('refresh')}<span><b>버튼 색상에 맞춰 자동 설정</b><small>버튼 색상으로 주 · 보조 · 배경 색상을 한 번에 맞춥니다</small></span></button>` : ''}
     ${thColor('imgMain', '주 색상', t, dis, '그림의 큰 면')}${thColor('imgSub', '보조 색상', t, dis, '강조 · 선')}${thColor('imgBg', '배경 색상', t, dis, '그림 뒤 바탕')}
-    <div class="th-arts">${['ocr', 'face', 'done'].map(k => thArt(k, t)).join('')}</div>
-    ${ed ? `<button type="button" class="btn btn-sm" data-act="th-img-reset">${ic('refresh')}버튼 색상에 맞춰 자동 설정</button>` : ''}</div>`;
+    <div class="th-arts">${['ocr', 'face', 'done'].map(k => thArt(k, t)).join('')}</div></div>`;
 }
 /* 편집 화면 — o: { back:뒤로 버튼 HTML, sub:제목 아래 한 줄, pre:맨 위 추가 HTML(예: 대리점 선택) } */
 function thEditor(id, o = {}) {
@@ -8585,8 +8621,7 @@ function thEditor(id, o = {}) {
     <div class="th-body">
       <section class="th-pv card" id="thPrev">${thPreview(t, id)}</section>
       <aside class="th-set card">
-        <div class="th-sh2"><div class="th-tabs" role="tablist" aria-label="설정 항목">${[['gen', '일반', 'settings'], ['logo', '로고 · 색상', 'palette'], ['img', '이미지', 'scan']].map(([v, l, i]) => `<button type="button" role="tab" class="${TE.sec === v ? 'on' : ''}" data-act="th-sec" data-v="${v}">${ic(i)}${l}</button>`).join('')}</div>
-          <div class="th-pvo"><span class="th-seg2" role="group" aria-label="미리보기 기기"><button type="button" class="${TE.dev === 'mobile' ? 'on' : ''}" data-act="th-dev" data-v="mobile">${ic('phone')}휴대폰</button><button type="button" class="${TE.dev === 'desktop' ? 'on' : ''}" data-act="th-dev" data-v="desktop">${ic('monitor')}데스크톱</button></span>
+        <div class="th-sh2"><div class="th-pvo"><span class="th-seg2" role="group" aria-label="미리보기 기기"><button type="button" class="${TE.dev === 'mobile' ? 'on' : ''}" data-act="th-dev" data-v="mobile">${ic('phone')}휴대폰</button><button type="button" class="${TE.dev === 'desktop' ? 'on' : ''}" data-act="th-dev" data-v="desktop">${ic('monitor')}데스크톱</button></span>
             <select data-thpl aria-label="미리보기 언어">${TH_PLANG.map(([c, l]) => `<option value="${c}" ${TE.plang === c ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
         <div class="th-sb ${ed ? '' : 'ro'}" id="thSet">${thPanel(t, id, ed)}</div>
       </aside>
@@ -8644,14 +8679,49 @@ THC = { route:() => route() === 'theme' && !!thPid(), id:thPid, saved:id => TH[i
 function ThemePage() {
   const id = thPid();
   if (id) { const p = thP(id); return thEditor(id, { back:`<a class="btn btn-sm" href="${esc(TH_FROM.h || '#/theme')}">${ic('chevl')}${TH_FROM.h ? '거래처 상세' : '목록'}</a>`, sub:`<span class="mono">${esc(p.pid)}</span> · 고객사 파트너 관리자 › 화면 커스터마이즈와 같은 화면 · 같은 값` }); }
-  const n = PARTNERS.filter(p => TH[p.id].at).length;
-  return PH('화면 커스터마이즈', '고객사별 SDK · Web 본인인증 화면(SDK 테마 · 로고 · 색상)을 확인하고 수정합니다. 고객사는 파트너 관리자에서 같은 화면으로 직접 수정하며, 백오피스에서는 수정 권한이 있는 계정만 저장할 수 있습니다.')
-    + `<section class="card tm-card"><div class="tm2-h"><b>고객사</b><span class="muted">${PARTNERS.length} · 설정함 ${n}</span></div><div class="tm-vt"><table><thead><tr><th>고객사</th><th>고객사 ID</th><th>SDK 테마</th><th>색상</th><th>로고</th><th>마지막 저장</th><th class="r"></th></tr></thead><tbody>
-      ${PARTNERS.map(p => { const t = thCur(p.id); return `<tr class="th-tr" data-thgo="${p.id}" tabindex="0"><td><b>${esc(p.name)}</b>${thDirty(p.id) ? ' <span class="th-dirty">저장 안 됨</span>' : ''}${!t.at ? ' <span class="badge">기본값</span>' : ''}</td><td class="mono">${esc(p.pid)}</td>
-        <td><span class="th-md sm m-${t.mode}"><em>Aa</em></span> ${TH_MODE.find(m => m[0] === t.mode)[1]}</td><td><span class="th-dots2">${['btnBg', 'btnFg', 'imgMain', 'imgSub', 'imgBg'].map(k => `<i style="background:${t[k]}" title="${TH_KEYS[k]} ${t[k]}"></i>`).join('')}</span></td>
-        <td>${t.logo ? '등록' : '<span class="muted">없음</span>'}</td><td class="num">${t.at ? `${t.at}<div class="muted mono th-ds">${esc(t.by)}</div>` : '<span class="muted">—</span>'}</td>
-        <td class="r"><span class="btn btn-sm">${ic(can('theme', '수정') ? 'edit' : 'eye')}${can('theme', '수정') ? '수정' : '보기'}</span></td></tr>`; }).join('')}</tbody></table></div></section>`;
+  const A = PARTNERS.map(thRow), R = thFilter(A), cnt = f => A.filter(f).length, ed = can('theme', '수정');
+  const seg = (k, list) => `<span class="seg">${list.map(([v, l]) => `<button type="button" class="${THL[k] === v ? 'on' : ''}" data-thl="${k}" data-v="${v}">${l}</button>`).join('')}</span>`;
+  const kpi = (l, n, f, v, tone = '') => `<button type="button" class="thl-k ${THL[f] === v ? 'on' : ''} ${tone}" data-thl="${f}" data-v="${THL[f] === v ? '' : v}"><span>${l}</span><b class="num">${n}</b></button>`;
+  return PH('화면 커스터마이즈', '고객사별 SDK · Web 본인인증 화면(SDK 테마 · 로고 · 색상)을 확인하고 수정합니다. 고객사는 파트너 관리자에서 같은 화면으로 직접 수정하며, 백오피스에서는 수정 권한이 있는 계정만 저장할 수 있습니다.',
+      `<button type="button" class="btn" data-thl-xls>${ic('download')}엑셀 다운로드</button>`)
+    + `<div class="thl-ks">${kpi('전체 고객사', A.length, 'set', '')}${kpi('설정함', cnt(r => r.saved), 'set', 'saved')}${kpi('기본값 사용', cnt(r => !r.saved), 'set', 'def')}${kpi('블랙 테마', cnt(r => r.t.mode === 'dark'), 'mode', 'dark')}${kpi('버튼 대비 경고', cnt(r => r.cr < 4.5), 'warn', '1', 'bad')}${kpi('저장 안 됨', cnt(r => r.dirty), 'set', 'dirty', 'warn')}</div>
+    <section class="card tm-card"><div class="thl-tb">
+      <label class="thl-q">${ic('search')}<input type="search" id="thl_q" value="${esc(THL.q)}" placeholder="고객사 이름 · ID · 저장한 사람" aria-label="고객사 검색"></label>
+      <span class="thl-l">설정</span>${seg('set', [['', '전체'], ['saved', '설정함'], ['def', '기본값'], ['dirty', '저장 안 됨']])}
+      <span class="thl-l">SDK 테마</span>${seg('mode', [['', '전체'], ['light', '화이트'], ['dark', '블랙']])}
+      <span class="thl-l">거래처</span>${seg('pm', [['', '전체'], ['운영', '운영'], ['테스트', '테스트']])}
+      <label class="thl-ck"><input type="checkbox" data-thl-ck="warn" ${THL.warn ? 'checked' : ''}>대비 경고만</label><label class="thl-ck"><input type="checkbox" data-thl-ck="nologo" ${THL.nologo ? 'checked' : ''}>로고 없음만</label>
+      <span class="grow"></span><select class="thl-sort" data-thl-sort aria-label="정렬">${[['at', '최근 저장순'], ['name', '고객사 이름순'], ['cr', '버튼 대비 낮은순']].map(([v, l]) => `<option value="${v}" ${THL.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      ${THL.q || THL.set || THL.mode || THL.pm || THL.warn || THL.nologo ? `<button type="button" class="btn btn-sm" data-thl-reset>${ic('x')}초기화</button>` : ''}</div>
+    <div class="tm-vt"><table><thead><tr><th>고객사</th><th>고객사 ID</th><th>거래처</th><th>SDK 테마</th><th>색상</th><th>버튼 대비</th><th>로고</th><th>마지막 저장</th><th class="r"></th></tr></thead><tbody id="thl_body">${thBody(R, ed)}</tbody></table></div>
+    <div class="thl-ft muted" id="thl_ft">${R.length} / ${A.length}곳 표시</div></section>`;
 }
+const THL = { q:'', set:'', mode:'', pm:'', warn:false, nologo:false, sort:'at' };
+const thRow = p => { const t = thCur(p.id); return { p, t, saved:!!TH[p.id].at, dirty:thDirty(p.id), cr:thContrast(t.btnBg, t.btnFg) }; };
+function thFilter(A) {
+  const q = THL.q.trim().toLowerCase();
+  const R = A.filter(r => (!q || [r.p.name, r.p.pid, TH[r.p.id].by].join(' ').toLowerCase().includes(q))
+    && (!THL.set || (THL.set === 'saved' ? r.saved : THL.set === 'def' ? !r.saved : r.dirty)) && (!THL.mode || r.t.mode === THL.mode)
+    && (!THL.pm || r.p.mode === THL.pm) && (!THL.warn || r.cr < 4.5) && (!THL.nologo || !r.t.logo));
+  return R.sort((a, b) => THL.sort === 'name' ? a.p.name.localeCompare(b.p.name, 'ko') : THL.sort === 'cr' ? a.cr - b.cr : (TH[b.p.id].at || '').localeCompare(TH[a.p.id].at || '') || a.p.name.localeCompare(b.p.name, 'ko'));
+}
+const thBody = (R, ed) => R.map(({ p, t, saved, dirty, cr }) => `<tr class="th-tr" data-thgo="${p.id}" tabindex="0"><td><b>${esc(p.name)}</b>${dirty ? ' <span class="th-dirty">저장 안 됨</span>' : ''}${!saved ? ' <span class="badge">기본값</span>' : ''}</td><td class="mono">${esc(p.pid)}</td>
+    <td><span class="badge ${p.mode === '운영' ? 't-ok' : ''}">${esc(p.mode)}</span></td>
+    <td><span class="th-md sm m-${t.mode}"><em>Aa</em></span> ${TH_MODE.find(m => m[0] === t.mode)[1]}</td><td><span class="th-dots2">${['btnBg', 'btnFg', 'imgMain', 'imgSub', 'imgBg'].map(k => `<i style="background:${t[k]}" title="${TH_KEYS[k]} ${t[k]}"></i>`).join('')}</span></td>
+    <td><span class="thl-cr" style="background:${t.btnBg};color:${t.btnFg}">Aa</span> <span class="num ${cr < 4.5 ? 'th-bad' : 'muted'}">${cr.toFixed(1)}</span>${cr < 4.5 ? ' <span class="badge t-bad">경고</span>' : ''}</td>
+    <td>${t.logo ? '등록' : '<span class="muted">없음</span>'}</td><td class="num">${TH[p.id].at ? `${TH[p.id].at}<div class="muted mono th-ds">${esc(TH[p.id].by)}</div>` : '<span class="muted">—</span>'}</td>
+    <td class="r"><span class="btn btn-sm">${ic(ed ? 'edit' : 'eye')}${ed ? '수정' : '보기'}</span></td></tr>`).join('') || `<tr><td colspan="9" class="muted" style="text-align:center;padding:28px">조건에 맞는 고객사가 없습니다.</td></tr>`;
+const thlOn = () => route() === 'theme' && !thPid();
+document.addEventListener('input', e => { if (e.target.id !== 'thl_q' || !thlOn()) return; THL.q = e.target.value; const A = PARTNERS.map(thRow), R = thFilter(A); $('#thl_body').innerHTML = thBody(R, can('theme', '수정')); $('#thl_ft').textContent = `${R.length} / ${A.length}곳 표시`; });
+document.addEventListener('click', e => { if (!thlOn()) return; const b = e.target.closest('[data-thl]');
+  if (b) { THL[b.dataset.thl] = b.dataset.thl === 'warn' ? !!b.dataset.v : b.dataset.v; render(); return; }
+  if (e.target.closest('[data-thl-reset]')) { Object.assign(THL, { q:'', set:'', mode:'', pm:'', warn:false, nologo:false }); render(); return; }
+  if (e.target.closest('[data-thl-xls]')) { const R = thFilter(PARTNERS.map(thRow));
+    downloadText(`화면커스터마이즈_고객사_${TODAY}.csv`, [['고객사', '고객사 ID', '거래처', 'SDK 테마', '버튼 색상', '버튼 텍스트 색상', '버튼 대비', '이미지 주 색상', '보조 색상', '배경 색상', '로고', '마지막 저장', '저장한 사람'],
+      ...R.map(({ p, t, cr }) => [p.name, p.pid, p.mode, TH_MODE.find(m => m[0] === t.mode)[1], t.btnBg, t.btnFg, cr.toFixed(1), t.imgMain, t.imgSub, t.imgBg, t.logo ? '등록' : '없음', TH[p.id].at || '기본값', TH[p.id].by || ''])]);
+    audit('조회', `화면 커스터마이즈 고객사 목록 엑셀 다운로드 (${R.length}곳)`, 'theme', '-'); toast(`${R.length}곳을 내려받았습니다.`); } });
+document.addEventListener('change', e => { if (!thlOn()) return; const x = e.target;
+  if (x.dataset.thlCk) { THL[x.dataset.thlCk] = x.checked; render(); } else if (x.matches('[data-thl-sort]')) { THL.sort = x.value; render(); } });
 const thGo = el => { TH_FROM.h = ''; location.hash = '#/theme?p=' + el.dataset.thgo; };
 document.addEventListener('click', e => { const f = e.target.closest('[data-thfrom]'); if (f) { TH_FROM.h = location.hash; return; } const r = e.target.closest('[data-thgo]'); if (r && route() === 'theme') thGo(r); });
 document.addEventListener('keydown', e => { const r = e.target.closest?.('[data-thgo]'); if (r && e.key === 'Enter' && route() === 'theme') thGo(r); });
