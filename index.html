@@ -1200,6 +1200,8 @@ button.vb{border:0;background:none;font:inherit;color:inherit;text-align:left;wi
 .dc-mt .btn{height:32px}
 .dev-vt2 td.l .i{width:14px;height:14px;vertical-align:-2px;color:var(--brand)}
 .dc-sm{font-size:11.5px;margin-top:2px}
+.dev-vt2 tr.dc-prev td{background:var(--surface-2);color:var(--muted);font-size:12.5px;padding-top:7px;padding-bottom:7px}
+.dev-vt2 tr.dc-prev td.l{color:var(--ink-2,var(--muted))}
 .dc-mb{max-height:min(66vh,640px);overflow:auto}
 .dc-mb .pf{display:grid;grid-template-columns:110px minmax(0,1fr) 0;gap:10px;align-items:center;margin-bottom:8px}
 .dc-mb .pf-memo{align-items:start}
@@ -3019,20 +3021,24 @@ const BILL_ST = {
   'BOUNDARY|2026-10':{ st:'확정', at:'2026-11-02 10:02', by:'signion.admin', fixes:[] },
   'GDKOREA|2026-10':{ st:'마감 대기', fixes:[] },
 };
-/* 오픈월 최소 이용금액 일할 — 월 최소료 × (해당 월 총 일수 − 오픈일 + 1) ÷ 해당 월 총 일수 · 원 미만 반올림 · 익월부터 정상 최소료 */
-function minOf(min, open, m) {
-  if (!open || open.slice(0, 7) !== m) return { amt:min, pr:false };
-  const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate(), days = dim - +open.slice(8) + 1;
-  return { amt:Math.round(min * days / dim), pr:true, days, dim, open };
+/* 첫 달 · 마지막 달 최소 이용금액 일할 — 월 최소료 × 계약 유효 일수 ÷ 해당 월 총 일수 · 원 미만 반올림 · 그 사이 달은 정상 최소료
+   첫 달: 오픈일 ~ 말일 / 마지막 달: 1일 ~ 계약 종료일 */
+function minOf(min, open, m, end) {
+  const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate();
+  const f = open && open.slice(0, 7) === m, l = end && end.slice(0, 7) === m, d0 = f ? +open.slice(8) : 1, d1 = l ? +end.slice(8) : dim, days = d1 - d0 + 1;
+  if ((!f && !l) || days === dim) return { amt:min, pr:false, k:'' };
+  return { amt:Math.round(min * days / dim), pr:true, days, dim, k:f ? '첫 달' : '마지막 달', open, end };
 }
-const minNote = (M, min) => M.pr ? `오픈월 일할 ${fmt(min)}원 × ${M.days}/${M.dim}일 = ${fmt(M.amt)}원` : `${fmt(min)}원`;
+const minNote = (M, min) => M.pr ? `${M.k} 일할 ${fmt(min)}원 × ${M.days}/${M.dim}일 = ${fmt(M.amt)}원` : `${fmt(min)}원`;
+/* 계약 기간의 첫 달 · 마지막 달 최소료 */
+const minEnds = (min, from, to) => [minOf(min, from, from.slice(0, 7), to), minOf(min, from, to.slice(0, 7), to)];
 /* 정산서 산정 — 필수 2개(기본료 · 여권인증) 매월 / 선택(추가 총괄 · 추가 서브 · 확장팩)은 발생 시에만 */
 function calcStmt(ag, m) {
-  const s = agRow(ag), n = USEB[ag]?.[m]?.auth || 0, use = n * s.unit, M = minOf(s.min, s.from, m), minAp = use < M.amt;
+  const s = agRow(ag), n = USEB[ag]?.[m]?.auth || 0, use = n * s.unit, M = minOf(s.min, s.from, m, s.to), minAp = use < M.amt;
   const ex = lv => USE_LOG.filter(u => u.agid === ag && u.m === m && u.lv === lv), pk = packN(ag, m);
   const items = [
     { g:'필수', n:'관리자 시스템 · 고객정보 위탁운영 기본료', q:1, u:s.base, amt:s.base, note:'월 정액 · 매월 표시' },
-    { g:'필수', n:'여권인증 사용료', q:n, u:s.unit, amt:Math.max(use, M.amt), note:minAp ? `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 → ${M.pr ? '오픈월 최소료' : '월 최소료'} ${minNote(M, s.min)} 적용` : `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 (실사용료${M.pr ? ` · 오픈월 최소료 ${fmt(M.amt)}원 이상` : ''})` } ];
+    { g:'필수', n:'여권인증 사용료', q:n, u:s.unit, amt:Math.max(use, M.amt), note:minAp ? `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 → ${M.pr ? M.k + ' 최소료' : '월 최소료'} ${minNote(M, s.min)} 적용` : `${fmt(n)}건 × ${fmt(s.unit)}원 = ${fmt(use)}원 (실사용료${M.pr ? ` · ${M.k} 최소료 ${fmt(M.amt)}원 이상` : ''})` } ];
   if (ex('general').length) items.push({ g:'선택', n:'추가 총괄 관리자', q:ex('general').length, u:s.xg, amt:ex('general').length * s.xg, note:'최초 실제 이용 ' + ex('general').map(u => `${u.uid}(${u.at.slice(5)})`).join(', ') });
   if (ex('sub').length) items.push({ g:'선택', n:'추가 서브 관리자', q:ex('sub').length, u:s.xs, amt:ex('sub').length * s.xs, note:'최초 실제 이용 ' + ex('sub').map(u => `${u.uid}(${u.at.slice(5)})`).join(', ') });
   if (pk) items.push({ g:'선택', n:'이용량 확장팩', q:pk, u:s.packPrice, amt:pk * s.packPrice, note:'마스터 신청 ' + PACKS.filter(p => p.agid === ag && p.m === m).map(p => `${p.dt.slice(5)} ${p.qty}팩`).join(', ') });
@@ -3097,7 +3103,7 @@ function agencyDetail(r) {
   const hist = CFG['agency/hist'].rows.filter(h => h.agid === r.agid);
   return { title:`${esc(r.name)} ${badge(r.status)}`, sub:`<span class="mono">${r.agid}</span> · 계약 ${r.from} ~ ${r.to} · 최종 변경 ${r.upd}`,
     body:`<div class="tabs">${tab('a','계약 · 요금',1)}${tab('b','계정 · 한도 · 확장팩')}${tab('c','이번 달 사용')}${tab('d',`변경 이력 ${hist.length}`)}</div>
-    <div class="pane on" data-p="a"><dl class="kv"><dt>계약 기간</dt><dd class="num">${r.from} ~ ${r.to}</dd><dt>플랫폼 월 기본료</dt><dd class="num">${won(r.base)}</dd><dt>여권인증 건당 단가</dt><dd class="num">${won(r.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(r.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 단가, 월 최소 사용료)</dd><dt>오픈월 최소료</dt><dd>${(M => `${r.from} 오픈 → ${won(M.amt)} (${M.days}/${M.dim}일 일할) · 익월부터 ${won(r.min)}`)(minOf(r.min, r.from, r.from.slice(0, 7)))}</dd></dl>
+    <div class="pane on" data-p="a"><dl class="kv"><dt>계약 기간</dt><dd class="num">${r.from} ~ ${r.to}</dd><dt>플랫폼 월 기본료</dt><dd class="num">${won(r.base)}</dd><dt>여권인증 건당 단가</dt><dd class="num">${won(r.unit)}</dd><dt>월 최소 사용료</dt><dd class="num">${won(r.min)}</dd><dt>인증료 산식</dt><dd>MAX(결과 산출 건수 × 단가, 월 최소 사용료)</dd></dl>
       <div class="callout info" style="margin-top:16px">${ic('link')}<div>저장 즉시 고객사 어드민 「계약 · 요금」에 읽기 전용으로 반영됩니다. 집계 중인 월 정산은 새 값으로 재산정되고, 확정된 월은 바뀌지 않습니다.</div></div></div>
     <div class="pane" data-p="b"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>위계</th><th class="n">기본 제공</th><th class="n">현재</th><th class="n">유료 추가</th><th class="n">추가 단가(월)</th></tr></thead><tbody>
       ${[[1,'bm',null],[2,'bg','xg'],[3,'bs','xs']].map(([t, b, x]) => `<tr><td>${TIERS[t]}</td><td class="n num">${r[b]}${t === 3 ? ' <span class="muted" style="font-size:11.5px">(총괄별)</span>' : ''}</td><td class="n num">${cnt(t)}</td><td class="n num">${Math.max(0, cnt(t) - r[b]) || '—'}</td><td class="n num">${x ? won(r[x]) : '—'}</td></tr>`).join('')}</tbody></table></div>
@@ -3110,21 +3116,21 @@ function billCum(r, x) {
   const s = agRow(r.agid), [y, mo] = r.m.split('-').map(Number), dim = new Date(y, mo, 0).getDate(), d0 = s.from.slice(0, 7) === r.m ? +s.from.slice(8) : 1, d1 = +TODAY.slice(8);
   const mn = x.cfg.minEff ?? x.cfg.min, use = x.n * x.cfg.unit, left = Math.max(0, Math.ceil((mn - use) / x.cfg.unit));
   return `<div class="callout info" style="margin-bottom:14px">${ic('clock')}<div><b>진행 중인 달 · 누적 금액</b> — ${r.m}-${String(d0).padStart(2, '0')} ~ ${TODAY} (${d1 - d0 + 1}/${dim - d0 + 1}일) 사용분 기준입니다.<br><span style="font-size:12px">월 말일까지 인증 건수 · 추가 계정 · 확장팩이 늘면 자동으로 다시 산정되고, 말일 이후 「마감 대기」로 바뀝니다.</span></div></div>
-    <dl class="kv" style="margin-bottom:16px"><dt>누적 인증</dt><dd class="num">${fmt(x.n)}건 × ${fmt(x.cfg.unit)}원 = ${fmt(use)}원</dd><dt>${x.M?.pr ? '오픈월 최소료' : '월 최소료'}</dt><dd class="num">${fmt(mn)}원 ${x.minAp ? `${badge('현재 최소료 적용', 'warn')} <span class="muted">실사용료가 넘으려면 ${fmt(left)}건 더 필요</span>` : badge('실사용료 적용', 'ok')}</dd><dt>누적 청구 (VAT 포함)</dt><dd class="num"><b>${fmt(x.total)}원</b></dd></dl>`;
+    <dl class="kv" style="margin-bottom:16px"><dt>누적 인증</dt><dd class="num">${fmt(x.n)}건 × ${fmt(x.cfg.unit)}원 = ${fmt(use)}원</dd><dt>${x.M?.pr ? x.M.k + ' 최소료' : '월 최소료'}</dt><dd class="num">${fmt(mn)}원 ${x.minAp ? `${badge('현재 최소료 적용', 'warn')} <span class="muted">실사용료가 넘으려면 ${fmt(left)}건 더 필요</span>` : badge('실사용료 적용', 'ok')}</dd><dt>누적 청구 (VAT 포함)</dt><dd class="num"><b>${fmt(x.total)}원</b></dd></dl>`;
 }
 function billDetail(r) {
-  const x = stmtOf(r.agid, r.m), st = x.state, cum = r.m === CUR_M, s = agRow(r.agid), first = s.from.slice(0, 7) === r.m;
-  return { title:`${esc(r.name)} · ${r.m} ${badge(st.st)}${cum ? ' ' + badge('누적', 'info') : ''}`, sub:`<span class="mono">${r.agid}</span> · ${cum ? `${TODAY} 기준 누적 정산서` : '월 정산서'} · VAT 10%${first ? ` · 오픈월 (서비스 오픈 ${s.from} · 최소료 일할)` : ''}`,
+  const x = stmtOf(r.agid, r.m), st = x.state, cum = r.m === CUR_M, s = agRow(r.agid), first = x.M?.pr;
+  return { title:`${esc(r.name)} · ${r.m} ${badge(st.st)}${cum ? ' ' + badge('누적', 'info') : ''}`, sub:`<span class="mono">${r.agid}</span> · ${cum ? `${TODAY} 기준 누적 정산서` : '월 정산서'} · VAT 10%${first ? ` · ${x.M.k} (계약 ${s.from} ~ ${s.to} · 최소료 일할)` : ''}`,
     body:`${cum ? billCum(r, x) : ''}<div class="inv"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="width:120px">${logo('h')}</div><span class="muted mono">STMT-${r.m.replace('-', '')}-${r.agid}</span></div>
       <h4 style="margin-top:22px">${cum ? '월 정 산 서 (누적 · 잠정)' : '월 정 산 서'}</h4>
-      <div class="meta"><span>대리점 <b style="color:var(--ink)">${esc(r.name)}</b></span><span>정산월 ${r.m}</span><span>${st.at ? `확정 ${st.at}` : cum ? `${TODAY} 기준 누적` : st.st}</span>${first ? `<span>오픈월 · ${s.from.slice(5)} 오픈 · 최소료 ${fmt(x.M.amt)}원 (${x.M.days}/${x.M.dim}일)</span>` : ''}</div>
+      <div class="meta"><span>대리점 <b style="color:var(--ink)">${esc(r.name)}</b></span><span>정산월 ${r.m}</span><span>${st.at ? `확정 ${st.at}` : cum ? `${TODAY} 기준 누적` : st.st}</span>${first ? `<span>${x.M.k} · 최소료 ${fmt(x.M.amt)}원 (${x.M.days}/${x.M.dim}일)</span>` : ''}</div>
       <table><thead><tr><th>구분</th><th>항목</th><th style="text-align:right">수량</th><th style="text-align:right">단가</th><th style="text-align:right">금액</th></tr></thead><tbody>
       ${x.items.map(i => `<tr><td class="muted">${i.g}</td><td>${esc(i.n)}<div class="muted" style="font-size:12px">${esc(i.note)}</div></td><td class="num" style="text-align:right">${fmt(i.q)}</td><td class="num" style="text-align:right">${fmt(i.u)}</td><td class="num" style="text-align:right">${fmt(i.amt)}</td></tr>`).join('')}
       <tr class="tot"><td></td><td>공급가액</td><td></td><td></td><td class="num" style="text-align:right">${fmt(x.supply)}원</td></tr>
       <tr><td></td><td>부가세 (10%)</td><td></td><td></td><td class="num" style="text-align:right">${fmt(x.vat)}원</td></tr>
       <tr class="tot"><td></td><td>총 청구금액</td><td></td><td></td><td class="num" style="text-align:right">${fmt(x.total)}원</td></tr></tbody></table></div>
       <div class="sec-t">적용 설정값 ${st.snap ? '<span class="badge t-ok">확정 시점 고정</span>' : '<span class="badge t-info">현재 설정 · 자동 재산정</span>'}</div>
-      <dl class="kv"><dt>기본료 · 단가</dt><dd class="num">${fmt(x.cfg.base)}원 · ${fmt(x.cfg.unit)}원/건 · 최소 ${fmt(x.cfg.min)}원</dd><dt>추가 계정 단가</dt><dd class="num">총괄 ${fmt(x.cfg.xg)}원 · 서브 ${fmt(x.cfg.xs)}원</dd><dt>확장팩 단가</dt><dd class="num">${fmt(x.cfg.packPrice)}원</dd>${x.M?.pr ? `<dt>오픈월 최소료</dt><dd class="num">${minNote(x.M, x.cfg.min)} <span class="muted">(오픈일 ${x.M.open} · 익월부터 ${fmt(x.cfg.min)}원)</span></dd>` : ''}<dt>월 최소료</dt><dd>${x.minAp ? badge('적용', 'warn') : badge('미적용 · 실사용료', 'ok')}</dd></dl>
+      <dl class="kv"><dt>기본료 · 단가</dt><dd class="num">${fmt(x.cfg.base)}원 · ${fmt(x.cfg.unit)}원/건 · 최소 ${fmt(x.cfg.min)}원</dd><dt>추가 계정 단가</dt><dd class="num">총괄 ${fmt(x.cfg.xg)}원 · 서브 ${fmt(x.cfg.xs)}원</dd><dt>확장팩 단가</dt><dd class="num">${fmt(x.cfg.packPrice)}원</dd>${x.M?.pr ? `<dt>${x.M.k} 최소료</dt><dd class="num">${minNote(x.M, x.cfg.min)} <span class="muted">(계약 ${x.M.open} ~ ${x.M.end})</span></dd>` : ''}<dt>월 최소료</dt><dd>${x.minAp ? badge('적용', 'warn') : badge('미적용 · 실사용료', 'ok')}</dd></dl>
       <div class="sec-t">마감 · 정정 이력</div>
       <ul class="tl">${st.fixes.map(f => `<li><span class="dot">${ic('edit')}</span><div class="t">정정 ${f.amt > 0 ? '+' : ''}${fmt(f.amt)}원 · ${esc(f.reason)}</div><div class="c">${f.at} · ${f.by}</div></li>`).reverse().join('')}${st.at ? `<li><span class="dot">${ic('check')}</span><div class="t">월 마감 확정</div><div class="c">${st.at} · ${st.by}</div></li>` : `<li><span class="dot">${ic('clock')}</span><div class="t">${st.st}</div><div class="c">${r.m >= CUR_M ? '월 말일 이후 마감 가능' : '마감 확정 전'}</div></li>`}</ul>`,
     foot:`<button class="btn" data-act="extra" data-l="정산서 다운로드">${ic('download')}정산서 다운로드</button><span class="sp"></span><button class="btn" data-act="extra" data-l="정정">${ic('edit')}정정</button><button class="btn btn-p" data-act="extra" data-l="월 마감 확정">${ic('check')}월 마감 확정</button>` };
@@ -8594,7 +8600,7 @@ function thPreview(t, id) {
   return `<div class="th-stage"><button type="button" class="th-nav" data-act="th-scr" data-i="${i - 1}" ${i ? '' : 'disabled'} aria-label="이전 화면">${ic('chevl')}</button>${thFrame(TH_SCR[i][0], t, id)}<button type="button" class="th-nav" data-act="th-scr" data-i="${i + 1}" ${i < TH_SCR.length - 1 ? '' : 'disabled'} aria-label="다음 화면">${ic('chev')}</button></div>
     <div class="th-dots">${TH_SCR.map(([, l], j) => `<button type="button" class="${j === i ? 'on' : ''}" data-act="th-scr" data-i="${j}">${l}</button>`).join('')}</div>`;
 }
-const thSwIn = t => { const cr = thContrast(t.btnBg, t.btnFg); return `<span class="th-b" style="background:${t.btnBg};color:${t.btnFg}">시작하기</span><span class="${cr < 4.5 ? 'th-bad' : 'muted'}">대비 ${cr.toFixed(1)} : 1 ${cr < 4.5 ? '· 글자가 잘 안 보일 수 있어요 (4.5 이상 권장)' : '· 읽기 좋음'}</span>`; };
+const thSwIn = t => { const cr = thContrast(t.btnBg, t.btnFg); return `<span class="${cr < 4.5 ? 'th-bad' : 'muted'}">대비 ${cr.toFixed(1)} : 1 ${cr < 4.5 ? '· 글자가 잘 안 보일 수 있어요 (4.5 이상 권장)' : '· 읽기 좋음'}</span>`; };
 const thColor = (key, label, t, dis, hint = '') => `<div class="th-cl"><span class="th-cll">${label}${hint ? `<small>${hint}</small>` : ''}</span><span class="th-clv"><input type="color" value="${t[key]}" data-th="${key}" ${dis} aria-label="${label}"><input class="input mono" value="${t[key].toUpperCase()}" data-thx="${key}" maxlength="7" ${dis} aria-label="${label} HEX"></span></div>`;
 function thPanel(t, id, ed) {
   const dis = ed ? '' : 'disabled', H = (n, l) => `<div class="th-sec"><span>${n}</span>${l}</div>`;
@@ -8745,9 +8751,11 @@ const DC = {
       att:[['OpenAPI 3.0 명세', 'yaml', `${16 + i * 2}KB`], ['결과 · 오류 코드표', 'csv', '4KB'], ['Postman 컬렉션', 'json', '9KB'], ...(i >= 1 ? [['웹훅 페이로드 예시', 'json', '2KB']] : [])], log:[] })),
   android:[['3.5.0', '2026-05-12', [['호환성 변경', '최소 지원 Android API 21 → 24'], ['보안', '루팅 · 에뮬레이터 실행 환경 감지 (R07)']]], ['3.5.4', '2026-06-02', [['수정', '저사양 기기에서 촬영 직후 앱이 멈추던 문제']]], ['3.6.0', '2026-07-07', [['새 기능', '테마 설정 — 색 · 글꼴 · 로고 · 버튼 모양'], ['개선', 'MRZ 인식 속도 약 30% 향상']]], ['3.6.2', '2026-08-11', [['수정', 'Android 14에서 카메라 권한을 계속 다시 묻던 문제']]], ['3.7.0', '2026-09-22', [['새 기능', '여권 NFC 칩 읽기(BAC · PACE) 정식 지원'], ['새 기능', '네팔어 · 몽골어 화면'], ['호환성 변경', '결과 콜백 onComplete(result) → onResult(result, error)']]], ['3.7.5', '2026-10-14', [['새 기능', '결과에 deepfakeScore(0~1) 추가'], ['개선', '어두운 곳 라이브니스 실패 시 조명 안내 후 재시도'], ['보안', '같은 nonce 재전송 요청 차단 (R03)']]], ['3.7.6', '2026-10-28', [['개선', '가상 카메라 감지 정확도 향상 (ABU_006)'], ['개선', 'Google Play 정책에 맞춰 16KB 메모리 페이지 크기 지원']]]],
   ios:[['3.5.0', '2026-05-12', [['호환성 변경', '최소 지원 iOS 13 → 14'], ['보안', '탈옥 · 후킹 도구 감지 (R07)']]], ['3.6.0', '2026-07-07', [['새 기능', '테마 설정 — 색 · 글꼴 · 로고 · 버튼 모양'], ['개선', 'MRZ 인식 속도 약 30% 향상']]], ['3.6.1', '2026-07-30', [['개선', 'Xcode 16.4 빌드 지원']]], ['3.7.0', '2026-09-22', [['새 기능', '여권 NFC 칩 읽기(BAC · PACE) 정식 지원'], ['호환성 변경', 'SignionSDK.framework → SignionSDK.xcframework 로 변경'], ['호환성 변경', '결과 콜백 onComplete(result) → onResult(result, error)']]], ['3.7.0', '2026-09-29', [['개선', 'Xcode 26 이상 빌드용 — 3.7.0과 기능 같음']], 'Xcode 26 이상'], ['3.7.5', '2026-10-14', [['새 기능', '결과에 deepfakeScore(0~1) 추가'], ['보안', '같은 nonce 재전송 요청 차단 (R03)']]], ['3.7.6', '2026-10-28', [['수정', 'NFC 여권 읽기 중 화면을 돌리면 세션이 끊기던 문제'], ['개선', '가상 카메라 감지 정확도 향상 (ABU_006)']]]],
-  demo:[{ id:'android', l:'Android', st:'on', ver:'1.4.2', kind:'file', file:{ name:'signion-demo-1.4.2.apk', size:'24.6MB' }, url:'', note:'APK · 개발계 전용', at:'2026-10-28', by:'dev.lee', log:[] },
-    { id:'ios', l:'iOS', st:'soon', ver:'', kind:'link', file:null, url:'', note:'TestFlight 준비 중', at:'2026-10-02', by:'dev.lee', log:[] },
-    { id:'web', l:'Web', st:'on', ver:'1.0.0', kind:'link', file:null, url:'https://demo-dev.signion.example', note:'브라우저에서 바로 체험 · 개발계 전용', at:'2026-10-21', by:'dev.lee', log:[] }],
+  demo:[{ id:'android', l:'Android', st:'on', ver:'1.4.2', kind:'file', file:{ name:'signion-demo-1.4.2.apk', size:'24.6MB' }, url:'', note:'APK · 개발계 전용', at:'2026-10-28', by:'dev.lee', log:[],
+      hist:[{ ver:'1.4.1', file:{ name:'signion-demo-1.4.1.apk', size:'24.4MB' }, at:'2026-10-06', by:'dev.lee' }, { ver:'1.3.0', file:{ name:'signion-demo-1.3.0.apk', size:'23.1MB' }, at:'2026-08-19', by:'dev.lee' }] },
+    { id:'ios', l:'iOS', st:'soon', ver:'', kind:'link', file:null, url:'', note:'TestFlight 준비 중', at:'2026-10-02', by:'dev.lee', log:[], hist:[] },
+    { id:'web', l:'Web', st:'on', ver:'1.0.0', kind:'link', file:null, url:'https://demo-dev.signion.example', note:'브라우저에서 바로 체험 · 개발계 전용', at:'2026-10-21', by:'dev.lee', log:[],
+      hist:[{ ver:'0.9.0', url:'https://demo-dev.signion.example/beta', at:'2026-09-15', by:'dev.lee' }] }],
 };
 ['android', 'ios'].forEach(p => { DC[p] = DC[p].map(([ver, at, items, variant], i) => { const P = DC_PLAT[p], m = +ver.split('.')[1]; return { id:ver + (variant ? '~' + variant : ''), ver, variant:variant || '', at, items, pub:true, by:'dev.lee', reg:`${at} 10:00`, min:i < 0 ? '' : P.min, file:{ name:P.file(ver), size:P.size, sha:dcHash(p + ver + (variant || '')) },
   sup:m >= 6 ? '지원 중' : m === 5 ? '지원 종료 예정' : '지원 종료', supEnd:m === 5 ? '2027-01-31' : '', log:[] }; }); });
@@ -8782,7 +8790,10 @@ function DevcPage(r) {
       <thead><tr><th>플랫폼</th><th>상태</th><th>버전</th><th>등록 자료</th><th>수정일</th><th>관리</th></tr></thead><tbody>
       ${DC.demo.map(d => { const has = d.kind === 'file' ? !!d.file : !!d.url; return `<tr class="${d.st === 'on' ? '' : 'dc-off'}"><td><b>${d.l}</b></td><td>${d.st === 'on' ? '<span class="badge t-ok">공개</span>' : d.st === 'soon' ? '<span class="badge t-warn">준비 중</span>' : '<span class="badge">비공개</span>'}</td><td class="mono">${d.ver ? 'v' + esc(d.ver) : '—'}</td>
         <td class="l">${d.kind === 'file' ? (d.file ? `${ic('file')} <b>${esc(d.file.name)}</b> <span class="muted">${d.file.size}</span>` : '<span class="muted">APK 파일 없음</span>') : d.url ? `${ic('link')} <span class="mono">${esc(d.url)}</span>` : `<span class="muted">${d.id === 'web' ? '데모 웹 주소' : 'TestFlight 링크'} 없음</span>`}<div class="muted dc-sm">${esc(d.note)}</div></td>
-        <td class="num">${d.at}</td><td>${ed ? `<button class="btn btn-sm ${has ? '' : 'btn-p'}" data-act="dc-edit" data-id="${d.id}">${ic(has ? 'edit' : 'upload')}${has ? '수정' : '등록'}</button>` : edB(d)}</td></tr>`; }).join('')}</tbody></table></div>`);
+        <td class="num">${d.at}</td><td>${ed ? `<button class="btn btn-sm ${has ? '' : 'btn-p'}" data-act="dc-edit" data-id="${d.id}">${ic(has ? 'edit' : 'upload')}${has ? '수정' : '등록'}</button>` : edB(d)}</td></tr>`
+        + (d.hist || []).map((h, i) => `<tr class="dc-prev"><td class="muted">↳ 이전</td><td><span class="badge">교체됨</span></td><td class="mono">v${esc(h.ver)}</td>
+        <td class="l">${h.file ? `${ic('file')} ${esc(h.file.name)} <span class="muted">${h.file.size}</span>` : `${ic('link')} <span class="mono">${esc(h.url)}</span>`}</td><td class="num">${h.at}</td>
+        <td>${h.file ? `<button class="btn btn-sm" data-act="dc-hdl" data-id="${d.id}" data-i="${i}">${ic('download')}받기</button>` : '<span class="muted">—</span>'}</td></tr>`).join(''); }).join('')}</tbody></table></div>`);
   if (sub === 'spec') return dcPg(sub, ['SIGNION 연동 규격서를 버전별로 제공합니다.', '아래 버전 버튼을 누르면 해당 버전의 규격서가 새 탭에서 HTML 문서로 열립니다.'],
     dcVT('개정일', '개정 내용', dcRows('spec').map(x => `<tr class="${x.pub ? '' : 'dc-off'}"><td><button class="dev-vb" data-act="dc-dl" data-id="${esc(x.id)}" title="연동 규격서 ${x.ver} 열기 (새 탭)">${x.ver}</button></td><td class="num">${x.at}</td><td class="l">${esc(x.memo)}</td><td>${dcPub(x)}</td><td>${edB(x)}</td></tr>`)), newB);
   const P = DC_PLAT[sub];
@@ -8876,6 +8887,7 @@ const DC_ACTS = {
   'dc-pubok': a => { const [sub, r] = dcCur(a.dataset.id); r.pub = !r.pub; dcLog(r, sub, r.pub ? '파트너에 공개' : '비공개로 전환'); closeModal(); dcRe(); toast(r.pub ? '파트너에 공개했습니다.' : '비공개로 전환했습니다.'); },
   'dc-del': a => { const [sub, r] = dcCur(a.dataset.id); if (!can('devc/' + sub, '삭제')) return deny('devc/' + sub, '삭제'); DC[sub].splice(DC[sub].indexOf(r), 1); audit('삭제', `개발자 센터 ${r.ver} 삭제 (공개된 적 없음)`, route(), r.id); DCS.open = null; closeModal(); render(); toast('삭제했습니다.'); },
   'dc-attdel': a => { const [sub, r] = dcCur(a.dataset.id), x = r.att.splice(+a.dataset.i, 1)[0]; dcLog(r, sub, `첨부 삭제 · ${x[0]}`); dcRe(); },
+  'dc-hdl': a => { const r = DC.demo.find(x => x.id === a.dataset.id), h = r.hist[+a.dataset.i]; dcDl(h.file.name); audit('조회', `${h.file.name} 내려받기 (이전 버전)`, route(), r.id); },
   'dc-demosave': a => { const r = DC.demo.find(x => x.id === a.dataset.id); if (!can('devc/demo', '수정')) return deny('devc/demo', '수정');
     const st = $('#dc_st').value, ver = $('#dc_ver').value.trim(), note = $('#dc_note').value.trim(), url = $('#dc_url')?.value.trim() ?? r.url;
     if (ver && !/^\d+\.\d+\.\d+$/.test(ver)) return toast('버전은 1.4.3 처럼 입력하세요.', true);
@@ -8883,7 +8895,9 @@ const DC_ACTS = {
     if (st === 'on' && r.kind === 'link' && !/^https:\/\/\S+$/.test(url)) return toast('공개하려면 https:// 주소를 입력하세요.', true);
     if (st === 'on' && !ver) return toast('공개하려면 버전을 입력하세요.', true);
     const ch = []; if (st !== r.st) ch.push(`상태 → ${({ on:'공개', soon:'준비 중', off:'비공개' })[st]}`); if (ver !== r.ver) ch.push(`버전 ${r.ver || '—'} → ${ver}`); if (note !== r.note) ch.push('안내 문구'); if (url !== r.url) ch.push('주소');
-    if (!ch.length) return toast('바뀐 항목이 없습니다.'); Object.assign(r, { st, ver, note, url, at:TODAY, by:ME.id }); dcLog(r, 'demo', ch.join(' · ')); dcRe(); toast('저장했습니다 · 파트너 데모 카드에 반영됩니다.'); },
+    if (!ch.length) return toast('바뀐 항목이 없습니다.');
+    const pf = r._pf !== undefined ? r._pf : r.file; if (r.ver && (ver !== r.ver || url !== r.url || pf !== r.file)) (r.hist ||= []).unshift({ ver:r.ver, file:pf, url:r.kind === 'link' ? r.url : '', at:r.at, by:r.by }); delete r._pf;
+    Object.assign(r, { st, ver, note, url, at:TODAY, by:ME.id }); dcLog(r, 'demo', ch.join(' · ')); dcRe(); toast('저장했습니다 · 파트너 데모 카드에 반영됩니다.'); },
   'dc-new': () => { const sub = dcSub(route()); if (!can('devc/' + sub, '등록')) return deny('devc/' + sub, '등록');
     const spec = sub === 'spec', P = DC_PLAT[sub], last = dcRows(sub)[0];
     const nv = spec ? 'v' + (+last.ver.slice(1) + .1).toFixed(1) : (v => { const p = v.split('.').map(Number); p[2]++; return p.join('.'); })(last.ver);
@@ -8921,6 +8935,7 @@ document.addEventListener('change', async e => { if (!route().startsWith('devc/'
   if (x.dataset.dcAtt) { [...x.files].forEach(f => r.att.push([f.name.replace(/\.[^.]+$/, ''), (f.name.split('.').pop() || '').toLowerCase(), dcSize(f.size)])); dcLog(r, sub, `첨부 추가 · ${[...x.files].map(f => f.name).join(', ')}`); dcRe(); return; }
   const f = x.files[0]; if (!f) return; const acc = (x.accept || '').split(',').filter(Boolean); if (acc.length && !acc.some(e2 => f.name.toLowerCase().endsWith(e2))) return toast(`${x.accept} 파일만 올릴 수 있습니다.`, true);
   let sha = ''; try { sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch { sha = dcHash(f.name + f.size); }
+  if (sub === 'demo' && r._pf === undefined) r._pf = r.file;
   r.file = { name:f.name, size:dcSize(f.size), sha }; dcFiles[r.id] = URL.createObjectURL(f); dcLog(r, sub, `파일 교체 · ${f.name}`); dcRe(); toast('파일을 올렸습니다.'); });
 
 const MD_AUTO_SKIP = ['work/prog', 'work/role', 'trans', 'abuse/home', 'abuse/queue', 'abuse/excel', 'abuse/policy'];
